@@ -1,0 +1,308 @@
+# Default Event Callbacks
+
+There are 6 types of event callbacks in this API.
+
+## 1. Host-Only Events
+
+These events can only be received by a host room.
+
+### `RoomLink(link: string)`
+
+Room link was received.
+
+### `BansClear()`
+
+All bans were cleared.
+
+### `RoomRecaptchaModeChange(on: boolean)`
+
+The room's recaptcha mode was set to (`on`).
+
+### `RoomPropertiesChange(props: object)`
+
+room's properties(`props`) were changed.
+
+## 2. Host-Triggered Events
+
+These events can only be triggered by the room's host.
+
+### `Announcement(msg: string, color: int, style: int, sound: int)`
+
+a message(`msg`) with properties(`color`, `style`, `sound`) was announced by the room host.
+
+### `PlayerHeadlessAvatarChange(id: int, value: string)`
+
+Player(`id`) changed its headless avatar to (`value`).
+
+### `PlayersOrderChange(idList: array of int, moveToTop: boolean)`
+
+players(`idList`) were removed, reordered to match the order in `idList` and added back to the (top or bottom)(`moveToTop`) of the player list.
+
+### `SetDiscProperties(id: int, type: int, data1: array, data2: array)`
+
+(`type`=`0`: disc, `type`=`1`: player)(`id`)'s properties was set to (`data1`, `data2`).
+
+### `PingData(array: array of int)`
+
+ping values for all players was received. (player order is the same as the player list in the room state object.)
+
+## 3. Individually-Triggered Events
+
+### 3.1. Game Events
+
+#### `PlayerBallKick(playerId: int)`
+
+ball was kicked by player(`playerId`).
+
+#### `TeamGoal(teamId: int)`
+
+goal was scored by team(`teamId`).
+
+#### `GameEnd(winningTeamId: int)`
+
+game was won by team(`winningTeamId`).
+
+#### `GameTick()`
+
+runs on each game tick. (lots of times per second)
+
+#### `KickOff()`
+
+game kicked off.
+
+#### `TimeIsUp()`
+
+time is up.
+
+#### `PositionsReset()`
+
+positions were reset just after a goal.
+
+#### `LocalFrame(localFrameNo: int)`
+
+new game frame was received.
+
+#### `CollisionDiscVsDisc(discId1: int, discPlayerId1: int, discId2: int, discPlayerId2: int)`
+
+a collision happened between disc(`discId1`, `playerId1`) and disc(`discId2`, `playerId2`).
+
+#### `CollisionDiscVsSegment(discId: int, discPlayerId: int, segmentId: int)`
+
+a collision happened between disc(`discId`, `discPlayerId`) and segment(`segmentId`).
+
+#### `CollisionDiscVsPlane(discId: int, discPlayerId: int, planeId: int)`
+
+a collision happened between disc(`discId`, `discPlayerId`) and plane(`planeId`).
+
+### 3.2. Local Events
+
+#### `ExtrapolationChange(value: int)`
+
+extrapolation was set to (`value`).
+
+#### `HandicapChange(value: int)`
+
+handicap was set to (`value`).
+
+#### `RoomRecordingChange(value: true | ArrayBuffer)`
+
+recording started(`value`=`true`) or stopped(`value` is `arraybuffer`).
+
+### 3.3. API Events
+
+#### `PluginActiveChange(plugin: Plugin)`
+
+a plugin was activated/deactivated.
+
+#### `ConfigUpdate(oldRoomConfigObj: RoomConfig, newRoomConfigObj: RoomConfig)`
+
+an old roomConfig object(`oldRoomConfigObj`) was replaced by a new roomConfig object(`newRoomConfigObj`).
+
+#### `RendererUpdate(oldRendererObj: Renderer, newRendererObj: Renderer)`
+
+an old renderer object(`oldRendererObj`) was replaced by a new renderer object(`newRendererObj`).
+
+#### `PluginUpdate(oldPluginObj: Plugin, newPluginObj: Plugin)`
+
+an old plugin object(`oldPluginObj`) was replaced by a new plugin object(`newPluginObj`).
+
+#### `LanguageChange(abbr: string)`
+
+API's language abbreviation was changed to `abbr`.
+
+## 4. Common Events
+
+### `PlayerSyncChange(playerId: int, value: boolean)`
+
+player(`playerId`)'s synchronized status has changed to (`value`).
+
+### `AutoTeams(playerId1: int, teamId1: int, playerId2: int, teamId2: int, byId: int)`
+
+"auto" button was used by player(`byId`), it caused player(`playerId1`) to join team(`teamId1`) and player(`playerId2`) to join team(`teamId2`).
+
+### `ScoreLimitChange(value: int, byId: int)`
+
+score limit was changed to (`value`) by player(`byId`).
+
+### `TimeLimitChange(value: int, byId: int)`
+
+time limit was changed to (`value`) by player(`byId`).
+
+### `PlayerAdminChange(id: int, isAdmin: boolean, byId: int)`
+
+player(`id`)'s admin status was changed to (`isAdmin`) by player(`byId`).
+
+### `PlayerAvatarChange(id: int, value: string)`
+
+player(`id`) changed its avatar to (`value`).
+
+### `PlayerTeamChange(id: int, teamId: int, byId: int)`
+
+player(`id`) was moved to team(`teamId`) by player(`byId`).
+
+### `StadiumChange(stadium: Stadium, byId: int)`
+
+room's current stadium was set to (`stadium`) by player(`byId`).
+
+### `TeamsLockChange(value: boolean, byId: int)`
+
+room's team lock status was set to (`value`) by player(`byId`).
+
+### `PlayerObjectCreated(playerObj: Player)`
+
+a player object(`playerObj`) was created.
+
+### `PlayerJoin(playerObj: Player)`
+
+a player(`playerObj`) joined the room.
+
+### `GamePauseChange(isPaused: boolean, byId: int)`
+
+room's game paused status was set to (`isPaused`) by player(`byId`).
+
+### `PlayerChat(id: int, message: string)`
+
+a chat message with content(`message`) was received from player(`id`).
+
+### `PlayerInputChange(id: int, value: int)`
+
+player(`id`)'s input has changed to (`value`).
+
+### `PlayerChatIndicatorChange(id: int, value: boolean)`
+
+player(`id`)'s chat indicator status has changed to (`value`).
+
+### `PlayerLeave(playerObj: Player, reason: string, isBanned: boolean, byId: int)`
+
+player(`playerObj`) has left the room (or was kicked or banned, i.e. `isBanned`) by player(`byId`) with reason(`reason`).
+
+### `TeamColorsChange(teamId: int, value: TeamColors, byId: int)`
+
+team(`teamId`)'s colors were changed to (`value`) by player(`byId`).
+
+### `KickRateLimitChange(min: int, rate: int, burst: int, byId: int)`
+
+room's kick rate limit was set to (`min`, `rate`, `burst`) by player(`byId`).
+
+### `GameStart(byId: int)`
+
+game was started by player(`byId`).
+
+### `GameStop(byId: int)`
+
+game was stopped by player(`byId`).
+
+## 5. Modifier Callbacks
+
+Beware that these callbacks do not exist in Renderer objects, but they do in all RoomConfig and Plugin objects.
+
+### 5.1. `modifyPlayerData(playerId: int, name: string, flag: string, avatar: string, conn: string, auth: string)`
+
+If defined, modifies the player's `name`, `flag` and `avatar` values just before the player has joined the room.
+
+Expected return values:
+- `null`: Blocks the player from joining the room
+- `[modifiedName, modifiedFlag, modifiedAvatar]`: Modifies the name, flag and avatar values.
+
+Example usage:
+
+```js
+this.modifyPlayerData = function(playerId, name, flag, avatar, conn, auth){
+  if (name=="abc")
+    return null;  // block anyone trying to join the room with name "abc", before he can join the room.
+  return [
+    "[" + playerId + "] " + name, // prefix everyone's name with [playerId]
+    "tr", // set everyone's flag to tr
+    avatar // do not change avatars
+  ];
+};
+```
+
+### 5.2. `newPing = modifyPlayerPing(playerId: int, ping: int)`
+
+If defined, runs for all players except host in a host room. Modifies the `ping` value of the player whose id is `playerId`. 
+
+NOTE: Host player's ping will not change using this callback. In order to change host player's ping, you need to modify `room.hostPing` value directly.
+
+Example usage: 
+
+```js
+this.modifyPlayerPing = function(playerId, ping){
+  return 100000 + ping*ping*ping; // set everybody(except host)'s ping to 100000 + its original value cubed.
+};
+```
+
+### 5.3. `newPing = modifyClientPing(ping: int)`
+
+If defined, runs only for the current player in a client room and modifies its `ping` value.
+
+Example usage: 
+
+```js
+this.modifyClientPing = function(playerId, ping){
+  return 100000 + ping*ping*ping; // set your ping to 100000 + its original value cubed;
+};
+```
+
+### 5.4. `newFrameNo = modifyFrameNo(frameNo: int)`
+
+If defined, expects us to return the physics engine's new current `frameNo` value, which tells the physics engine that it is currently on a different frame than expected, which causes your player to look laggy to your opponents, especially on extrapolated clients.
+
+Example usage:
+
+```js
+this.modifyFrameNo = function(frameNo){
+  return frameNo - 3; // This tells the physics engine that it is 3 frames behind the actual reference frame.
+};
+```
+
+### 5.5. `acceptEvent = onOperationReceived(type: int, msg: any, globalFrameNo: int, clientFrameNo: int)`
+
+If defined, runs for each message received from clients in a host room. `type` is the type of the operation, `msg` is the original message object. We may modify `msg`'s contents directly here as we wish. `globalFrameNo` is the global frame no, and `clientFrameNo` is the client frame no values at the time that the message was received.
+
+Expected return values:
+  - `true`: accept event.
+  - `false`: block message from being processed. 
+  - `throw exception`: break the connection of the sender of this message.
+
+Example usage:
+
+```js
+this.onOperationReceived = function(type, msg, globalFrameNo, clientFrameNo, customData){
+  switch (type){
+    case OperationType.KickBanPlayer: { // if someone is leaving or being kicked/banned by someone else
+      var reason = msg.reason; // get the reason. this is null if the player is leaving by himself/herself.
+      if (reason!=null && playerId!=0) // if any player sends a kick/ban event message other than room host
+        return false; // block the event message
+      break;
+    }
+  }
+  return true;
+};
+```
+
+## 6. Custom Events
+
+### `CustomEvent(type: int, data: object, byId: int)`
+
+a custom event(`type`, `data`) was triggered by player(`byId`). custom-(host,client)s-only.

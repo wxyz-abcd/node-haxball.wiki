@@ -1,0 +1,56 @@
+# Language
+
+All properties and methods about global language handling reside in this object. 
+
+(Look inside `src/defaultLanguage.js` for usage example.)
+
+## 1. Properties
+
+### 1.1. `current: string`
+
+This is the abbreviation of the current language. Defaults to `'GB'`. It is possible to change the language of the whole API by changing this value directly; throws error if the language does not exist.
+
+### 1.2. `currentData: object` (read-only)
+
+Returns all name mappings for the current language, namely `errorsMap`, `connectionStateTextMap` and `rendererTextMap` that are already described in section 2.1.
+
+### 1.3. `indices: { ErrorCodes: object, ConnectionStateTextMap: object, RendererTextIndices: object }` (read-only)
+
+Returns the global name-to-integer mappings that shortly describe the language string.
+
+  - `ErrorCodes`: Name-to-integer mapping that shortly describes the error codes used in `HBError` class. Note that this is the same object as `Errors.ErrorCodes`.
+
+  - `ConnectionState`: Name-to-integer mapping that shortly describes the connection states encountered while joining a room. Note that this is the same object as the API's global `ConnectionState` object.
+
+  - `RendererTextIndices`: Name-to-integer mapping that shortly describes the default renderer's language text indices used inside the current default renderers.
+
+## 2. Functions
+
+### 2.1. `add(abbr: string, errorsMap: object, connectionStateTextMap: object, rendererTextMap: object)`
+
+Adds a new language with given properties. Throws an error while trying to add an already-existing language.
+
+#### 2.1.1. `abbr`
+
+The language abbreviation value. Must be unique. This value is automatically transformed into upper-case. 
+
+#### 2.1.2. `errorsMap`
+
+An object that has a description function for each error code where each function returns a string. 
+
+#### 2.1.3. `connectionStateTextMap`
+
+An object that maps each `connectionState` number to a `string` value. 
+
+#### 2.1.4. `rendererTextMap`
+
+An object that maps each `rendererTextIndex` number to a `string` value. 
+
+### 2.2. `remove(abbr: string)`
+
+Removes the language that has the given abbreviation value(`abbr`). Throws error while trying to remove a non-existent or current language.
+
+#### 2.2.1. `abbr`
+
+The language abbreviation value. This value is automatically transformed into upper-case. 
+
