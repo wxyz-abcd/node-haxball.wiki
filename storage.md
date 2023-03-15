@@ -6,15 +6,15 @@ This is the structure that stores storage values.
 
 ### 1.1. `crappy_router: boolean`
 
-If `true`, sets a timeout value to `10` seconds instead of `4` seconds while joining a room.
+If `true`, sets a timeout value to `10` seconds instead of `4` seconds while joining a room.  Default value is `false`.
 
 ### 1.2. `extrapolation: int`
 
-Use the future(+) or past(-) values of game state while rendering or other kinds of processing. This value should be a number between `-200`ms and `+200`ms.
+Use the future(+) or past(-) values of game state while rendering or other kinds of processing. This value should be a number between `-200`ms and `+200`ms.  Default value is `0`.
 
 ### 1.3. `fps_limit: int`
 
-If `1`, fps limit is set to 30, otherwise no limit is set.
+If `1`, fps limit is set to 30, otherwise no limit is set.  Default value is `1`.
 
 ### 1.4. `player_name: string`
 
@@ -26,7 +26,9 @@ Avatar of the player. Default value is `null`.
 
 ### 1.6. `geo: GeoLocation`
 
-Geolocation of the player. ([[documentation|geoLocation]]) Default values is `{ lat: 40, lon: 40, flag: "tr" }`.
+Geolocation of the player. ([[documentation|geoLocation]])
+
+Default values are `{ lat: 40, lon: 40, flag: "tr" }`.
 
 ## 2. Functions
 
