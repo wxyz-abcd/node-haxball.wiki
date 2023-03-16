@@ -28,7 +28,7 @@ The room's recaptcha mode was changed.
 
 - `on: boolean`
 
-  The new value for the room's recaptcha mode.
+  The new value; whether to request recaptcha or not while joining the room.
 
 ## 2. Host-Triggered Events
 
@@ -36,7 +36,25 @@ These events can only be triggered by the room's host.
 
 ### 2.1. `Announcement(msg: string, color: int, style: int, sound: int)`
 
-a message(`msg`) with properties(`color`, `style`, `sound`) was announced by the room host.
+An announcement was just made by the room host.
+
+**Parameters:**
+
+- `msg: string`
+
+  The announcement message.
+
+- `color: int`
+
+  The color of the announcement message.
+
+- `style: int`
+
+  The style of the announcement message.
+
+- `sound: int`
+
+  The sound of the announcement message.
 
 ### 2.2. `PlayerHeadlessAvatarChange(id: int, value: string)`
 
