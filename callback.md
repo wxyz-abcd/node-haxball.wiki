@@ -2,13 +2,13 @@
 
 This object consists of functions regarding event callbacks.
 
-## `add(eventName, metadata)`
+## `add(eventName: string, metadata: object): void`
 
 Creates all custom callbacks about a new event called `eventName` which should start with a capital letter. `metadata` is not used, but this is the library's current metadata structure: `{ params: array of string }`. 
 
 For example, this function might have to be used (and maybe overridden for usage of `metadata`) in a GUI application to define event callbacks related to gui events such as keyboard, mouse, touch, timer etc. The main event callback defined in all room objects to trigger the new callbacks is `"_on" + eventName`.
 
-## `remove(eventName)`
+## `remove(eventName: string): void`
 
 Removes the callbacks created by `Callback.add`. Added for convenience. This function should not normally be needed.
 
