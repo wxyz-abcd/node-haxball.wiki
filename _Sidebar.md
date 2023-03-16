@@ -1,14 +1,21 @@
 * [[node-haxball|Home]]
   * [[Installing|installing]]
   * [[Initialization|initialization]]
-  * [[API Overview|overview]]
-    * Constants
+  * <details>
+    <summary>[[API Overview|overview]]</summary>
+
+    <details>
+      <summary>Constants</summary>
+
       * [[OperationType|operationType]]
       * [[VariableType|variableType]]
       * [[ConnectionState|connectionState]]
       * [[AllowFlags|allowFlags]]
       * [[CollisionFlags|collisionFlags]]
-    * Interfaces
+    </details>
+    <details>
+      <summary>Interfaces</summary>
+
       * [[Callback|callback]]
       * [[Utils|utils]]
       * [[Room|room]]
@@ -17,7 +24,12 @@
       * [[Language|language]]
       * [[Errors|errors]]
       * [[Impl|impl]]
-    * Classes
+    </details>
+    <details>
+      <summary>Classes</summary>
+
       * [[RoomConfig|roomConfig]]
       * [[Plugin|plugin]]
       * [[Renderer|renderer]]
+    </details>
+  </details>
