@@ -95,17 +95,43 @@ The ids of players that were removed from the room's players list, reordered to 
 
 Whether to add the players to the top or bottom of the room's players list.
 
-### 2.4. `SetDiscProperties(id: int, type: int, data1: array, data2: array)`
+### 2.4. `SetDiscProperties(id: int, type: int, data1: Array<number>, data2: Array<int>)`
 
-(`type`=`0`: disc, `type`=`1`: player)(`id`)'s properties was set to (`data1`, `data2`).
+A disc's properties have just been modified.
 
-### 2.5. `PingData(array: array of int)`
+**Parameters:**
 
-ping values for all players was received. (player order is the same as the player list in the room state object.)
+- `id: int`
+
+  The id of player or disc whose disc properties have changed.
+
+- `type: int`
+
+  The type of object. Must be one of the following:
+  - 0: disc.
+  - 1: player.
+
+- `data1: Array<number>`
+  Must consist of the following properties of the disc in the same order:
+  `[x, y, xspeed, yspeed, xgravity, ygravity, radius, bCoeff, invMass, damping]`.
+
+- `data2: Array<int>`
+  Must consist of the following properties of the disc in the same order: 
+  `[color, cMask, cGroup]`.
+
+### 2.5. `PingData(array: Array<int>)`
+
+Ping values for all players have just been updated.
+
+**Parameters:**
+
+- `array: Array<int>`
+
+  The updated list of ping values for each player in the same order as the player list in the current room's RoomState object.
 
 ### 2.6. `RoomPropertiesChange(props: object)`
 
-The room's properties were changed.
+The room's properties have just been changed.
 
 **Parameters:**
 
@@ -132,7 +158,9 @@ The room's properties were changed.
 
 #### 3.1.1. `PlayerBallKick(playerId: int)`
 
-ball was kicked by player(`playerId`).
+The ball has just been kicked.
+
+ by player(`playerId`).
 
 #### 3.1.2. `TeamGoal(teamId: int)`
 
