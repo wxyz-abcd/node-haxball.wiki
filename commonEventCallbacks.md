@@ -8,7 +8,7 @@ These events can only be received by a host room.
 
 ### 1.1. `RoomLink(link: string)`
 
-The room link was received from Haxball's backend server. Called some time after a room is created successfully. This also happens when your room stops sending signal to Haxball's backend server, and starts it again after some time. This can happen if your connection gets interrupted or the room somehow becomes unstable due to bugs.
+The room link was received from Haxball's backend server. Called some time after a room is created successfully. Also called when your room stops sending signal to Haxball's backend server, and starts it again after some time. This can happen if your connection gets interrupted or the room somehow becomes unstable due to bugs.
 
 **Parameters:**
 
@@ -18,7 +18,7 @@ The room link was received from Haxball's backend server. Called some time after
 
 ### 1.2. `BansClear()`
 
-Called just after all bans have been cleared.
+All bans have been cleared.
 
 ### 1.3. `RoomRecaptchaModeChange(on: boolean)`
 
