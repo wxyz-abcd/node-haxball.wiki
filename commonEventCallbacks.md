@@ -20,7 +20,7 @@ The room link was received from Haxball's backend server. Called some time after
 
 Called just after all bans have been cleared.
 
-### `RoomRecaptchaModeChange(on: boolean)`
+### 1.3. `RoomRecaptchaModeChange(on: boolean)`
 
 The room's recaptcha mode was changed.
 
@@ -29,29 +29,6 @@ The room's recaptcha mode was changed.
 - `on: boolean`
 
   The new value for the room's recaptcha mode.
-
-### 1.3. `RoomPropertiesChange(props: object)`
-
-The room's properties were changed.
-
-**Parameters:**
-
-- `props: object`
-
-  The properties that were changed. The current structure of this object is as follows: 
-
-  ```ts
-  props = {
-    name: string | null,
-    password: string | null,
-    fakePassword: boolean | null,
-    geo: GeoLocation | null,
-    playerCount: int | null,
-    maxPlayerCount: int | null
-  }
-  ```
-
-  Note that only the changed keys will show up in `props`.
 
 ## 2. Host-Triggered Events
 
@@ -76,6 +53,29 @@ players(`idList`) were removed, reordered to match the order in `idList` and add
 ### 2.5. `PingData(array: array of int)`
 
 ping values for all players was received. (player order is the same as the player list in the room state object.)
+
+### 2.6. `RoomPropertiesChange(props: object)`
+
+The room's properties were changed.
+
+**Parameters:**
+
+- `props: object`
+
+  The properties that were changed. The current structure of this object is as follows: 
+
+  ```ts
+  props = {
+    name: string | null,
+    password: string | null,
+    fakePassword: boolean | null,
+    geo: GeoLocation | null,
+    playerCount: int | null,
+    maxPlayerCount: int | null
+  }
+  ```
+
+  Note that only the changed keys will show up in `props`.
 
 ## 3. Individually-Triggered Events
 
