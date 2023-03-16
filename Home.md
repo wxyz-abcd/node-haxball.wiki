@@ -8,6 +8,7 @@ Welcome to the documentation for node-haxball, the most powerful API to interact
     - Change received event message contents before processing.
     - Create fake events.
     - CustomEvents.
+    - Fake room properties.
   - Join rooms.
   - Render the game to a canvas.
     - Open source customizable renderer.
@@ -31,11 +32,17 @@ Welcome to the documentation for node-haxball, the most powerful API to interact
   - Language support.
   - Error codes.
   - Ability to update renderer/plugin/roomConfigs on the fly.
+  - Ability to use custom backend server and/or proxy server.
   - Lots of example plugins:
-    - controlOtherPlayers
-    - autoPlayDefensive
-    - balanceTeams
-    - opMode/anti-opMode
+    - controlOtherPlayers.
+    - autoPlayDefensive.
+    - balanceTeams.
+    - opMode/anti-opMode.
+  - Lots of web examples:
+    - complete and open-source Haxball frontend using the API with every feature working.
+    - complete and open-source replay viewer.
+    - complete and open-source sandbox mode.
+    - multi-join rooms.
   - more features incoming...
 
 ### List of contents:
