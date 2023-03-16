@@ -311,23 +311,65 @@ Room recording has just been started or stopped.
 
 #### 3.3.1. `PluginActiveChange(plugin: Plugin)`
 
-a plugin was activated/deactivated.
+A plugin has just been activated or deactivated.
+
+**Parameters:**
+
+- `plugin: Plugin`
+
+  The plugin which was activated or deactivated. This property stores the current activation status of the plugin: `plugin.active`.
 
 #### 3.3.2. `ConfigUpdate(oldRoomConfigObj: RoomConfig, newRoomConfigObj: RoomConfig)`
 
-an old roomConfig object(`oldRoomConfigObj`) was replaced by a new roomConfig object(`newRoomConfigObj`).
+The room's config object has just been replaced by a new one.
+
+**Parameters:**
+
+- `oldRoomConfigObj: RoomConfig`
+
+  The old RoomConfig object.
+
+- `newRoomConfigObj: RoomConfig`
+
+  The new RoomConfig object.
 
 #### 3.3.3. `RendererUpdate(oldRendererObj: Renderer, newRendererObj: Renderer)`
 
-an old renderer object(`oldRendererObj`) was replaced by a new renderer object(`newRendererObj`).
+The room's renderer object has just been replaced by a new one.
+
+**Parameters:**
+
+- `oldRendererObj: Renderer`
+
+  The old Renderer object.
+
+- `newRendererObj: Renderer`
+
+  The new Renderer object.
 
 #### 3.3.4. `PluginUpdate(oldPluginObj: Plugin, newPluginObj: Plugin)`
 
-an old plugin object(`oldPluginObj`) was replaced by a new plugin object(`newPluginObj`).
+An old plugin object has just been replaced by a new one.
+
+**Parameters:**
+
+- `oldPluginObj: Plugin`
+
+  The old Plugin object.
+
+- `newPluginObj: Plugin`
+
+  The new Plugin object.
 
 #### 3.3.5. `LanguageChange(abbr: string)`
 
-API's language abbreviation was changed to `abbr`.
+API's language has just been changed.
+
+**Parameters:**
+
+- `abbr: string`
+
+  The new language's abbreviation value.
 
 ## 4. Common Events
 
