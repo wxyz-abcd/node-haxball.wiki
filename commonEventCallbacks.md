@@ -415,23 +415,81 @@ An "auto" event has just been triggered to automatically move at least one, at m
 
 ### 4.3. `ScoreLimitChange(value: int, byId: int)`
 
-score limit was changed to (`value`) by player(`byId`).
+The score limit has just been changed.
+
+**Parameters:**
+
+- `value: int`
+
+   The new score limit value.
+
+- `byId: int`
+
+   Id of the player who triggered this event.
 
 ### 4.4. `TimeLimitChange(value: int, byId: int)`
 
-time limit was changed to (`value`) by player(`byId`).
+The time limit has just been changed.
+
+**Parameters:**
+
+- `value: int`
+
+   The new time limit value.
+
+- `byId: int`
+
+   Id of the player who triggered this event.
 
 ### 4.5. `PlayerAdminChange(id: int, isAdmin: boolean, byId: int)`
 
-player(`id`)'s admin status was changed to (`isAdmin`) by player(`byId`).
+A player's admin rights have just been given/taken.
+
+**Parameters:**
+
+- `id: int`
+
+   Id of the player whose admin rights have been given/taken.
+
+- `isAdmin: boolean`
+
+   The new admin rights status of the player whose id is `id`.
+
+- `byId: int`
+
+   Id of the player who triggered this event.
 
 ### 4.6. `PlayerAvatarChange(id: int, value: string)`
 
-player(`id`) changed its avatar to (`value`).
+A player has just changed his/her avatar.
+
+**Parameters:**
+
+- `id: int`
+
+   Id of the player who changed his/her avatar.
+
+- `value: string`
+
+   The new avatar value.
 
 ### 4.7. `PlayerTeamChange(id: int, teamId: int, byId: int)`
 
-player(`id`) was moved to team(`teamId`) by player(`byId`).
+A player has been moved to a different team.
+
+**Parameters:**
+
+- `id: int`
+
+   Id of the player who has been moved to a different team.
+
+- `teamId: int`
+
+   Id of the player's new team.
+
+- `byId: int`
+
+   Id of the player who triggered this event.
 
 ### 4.8. `StadiumChange(stadium: Stadium, byId: int)`
 
