@@ -14,7 +14,7 @@ This is the abbreviation of the current language. Defaults to `'GB'`. It is poss
 
 Returns all name mappings for the current language, namely `errorsMap`, `connectionStateTextMap` and `rendererTextMap` that are already described in section 2.1.
 
-### 1.3. `indices: { ErrorCodes: object, ConnectionStateTextMap: object, RendererTextIndices: object }` (read-only)
+### 1.3. `indices: { ErrorCodes: object, ConnectionState: object, RendererTextIndices: object }` (read-only)
 
 Returns the global name-to-integer mappings that shortly describe the language string.
 
