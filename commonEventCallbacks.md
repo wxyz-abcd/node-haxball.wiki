@@ -387,15 +387,11 @@ A player's synchronization status has just changed.
 
   The new synchronization status.
 
-### 4.2. `AutoTeams(playerId1: int, teamId1: int, playerId2: int, teamId2: int | null, byId: int | null)`
+### 4.2. `AutoTeams(playerId1: int, teamId1: int, playerId2: int | null, teamId2: int | null, byId: int)`
 
 An "auto" event has just been triggered to automatically move at least one, at most two players from spectators to teams.
 
 **Parameters:**
-
-- `playerId: int`
-
-  Id of the player who triggered the event.
 
 - `playerId1: int`
 
@@ -412,6 +408,10 @@ An "auto" event has just been triggered to automatically move at least one, at m
 - `teamId2: int | null`
 
   Id of the team which the second player was moved into, or `null` if there was only one spectator when this event was triggered.
+
+- `byId: int`
+
+  Id of the player who triggered the event.
 
 ### 4.3. `ScoreLimitChange(value: int, byId: int)`
 
