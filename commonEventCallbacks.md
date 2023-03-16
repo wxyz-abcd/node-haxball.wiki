@@ -69,11 +69,31 @@ An announcement was just made by the room host.
 
 ### 2.2. `PlayerHeadlessAvatarChange(id: int, value: string)`
 
-Player(`id`) changed its headless avatar to (`value`).
+A player has just changed his/her headless avatar.
 
-### 2.3. `PlayersOrderChange(idList: array of int, moveToTop: boolean)`
+**Parameters:**
 
-players(`idList`) were removed, reordered to match the order in `idList` and added back to the (top or bottom)(`moveToTop`) of the player list.
+- `id: int`
+
+  Id of the player who triggered this event.
+
+- `value: string`
+
+  The new headless avatar value.
+
+### 2.3. `PlayersOrderChange(idList: Array<int>, moveToTop: boolean)`
+
+The order of players have just been changed.
+
+**Parameters:**
+
+- `idList: Array<int>`
+
+The ids of players that were removed from the room's players list, reordered to match the order in `idList` and added back to the room's players list.
+
+- `moveToTop: boolean`
+
+Whether to add the players to the top or bottom of the room's players list.
 
 ### 2.4. `SetDiscProperties(id: int, type: int, data1: array, data2: array)`
 
