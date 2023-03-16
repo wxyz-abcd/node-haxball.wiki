@@ -375,11 +375,43 @@ API's language has just been changed.
 
 ### 4.1. `PlayerSyncChange(playerId: int, value: boolean)`
 
-player(`playerId`)'s synchronized status has changed to (`value`).
+A player's synchronization status has just changed.
 
-### 4.2. `AutoTeams(playerId1: int, teamId1: int, playerId2: int, teamId2: int, byId: int)`
+**Parameters:**
 
-"auto" button was used by player(`byId`), it caused player(`playerId1`) to join team(`teamId1`) and player(`playerId2`) to join team(`teamId2`).
+- `playerId: int`
+
+  Id of the player whose synchronization status was changed.
+
+- `value: boolean`
+
+  The new synchronization status.
+
+### 4.2. `AutoTeams(playerId1: int, teamId1: int, playerId2: int, teamId2: int | null, byId: int | null)`
+
+An "auto" event has just been triggered to automatically move at least one, at most two players from spectators to teams.
+
+**Parameters:**
+
+- `playerId: int`
+
+  Id of the player who triggered the event.
+
+- `playerId1: int`
+
+  Id of the first player affected by this event.
+
+- `teamId1: int`
+
+  Id of the team which the first player was moved into.
+
+- `playerId2: int | null`
+
+  Id of the second player affected by this event, or `null` if there was only one spectator when this event was triggered.
+
+- `teamId2: int | null`
+
+  Id of the team which the second player was moved into, or `null` if there was only one spectator when this event was triggered.
 
 ### 4.3. `ScoreLimitChange(value: int, byId: int)`
 
