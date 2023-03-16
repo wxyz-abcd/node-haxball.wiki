@@ -6,4 +6,4 @@ Welcome to the documentation for node-haxball, the most powerful API to interact
 
   - [[Installing the library|installing]]
   - [[Initialization|initialization]]
-  - [[Overview|overview]]
+  - [[API Overview|overview]]
