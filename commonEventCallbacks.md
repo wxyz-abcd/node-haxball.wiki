@@ -46,15 +46,26 @@ An announcement was just made by the room host.
 
 - `color: int`
 
-  The color of the announcement message.
+  The color of the announcement message. Range: -1 <= `color` < 16777216. 
+  - The color value can be converted into a rgba string via API's `Utils.numberToColor` function.
+  - The special value `-1` means `transparent` color.
 
 - `style: int`
 
-  The style of the announcement message.
+  The style of the announcement message. Must be one of the following:
+  - 0: use document's default font style.
+  - 1: fontWeight = "bold".
+  - 2: fontStyle = "italic".
+  - 3: fontSize = "12px".
+  - 4: fontWeight = "bold", fontSize = "12px".
+  - 5: fontWeight = "italic", fontSize = "12px".
 
 - `sound: int`
 
-  The sound of the announcement message.
+  The sound of the announcement message. Must be one of the following: 
+  - 0: no sound.
+  - 1: chat sound.
+  - 2: highlight sound.
 
 ### 2.2. `PlayerHeadlessAvatarChange(id: int, value: string)`
 
