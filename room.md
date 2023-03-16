@@ -6,7 +6,7 @@ The class/object that currently hosts all room operations. Can only be instantia
 
 These functions are used to create/join a room or room-like object.
 
-### 1.1. <u>`Room.create(createParams: object, commonParams: object): HaxballClient`</u>
+### 1.1. <u>`Room.create(createParams: object, commonParams: HaxballClient): HaxballClient`</u>
 
 Creates a room with given parameters.
 
@@ -62,11 +62,11 @@ Whether to show this room in the room list or not.
 
 Called when a exception is thrown by one of the client connections. clientConnectionObj is the connection object of the client that caused the exception. The connection will be closed just after this callback is executed.
 
-#### 1.1.2. commonParams: object
+#### 1.1.2. commonParams: HaxballClient
 
-Explained in section 1.2.2.
+A custom `HaxballClient`-like object. [[documentation|haxballClient]]
 
-### 1.2. <u>`join(joinParams: object, commonParams: object): HaxballClient`</u>
+### 1.2. <u>`join(joinParams: object, commonParams: HaxballClient): HaxballClient`</u>
 
 Tries to join a room using the given parameters.
 
@@ -94,83 +94,7 @@ An auth object that has to be initialized by `Utils.generateAuth()` or `Utils.au
 
 #### 1.2.2. commonParams: object
 
-This parameter is common for both `Room.create` and `Room.join` functions. The keys for this object can be grouped in two categories:
-
-##### 1.2.2.1. Properties
-
-###### 1.2.2.1.1. `storage: Storage`
-
-An object that stores information about the current player preferences. ([[documentation|storage]])
-
-###### 1.2.2.1.2. `noPluginMechanism: boolean`
-
-if `true`, renderer and plugin mechanism will not work. Should only be used for optimal performance. You have to define `Room._onXXXXXX` callbacks by yourself.
-
-###### 1.2.2.1.3. `useDefaultChatCommandMechanism: boolean`
-
-If `false`, you will have to write `onBeforeOperationReceived` and `onAfterOperationReceived` callbacks by yourself. By default, `onBeforeOperationReceived` is a function that determines whether a chat message is a command or not by looking at the chat message's first character(should be '!'); and `onAfterOperationReceived` is a function that blocks these command messages from being sent to the clients. All plugins can run their own `onOperationReceived` after this `onBeforeOperationReceived` function call, and all of them can block/modify all messages before the messages reach to `onAfterOperationReceived`.
-
-###### 1.2.2.1.4. `config: RoomConfig | null`
-
-The `RoomConfig` object that contains all the main callbacks of this room. Default value is `null`. Note that the api will generate an empty config if you do not provide one. Look at examples/roomConfigs/method2 folder for example RoomConfigs to use here, or src/roomConfigTemplate_method2.js for a template RoomConfig that contains all callbacks. ([[documentation|roomConfig]])
-
-###### 1.2.2.1.5. `renderer: Renderer | null`
-
-The `Renderer` object that will render the game. The object should be derived from the provided `Renderer` class. Default value is `null`. Look at examples/renderers folder for example RoomConfigs to use here, or src/rendererTemplate.js for a template Renderer that contains all callbacks. ([[documentation|renderer]])
-
-###### 1.2.2.1.6. `plugins: Array<Plugin>`
-
-An array of `Plugin` objects to be used. the objects should be derived from the provided `Plugin` class. Default value is `[]`. Look at examples/plugins folder for example Plugins to use here, or src/pluginTemplate.js for a template Plugin that contains all callbacks. ([[documentation|plugin]])
-
-###### 1.2.2.1.7. `version: int`
-
-Haxball's version number. Other clients cannot join this room if their version number is different than this number. Default value is `9`.
-
-###### 1.2.2.1.8. `kickTimeout: int`
-
-When we kick the ball, it causes us to release kick button by default. This API changes it so that it causes a timeout that makes us automatically press kick button again. We may assign a negative value to disable this feature. Default value is `-1`.
-
-##### 1.2.2.2. Callbacks
-
-###### 1.2.2.2.1. `onSuccess(room: Room)`
-
-Called when joining or creating a room was successful.
-
-<u>**Parameters:**</u>
-
-- `room: Room`: The room that succeeded in being created/joined.
-
-###### 1.2.2.2.2. `onFailure(error: HBError)`
-
-Called when Joining a room failed.
-
-<u>**Parameters:**</u>
-
-- `error: HBError`: The error that caused the failure.
-
-###### 1.2.2.2.3. `onLeave(msg: HBError)`
-
-Triggered while leaving the room.
-
-<u>**Parameters:**</u>
-
-- `msg: HBError`: The reason of leaving the room.
-
-###### 1.2.2.2.4. `onConnectionStateChange(state: ConnectionState)`
-
-Triggered when the connection's state changed.
-
-<u>**Parameters:**</u>
-
-- `state: ConnectionState`: The new connection state.
-
-###### 1.2.2.2.5. `onReverseConnection()`
-
-Triggered while starting to try the reverse connection method while joining a room.
-
-###### 1.2.2.2.6. `onRequestRecaptcha()`
-
-Triggered when recaptcha is requested from the backend server while joining or creating a room.
+A custom `HaxballClient`-like object. [[documentation|haxballClient]]
 
 ### 1.3. <u>`sandbox(callbacks: object, options: object): SandboxRoom`</u>
 
