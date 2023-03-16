@@ -1,6 +1,6 @@
 # Callback
 
-This object consists of functions regarding event callbacks.
+This object consists of functions regarding event callbacks. Here is a detailed [[document|commonEventCallbacks]] on default event callbacks for this API.
 
 ## `add(eventName: string, metadata: object): void`
 
