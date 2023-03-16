@@ -160,47 +160,119 @@ The room's properties have just been changed.
 
 The ball has just been kicked.
 
- by player(`playerId`).
+**Parameters:**
+
+- `playerId: int`
+
+  Id of the player who kicked the ball.
 
 #### 3.1.2. `TeamGoal(teamId: int)`
 
-goal was scored by team(`teamId`).
+A goal has just been scored.
+
+**Parameters:**
+
+- `teamId: int`
+
+  Id of the team who scored the goal.
 
 #### 3.1.3. `GameEnd(winningTeamId: int)`
 
-game was won by team(`winningTeamId`).
+The game has just ended.
+
+**Parameters:**
+
+- `winningTeamId: int`
+
+  Id of the team who won the game.
 
 #### 3.1.4. `GameTick()`
 
-runs on each game tick. (lots of times per second)
+A game tick has just occurred.
+
+**Note:**
+
+This will run a lot of times per second. Be careful not to make too many calculations here, otherwise the game might slow down.
 
 #### 3.1.5. `KickOff()`
 
-game kicked off.
+The game has just kicked-off.
 
 #### 3.1.6. `TimeIsUp()`
 
-time is up.
+The game has just ended by timeout.
 
 #### 3.1.7. `PositionsReset()`
 
-positions were reset just after a goal.
+The positions have just been reset. This event happens just after a new game has been started or a goal has been scored. The player positions are reset to their corresponding spawn points defined in the current room's Stadium object.
 
 #### 3.1.8. `LocalFrame(localFrameNo: int)`
 
-new game frame was received.
+A new game frame number has just occurred. This is just like a game tick, but with a reference frame no value. In the future, this event might be merged with the GameTick event.
+
+**Parameters:**
+
+- `localFrameNo: int`
+
+  An independent and always increasing frame number value.
 
 #### 3.1.9. `CollisionDiscVsDisc(discId1: int, discPlayerId1: int, discId2: int, discPlayerId2: int)`
 
-a collision happened between disc(`discId1`, `playerId1`) and disc(`discId2`, `playerId2`).
+A collision has just happened between two discs.
+
+**Parameters:**
+
+- `discId1: int`
+
+  Id of the first collided disc.
+
+- `playerId1: int`
+
+  The player's id that the first disc belongs to. If the disc is not a player's disc, this value will be null.
+
+- `discId2: int`
+
+  Id of the second collided disc.
+
+- `playerId2: int`
+
+  The player's id that the second disc belongs to. If the disc is not a player's disc, this value will be null.
 
 #### 3.1.10. `CollisionDiscVsSegment(discId: int, discPlayerId: int, segmentId: int)`
 
-a collision happened between disc(`discId`, `discPlayerId`) and segment(`segmentId`).
+A collision has just happened between a disc and a segment.
+
+**Parameters:**
+
+- `discId: int`
+
+  Id of the collided disc.
+
+- `discPlayerId: int`
+
+  The player's id that the disc belongs to. If the disc is not a player's disc, this value will be null.
+
+- `segmentId: int`
+
+  Id of the collided segment.
 
 #### 3.1.11. `CollisionDiscVsPlane(discId: int, discPlayerId: int, planeId: int)`
 
-a collision happened between disc(`discId`, `discPlayerId`) and plane(`planeId`).
+A collision has just happened between a disc and a plane.
+
+**Parameters:**
+
+- `discId: int`
+
+  Id of the collided disc.
+
+- `discPlayerId: int`
+
+  The player's id that the disc belongs to. If the disc is not a player's disc, this value will be null.
+
+- `planeId: int`
+
+  Id of the collided plane.
 
 ### 3.2. Local Events
 
