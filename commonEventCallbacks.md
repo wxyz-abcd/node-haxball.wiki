@@ -683,13 +683,45 @@ Beware that these callbacks do not exist in Renderer objects, but they do in all
 
 ### 5.1. `modifyPlayerData(playerId: int, name: string, flag: string, avatar: string, conn: string, auth: string)`
 
-If defined, modifies the player's `name`, `flag` and `avatar` values just before the player has joined the room.
+If defined, modifies the player's properties just before the player has joined the room.
 
-Expected return values:
-- `null`: Blocks the player from joining the room
-- `[modifiedName, modifiedFlag, modifiedAvatar]`: Modifies the name, flag and avatar values.
+**Parameters:**
 
-Example usage:
+- `playerId: int`
+
+   Id of the new player who is about to join the room.
+
+- `name: int`
+
+   Name of the new player who is about to join the room.
+
+- `flag: string`
+
+   Country code of the new player who is about to join the room.
+
+- `avatar: string`
+
+   Avatar of the new player who is about to join the room.
+
+- `conn: string`
+
+   Connection string of the new player who is about to join the room.
+
+- `auth: string`
+
+   Auth string of the new player who is about to join the room.
+
+**Expected return values:**
+
+- `return null`:
+
+   Blocks the player from joining the room.
+
+- `return [modifiedName: string, modifiedFlag: string, modifiedAvatar: string]`: 
+
+   Modifies the name, flag and avatar values.
+
+**Example usage:**
 
 ```js
 this.modifyPlayerData = function(playerId, name, flag, avatar, conn, auth){
@@ -707,9 +739,27 @@ this.modifyPlayerData = function(playerId, name, flag, avatar, conn, auth){
 
 If defined, runs for all players except host in a host room. Modifies the `ping` value of the player whose id is `playerId`. 
 
-NOTE: Host player's ping will not change using this callback. In order to change host player's ping, you need to modify `room.hostPing` value directly.
+**NOTE:**
 
-Example usage: 
+Host player's ping will not change using this callback. In order to change host player's ping, you need to modify `room.hostPing` value directly.
+
+**Parameters:**
+
+- `playerId: int`
+
+   Id of the current player.
+
+- `ping: int`
+
+   Current ping value of the current player.
+
+**Expected return values:**
+
+- `return newPing: int`:
+
+   Sets the ping of the current player to `newPing`.
+
+**Example usage:**
 
 ```js
 this.modifyPlayerPing = function(playerId, ping){
@@ -720,6 +770,18 @@ this.modifyPlayerPing = function(playerId, ping){
 ### 5.3. `newPing = modifyClientPing(ping: int)`
 
 If defined, runs only for the current player in a client room and modifies its `ping` value.
+
+**Parameters:**
+
+- `ping: int`
+
+   Current ping value of the current player.
+
+**Expected return values:**
+
+- `return newPing: int`:
+
+   Sets the ping of the current player to `newPing`.
 
 Example usage: 
 
@@ -733,7 +795,19 @@ this.modifyClientPing = function(ping){
 
 If defined, expects us to return the physics engine's new current `frameNo` value, which tells the physics engine that it is currently on a different frame than expected, which causes your player to look laggy to your opponents, especially on extrapolated clients.
 
-Example usage:
+**Parameters:**
+
+- `frameNo: int`
+
+   Current frameNo value of the physics engine.
+
+**Expected return values:**
+
+- `return newFrameNo: int`:
+
+   Sets the frameNo of the physics engine to `newFrameNo`.
+
+Example usage: (This is also known as the "opMode" cheat)
 
 ```js
 this.modifyFrameNo = function(frameNo){
@@ -741,13 +815,40 @@ this.modifyFrameNo = function(frameNo){
 };
 ```
 
-### 5.5. `acceptEvent = onOperationReceived(type: int, msg: any, globalFrameNo: int, clientFrameNo: int)`
+### 5.5. `acceptEvent = onOperationReceived(type: int, msg: object, globalFrameNo: int, clientFrameNo: int)`
 
-If defined, runs for each message received from clients in a host room. `type` is the type of the operation, `msg` is the original message object. We may modify `msg`'s contents directly here as we wish. `globalFrameNo` is the global frame no, and `clientFrameNo` is the client frame no values at the time that the message was received.
+If defined, runs for each message received from all clients in a host room.
+
+**Parameters:**
+
+- `type: int`
+
+   Type of the received message. We have to look it up in the global `OperationType` object to understand what type of message it actually is.
+
+- `msg: object`
+
+   The original message object. We can directly modify all contents of this object here as we wish.
+
+- `globalFrameNo: int`
+
+   The global frame no that host's physics engine is at, at the time that the message is received.
+
+- `clientFrameNo: int`
+
+   The frame no that this client's physics engine is at, at the time that the message is received.
+
+**Expected return values:**
+
+- `return newFrameNo: int`:
+
+   Sets the frameNo of the physics engine to `newFrameNo`.
 
 Expected return values:
+
   - `true`: accept event.
+
   - `false`: block message from being processed. 
+
   - `throw exception`: break the connection of the sender of this message.
 
 Example usage:
