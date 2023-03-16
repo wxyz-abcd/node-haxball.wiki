@@ -1,5 +1,5 @@
 node-haxball
-* [[Home|Home.md]]
-* [[Installing|installing.md]]
-* [[Initialization|initialization.md]]
-* [[API Overview|overview.md]]
+* [[Home|Home]]
+* [[Installing|installing]]
+* [[Initialization|initialization]]
+* [[API Overview|overview]]
