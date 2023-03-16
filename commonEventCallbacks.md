@@ -597,8 +597,6 @@ A player has just activated or deactivated his/her chat indicator.
 
 ### 4.16. `PlayerLeave(playerObj: Player, reason: string | null, isBanned: boolean, byId: int)`
 
-player(`playerObj`) has left the room (or was kicked or banned, i.e. `isBanned`) by player(`byId`) with reason(`reason`).
-
 A player has just left the room.
 
 **Parameters:**
@@ -617,23 +615,67 @@ A player has just left the room.
 
 - `byId: int`
 
-   Id of the player who kicked/banned the player. If `reason` is `null`, this value is ignored.
+   Id of the player who has kicked/banned the player. If `reason` is `null`, this value is ignored.
 
 ### 4.17. `TeamColorsChange(teamId: int, value: TeamColors, byId: int)`
 
-team(`teamId`)'s colors were changed to (`value`) by player(`byId`).
+A player has just left the room.
+
+**Parameters:**
+
+- `teamId: int`
+
+   The team whose colors have been changed.
+
+- `value: TeamColors`
+
+   The new team colors value.
+
+- `byId: int`
+
+   Id of the player who has changed the team colors.
 
 ### 4.18. `KickRateLimitChange(min: int, rate: int, burst: int, byId: int)`
 
-room's kick rate limit was set to (`min`, `rate`, `burst`) by player(`byId`).
+The room's kick rate limit has just been changed.
+
+**Parameters:**
+
+- `min: int`
+
+   The new `min` part of kick rate limit.
+
+- `rate: int`
+
+   The new `rate` part of kick rate limit.
+
+- `burst: int`
+
+   The new `burst` part of kick rate limit.
+
+- `byId: int`
+
+   Id of the player who has changed the kick rate limit.
 
 ### 4.19. `GameStart(byId: int)`
 
-game was started by player(`byId`).
+The game has just been started.
+
+**Parameters:**
+
+- `byId: int`
+
+   Id of the player who has started the game.
 
 ### 4.20. `GameStop(byId: int)`
 
-game was stopped by player(`byId`).
+The game has just been stopped.
+
+**Parameters:**
+
+- `byId: int`
+
+   Id of the player who has stopped the game.
 
 ## 5. Modifier Callbacks
 
