@@ -278,15 +278,34 @@ A collision has just happened between a disc and a plane.
 
 #### 3.2.1. `ExtrapolationChange(value: int)`
 
-extrapolation was set to (`value`).
+The local extrapolation value has just been changed.
+
+**Parameters:**
+
+- `value: int`
+
+  The new extrapolation value in milliseconds. Range: `-200 <= value <= 200`.
 
 #### 3.2.2. `HandicapChange(value: int)`
 
-handicap was set to (`value`).
+The local ping handicap value has just been changed.
+
+**Parameters:**
+
+- `value: int`
+
+  The new ping handicap value in milliseconds. Range: `0 <= value <= 300`.
 
 #### 3.2.3. `RoomRecordingChange(value: true | ArrayBuffer)`
 
-recording started(`value`=`true`) or stopped(`value` is `arraybuffer`).
+Room recording has just been started or stopped.
+
+**Parameters:**
+
+- `value: true | ArrayBuffer`
+
+  - If `value` is `true`, recording has just been started,
+  - Else, the recording has just stopped and the recorded data is returned in `value` as an `ArrayBuffer`. You might want to write the contents to a version-3 replay file.
 
 ### 3.3. API Events
 
