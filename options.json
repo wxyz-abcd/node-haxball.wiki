@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "item": "{{#levelRepeat}}  {{/levelRepeat}}* [{{{title}}}]({{{link}}})\n",
+    "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
+    "category-1": "{{{subitems}}}\n"
+  },
+  "rules": {
+    "order": [
+      "Home.md",
+      "Installing:-installing.md",
+      "Initialization:-initialization.md",
+      "API Overview:-overview.md"
+    ]
+  },
+  "separator": ":-",
+  "linkTemplate": "https://github.com/wxyz-abcd/node-haxball/wiki/%s",
+  "menuFile": "_Sidebar.md",
+  "multilang": true,
+  "menuOnly": true
+}
