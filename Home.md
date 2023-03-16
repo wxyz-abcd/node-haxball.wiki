@@ -39,7 +39,7 @@ Welcome to the documentation for node-haxball, the most powerful API to interact
     - balanceTeams.
     - opMode/anti-opMode.
   - Lots of web examples:
-    - complete and open-source Haxball frontend using the API with every feature working.
+    - complete and open-source Haxball frontend with every feature working.
     - complete and open-source replay viewer.
     - complete and open-source sandbox mode.
     - multi-join rooms.
