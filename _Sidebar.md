@@ -2,3 +2,22 @@
   * [[Installing|installing]]
   * [[Initialization|initialization]]
   * [[API Overview|overview]]
+    * Constants
+      * [[OperationType|operationType]]
+      * [[VariableType|variableType]]
+      * [[ConnectionState|connectionState]]
+      * [[AllowFlags|allowFlags]]
+      * [[CollisionFlags|collisionFlags]]
+    * Interfaces
+      * [[Callback|callback]]
+      * [[Utils|utils]]
+      * [[Room|room]]
+      * [[Replay|replay]]
+      * [[Query|query]]
+      * [[Language|language]]
+      * [[Errors|errors]]
+      * [[Impl|impl]]
+    * Classes
+      * [[RoomConfig|roomConfig]]
+      * [[Plugin|plugin]]
+      * [[Renderer|renderer]]
