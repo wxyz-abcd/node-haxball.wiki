@@ -6,7 +6,7 @@ There are 6 types of event callbacks in this API.
 
 These events can only be received by a host room.
 
-### `RoomLink(link: string)`
+### 1.1. `RoomLink(link: string)`
 
 The room link was received from Haxball's backend server. Called some time after a room is created successfully. This also happens when your room stops sending signal to Haxball's backend server, and starts it again after some time. This can happen if your connection gets interrupted or the room somehow becomes unstable due to bugs.
 
@@ -16,7 +16,7 @@ The room link was received from Haxball's backend server. Called some time after
 
   The room link that was just received.
 
-### `BansClear()`
+### 1.2. `BansClear()`
 
 Called just after all bans have been cleared.
 
@@ -30,7 +30,7 @@ The room's recaptcha mode was changed.
 
   The new value for the room's recaptcha mode.
 
-### `RoomPropertiesChange(props: object)`
+### 1.3. `RoomPropertiesChange(props: object)`
 
 The room's properties were changed.
 
@@ -57,23 +57,23 @@ The room's properties were changed.
 
 These events can only be triggered by the room's host.
 
-### `Announcement(msg: string, color: int, style: int, sound: int)`
+### 2.1. `Announcement(msg: string, color: int, style: int, sound: int)`
 
 a message(`msg`) with properties(`color`, `style`, `sound`) was announced by the room host.
 
-### `PlayerHeadlessAvatarChange(id: int, value: string)`
+### 2.2. `PlayerHeadlessAvatarChange(id: int, value: string)`
 
 Player(`id`) changed its headless avatar to (`value`).
 
-### `PlayersOrderChange(idList: array of int, moveToTop: boolean)`
+### 2.3. `PlayersOrderChange(idList: array of int, moveToTop: boolean)`
 
 players(`idList`) were removed, reordered to match the order in `idList` and added back to the (top or bottom)(`moveToTop`) of the player list.
 
-### `SetDiscProperties(id: int, type: int, data1: array, data2: array)`
+### 2.4. `SetDiscProperties(id: int, type: int, data1: array, data2: array)`
 
 (`type`=`0`: disc, `type`=`1`: player)(`id`)'s properties was set to (`data1`, `data2`).
 
-### `PingData(array: array of int)`
+### 2.5. `PingData(array: array of int)`
 
 ping values for all players was received. (player order is the same as the player list in the room state object.)
 
@@ -81,165 +81,165 @@ ping values for all players was received. (player order is the same as the playe
 
 ### 3.1. Game Events
 
-#### `PlayerBallKick(playerId: int)`
+#### 3.1.1. `PlayerBallKick(playerId: int)`
 
 ball was kicked by player(`playerId`).
 
-#### `TeamGoal(teamId: int)`
+#### 3.1.2. `TeamGoal(teamId: int)`
 
 goal was scored by team(`teamId`).
 
-#### `GameEnd(winningTeamId: int)`
+#### 3.1.3. `GameEnd(winningTeamId: int)`
 
 game was won by team(`winningTeamId`).
 
-#### `GameTick()`
+#### 3.1.4. `GameTick()`
 
 runs on each game tick. (lots of times per second)
 
-#### `KickOff()`
+#### 3.1.5. `KickOff()`
 
 game kicked off.
 
-#### `TimeIsUp()`
+#### 3.1.6. `TimeIsUp()`
 
 time is up.
 
-#### `PositionsReset()`
+#### 3.1.7. `PositionsReset()`
 
 positions were reset just after a goal.
 
-#### `LocalFrame(localFrameNo: int)`
+#### 3.1.8. `LocalFrame(localFrameNo: int)`
 
 new game frame was received.
 
-#### `CollisionDiscVsDisc(discId1: int, discPlayerId1: int, discId2: int, discPlayerId2: int)`
+#### 3.1.9. `CollisionDiscVsDisc(discId1: int, discPlayerId1: int, discId2: int, discPlayerId2: int)`
 
 a collision happened between disc(`discId1`, `playerId1`) and disc(`discId2`, `playerId2`).
 
-#### `CollisionDiscVsSegment(discId: int, discPlayerId: int, segmentId: int)`
+#### 3.1.10. `CollisionDiscVsSegment(discId: int, discPlayerId: int, segmentId: int)`
 
 a collision happened between disc(`discId`, `discPlayerId`) and segment(`segmentId`).
 
-#### `CollisionDiscVsPlane(discId: int, discPlayerId: int, planeId: int)`
+#### 3.1.11. `CollisionDiscVsPlane(discId: int, discPlayerId: int, planeId: int)`
 
 a collision happened between disc(`discId`, `discPlayerId`) and plane(`planeId`).
 
 ### 3.2. Local Events
 
-#### `ExtrapolationChange(value: int)`
+#### 3.2.1. `ExtrapolationChange(value: int)`
 
 extrapolation was set to (`value`).
 
-#### `HandicapChange(value: int)`
+#### 3.2.2. `HandicapChange(value: int)`
 
 handicap was set to (`value`).
 
-#### `RoomRecordingChange(value: true | ArrayBuffer)`
+#### 3.2.3. `RoomRecordingChange(value: true | ArrayBuffer)`
 
 recording started(`value`=`true`) or stopped(`value` is `arraybuffer`).
 
 ### 3.3. API Events
 
-#### `PluginActiveChange(plugin: Plugin)`
+#### 3.3.1. `PluginActiveChange(plugin: Plugin)`
 
 a plugin was activated/deactivated.
 
-#### `ConfigUpdate(oldRoomConfigObj: RoomConfig, newRoomConfigObj: RoomConfig)`
+#### 3.3.2. `ConfigUpdate(oldRoomConfigObj: RoomConfig, newRoomConfigObj: RoomConfig)`
 
 an old roomConfig object(`oldRoomConfigObj`) was replaced by a new roomConfig object(`newRoomConfigObj`).
 
-#### `RendererUpdate(oldRendererObj: Renderer, newRendererObj: Renderer)`
+#### 3.3.3. `RendererUpdate(oldRendererObj: Renderer, newRendererObj: Renderer)`
 
 an old renderer object(`oldRendererObj`) was replaced by a new renderer object(`newRendererObj`).
 
-#### `PluginUpdate(oldPluginObj: Plugin, newPluginObj: Plugin)`
+#### 3.3.4. `PluginUpdate(oldPluginObj: Plugin, newPluginObj: Plugin)`
 
 an old plugin object(`oldPluginObj`) was replaced by a new plugin object(`newPluginObj`).
 
-#### `LanguageChange(abbr: string)`
+#### 3.3.5. `LanguageChange(abbr: string)`
 
 API's language abbreviation was changed to `abbr`.
 
 ## 4. Common Events
 
-### `PlayerSyncChange(playerId: int, value: boolean)`
+### 4.1. `PlayerSyncChange(playerId: int, value: boolean)`
 
 player(`playerId`)'s synchronized status has changed to (`value`).
 
-### `AutoTeams(playerId1: int, teamId1: int, playerId2: int, teamId2: int, byId: int)`
+### 4.2. `AutoTeams(playerId1: int, teamId1: int, playerId2: int, teamId2: int, byId: int)`
 
 "auto" button was used by player(`byId`), it caused player(`playerId1`) to join team(`teamId1`) and player(`playerId2`) to join team(`teamId2`).
 
-### `ScoreLimitChange(value: int, byId: int)`
+### 4.3. `ScoreLimitChange(value: int, byId: int)`
 
 score limit was changed to (`value`) by player(`byId`).
 
-### `TimeLimitChange(value: int, byId: int)`
+### 4.4. `TimeLimitChange(value: int, byId: int)`
 
 time limit was changed to (`value`) by player(`byId`).
 
-### `PlayerAdminChange(id: int, isAdmin: boolean, byId: int)`
+### 4.5. `PlayerAdminChange(id: int, isAdmin: boolean, byId: int)`
 
 player(`id`)'s admin status was changed to (`isAdmin`) by player(`byId`).
 
-### `PlayerAvatarChange(id: int, value: string)`
+### 4.6. `PlayerAvatarChange(id: int, value: string)`
 
 player(`id`) changed its avatar to (`value`).
 
-### `PlayerTeamChange(id: int, teamId: int, byId: int)`
+### 4.7. `PlayerTeamChange(id: int, teamId: int, byId: int)`
 
 player(`id`) was moved to team(`teamId`) by player(`byId`).
 
-### `StadiumChange(stadium: Stadium, byId: int)`
+### 4.8. `StadiumChange(stadium: Stadium, byId: int)`
 
 room's current stadium was set to (`stadium`) by player(`byId`).
 
-### `TeamsLockChange(value: boolean, byId: int)`
+### 4.9. `TeamsLockChange(value: boolean, byId: int)`
 
 room's team lock status was set to (`value`) by player(`byId`).
 
-### `PlayerObjectCreated(playerObj: Player)`
+### 4.10. `PlayerObjectCreated(playerObj: Player)`
 
 a player object(`playerObj`) was created.
 
-### `PlayerJoin(playerObj: Player)`
+### 4.11. `PlayerJoin(playerObj: Player)`
 
 a player(`playerObj`) joined the room.
 
-### `GamePauseChange(isPaused: boolean, byId: int)`
+### 4.12. `GamePauseChange(isPaused: boolean, byId: int)`
 
 room's game paused status was set to (`isPaused`) by player(`byId`).
 
-### `PlayerChat(id: int, message: string)`
+### 4.13. `PlayerChat(id: int, message: string)`
 
 a chat message with content(`message`) was received from player(`id`).
 
-### `PlayerInputChange(id: int, value: int)`
+### 4.14. `PlayerInputChange(id: int, value: int)`
 
 player(`id`)'s input has changed to (`value`).
 
-### `PlayerChatIndicatorChange(id: int, value: boolean)`
+### 4.15. `PlayerChatIndicatorChange(id: int, value: boolean)`
 
 player(`id`)'s chat indicator status has changed to (`value`).
 
-### `PlayerLeave(playerObj: Player, reason: string, isBanned: boolean, byId: int)`
+### 4.16. `PlayerLeave(playerObj: Player, reason: string, isBanned: boolean, byId: int)`
 
 player(`playerObj`) has left the room (or was kicked or banned, i.e. `isBanned`) by player(`byId`) with reason(`reason`).
 
-### `TeamColorsChange(teamId: int, value: TeamColors, byId: int)`
+### 4.17. `TeamColorsChange(teamId: int, value: TeamColors, byId: int)`
 
 team(`teamId`)'s colors were changed to (`value`) by player(`byId`).
 
-### `KickRateLimitChange(min: int, rate: int, burst: int, byId: int)`
+### 4.18. `KickRateLimitChange(min: int, rate: int, burst: int, byId: int)`
 
 room's kick rate limit was set to (`min`, `rate`, `burst`) by player(`byId`).
 
-### `GameStart(byId: int)`
+### 4.19. `GameStart(byId: int)`
 
 game was started by player(`byId`).
 
-### `GameStop(byId: int)`
+### 4.20. `GameStop(byId: int)`
 
 game was stopped by player(`byId`).
 
@@ -334,6 +334,6 @@ this.onOperationReceived = function(type, msg, globalFrameNo, clientFrameNo, cus
 
 ## 6. Custom Events
 
-### `CustomEvent(type: int, data: object, byId: int)`
+### 6.1. `CustomEvent(type: int, data: object, byId: int)`
 
 a custom event(`type`, `data`) was triggered by player(`byId`). custom-(host,client)s-only.
