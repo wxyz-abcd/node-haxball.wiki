@@ -88,11 +88,10 @@ Triggered when recaptcha is requested from the backend server while joining or c
 
 This function cancels the process of joining a room. Does nothing if not currently trying to join a room. 
 
-### 3.2. `useRecaptchaToken(token)`
+### 3.2. `useRecaptchaToken(token: string)`
 
-Should be used to send the recaptcha token after `onRequestRecaptcha` event occurred. Currently only working while creating a room. Workaround: In order to send the token to try and join a recaptcha-protected room, cleanup old resources and use `Room.join` with the new token.
+Should be used to send the recaptcha token after `onRequestRecaptcha` callback is called. Currently only working while creating a room. Workaround: In order to send the token to try and join a recaptcha-protected room, cleanup old resources and use `Room.join` with the new token.
 
+<u>**Parameters:**</u>
 
-
-
-
+- `token: string`: The recaptcha token.
