@@ -1,6 +1,6 @@
 # HaxballClient
 
-The keys for this object can be grouped in two categories:
+The keys for this object can be grouped in three categories:
 
 ## 1. Properties
 
