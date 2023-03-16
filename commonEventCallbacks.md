@@ -8,19 +8,50 @@ These events can only be received by a host room.
 
 ### `RoomLink(link: string)`
 
-Room link was received.
+The room link was received from Haxball's backend server. Called some time after a room is created successfully. This also happens when your room stops sending signal to Haxball's backend server, and starts it again after some time. This can happen if your connection gets interrupted or the room somehow becomes unstable due to bugs.
+
+**Parameters:**
+
+- `link: string`
+
+  The room link that was just received.
 
 ### `BansClear()`
 
-All bans were cleared.
+Called just after all bans have been cleared.
 
 ### `RoomRecaptchaModeChange(on: boolean)`
 
-The room's recaptcha mode was set to (`on`).
+The room's recaptcha mode was changed.
+
+**Parameters:**
+
+- `on: boolean`
+
+  The new value for the room's recaptcha mode.
 
 ### `RoomPropertiesChange(props: object)`
 
-room's properties(`props`) were changed.
+The room's properties were changed.
+
+**Parameters:**
+
+- `props: object`
+
+  The properties that were changed. The current structure of this object is as follows: 
+
+  ```ts
+  props = {
+    name: string | null,
+    password: string | null,
+    fakePassword: boolean | null,
+    geo: GeoLocation | null,
+    playerCount: int | null,
+    maxPlayerCount: int | null
+  }
+  ```
+
+  Note that only the changed keys will show up in `props`.
 
 ## 2. Host-Triggered Events
 
