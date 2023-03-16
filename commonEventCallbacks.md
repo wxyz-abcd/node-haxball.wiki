@@ -724,7 +724,7 @@ If defined, runs only for the current player in a client room and modifies its `
 Example usage: 
 
 ```js
-this.modifyClientPing = function(playerId, ping){
+this.modifyClientPing = function(ping){
   return 100000 + ping*ping*ping; // set your ping to 100000 + its original value cubed;
 };
 ```
@@ -768,6 +768,22 @@ this.onOperationReceived = function(type, msg, globalFrameNo, clientFrameNo, cus
 
 ## 6. Custom Events
 
+These events will only work on host or client rooms that are using this API. The other players will still be able to play the game normally unless these events trigger an important physical change. Synchronization issues might arise in such cases, and the solution to these issues is to create your own Haxball website with this API and invite people there.
+
 ### 6.1. `CustomEvent(type: int, data: object, byId: int)`
 
-a custom event(`type`, `data`) was triggered by player(`byId`). custom-(host,client)s-only.
+A custom event has just been triggered.
+
+**Parameters:**
+
+- `type: int`
+
+   Any integer value to hold the type of the custom event.
+
+- `data: object`
+
+   Any JSON object to store the properties of the custom event. This object is converted to a string and sent/received by Haxball's original event mechanism.
+
+- `byId: int`
+
+   Id of the player who has triggered this custom event.
