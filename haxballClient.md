@@ -36,6 +36,10 @@ Haxball's version number. Other clients cannot join this room if their version n
 
 When we kick the ball, it causes us to release kick button by default. This API changes it so that it causes a timeout that makes us automatically press kick button again. We may assign a negative value to disable this feature. Default value is `-1`.
 
+### 1.9 `room: Room`
+
+This value is `null` until joinRoom or createRoom operation is successful. After that, a pointer to the created/joined room object is auto-assigned to this variable. Do not modify this value.
+
 ## 2. Callbacks
 
 ### 2.1. `onSuccess(room: Room)`
