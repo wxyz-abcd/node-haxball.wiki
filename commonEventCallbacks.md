@@ -381,7 +381,7 @@ A player's synchronization status has just changed.
 
 - `playerId: int`
 
-  Id of the player whose synchronization status was changed.
+  Id of the player whose synchronization status has changed.
 
 - `value: boolean`
 
@@ -411,7 +411,7 @@ An "auto" event has just been triggered to automatically move at least one, at m
 
 - `byId: int`
 
-  Id of the player who triggered the event.
+  Id of the player who has triggered the event.
 
 ### 4.3. `ScoreLimitChange(value: int, byId: int)`
 
@@ -425,7 +425,7 @@ The score limit has just been changed.
 
 - `byId: int`
 
-   Id of the player who triggered this event.
+   Id of the player who has triggered this event.
 
 ### 4.4. `TimeLimitChange(value: int, byId: int)`
 
@@ -439,7 +439,7 @@ The time limit has just been changed.
 
 - `byId: int`
 
-   Id of the player who triggered this event.
+   Id of the player who has triggered this event.
 
 ### 4.5. `PlayerAdminChange(id: int, isAdmin: boolean, byId: int)`
 
@@ -457,7 +457,7 @@ A player's admin rights have just been given/taken.
 
 - `byId: int`
 
-   Id of the player who triggered this event.
+   Id of the player who has triggered this event.
 
 ### 4.6. `PlayerAvatarChange(id: int, value: string)`
 
@@ -467,7 +467,7 @@ A player has just changed his/her avatar.
 
 - `id: int`
 
-   Id of the player who changed his/her avatar.
+   Id of the player who has changed his/her avatar.
 
 - `value: string`
 
@@ -489,43 +489,135 @@ A player has been moved to a different team.
 
 - `byId: int`
 
-   Id of the player who triggered this event.
+   Id of the player who has triggered this event.
 
 ### 4.8. `StadiumChange(stadium: Stadium, byId: int)`
 
-room's current stadium was set to (`stadium`) by player(`byId`).
+The room's current stadium has just been changed.
+
+**Parameters:**
+
+- `stadium: Stadium`
+
+   The room's new Stadium object.
+
+- `byId: int`
+
+   Id of the player who has triggered this event.
 
 ### 4.9. `TeamsLockChange(value: boolean, byId: int)`
 
-room's team lock status was set to (`value`) by player(`byId`).
+The current room's teams have just been locked/unlocked.
+
+**Parameters:**
+
+- `value: boolean`
+
+   The room's new teams lock value.
+
+- `byId: int`
+
+   Id of the player who has triggered this event.
 
 ### 4.10. `PlayerObjectCreated(playerObj: Player)`
 
-a player object(`playerObj`) was created.
+A player object has just been created. This callback can be used to define custom 
+
+**Parameters:**
+
+- `playerObj: Player`
+
+   The new Player object that has just been created.
 
 ### 4.11. `PlayerJoin(playerObj: Player)`
 
-a player(`playerObj`) joined the room.
+A player has just joined the room.
+
+**Parameters:**
+
+- `playerObj: Player`
+
+   The Player object that has just been created.
 
 ### 4.12. `GamePauseChange(isPaused: boolean, byId: int)`
 
-room's game paused status was set to (`isPaused`) by player(`byId`).
+The game has just been paused or resumed.
+
+**Parameters:**
+
+- `isPaused: boolean`
+
+   Whether the game has been paused or not.
+
+- `byId: int`
+
+   Id of the player who has triggered this event.
 
 ### 4.13. `PlayerChat(id: int, message: string)`
 
-a chat message with content(`message`) was received from player(`id`).
+A chat message has been received.
+
+**Parameters:**
+
+- `id: int`
+
+   Id of the player who has sent the chat message.
+
+- `message: string`
+
+   The chat message.
 
 ### 4.14. `PlayerInputChange(id: int, value: int)`
 
-player(`id`)'s input has changed to (`value`).
+A player's input has just been changed.
+
+**Parameters:**
+
+- `id: int`
+
+   Id of the player whose input has been changed.
+
+- `value: int`
+
+   The new input value of the player.
 
 ### 4.15. `PlayerChatIndicatorChange(id: int, value: boolean)`
 
-player(`id`)'s chat indicator status has changed to (`value`).
+A player has just activated or deactivated his/her chat indicator.
 
-### 4.16. `PlayerLeave(playerObj: Player, reason: string, isBanned: boolean, byId: int)`
+**Parameters:**
+
+- `id: int`
+
+   Id of the player whose chat indicator has been activated/deactivated.
+
+- `value: boolean`
+
+   Whether the chat indicator has been activated or not.
+
+### 4.16. `PlayerLeave(playerObj: Player, reason: string | null, isBanned: boolean, byId: int)`
 
 player(`playerObj`) has left the room (or was kicked or banned, i.e. `isBanned`) by player(`byId`) with reason(`reason`).
+
+A player has just left the room.
+
+**Parameters:**
+
+- `playerObj: Player`
+
+   The player who has left the room.
+
+- `reason: string | null`
+
+   The reason of leaving the room. If `null`, the player has left by himself/herself.
+
+- `isBanned: boolean`
+
+   Whether the player has been banned or not. If `reason` is `null`, this value is ignored.
+
+- `byId: int`
+
+   Id of the player who kicked/banned the player. If `reason` is `null`, this value is ignored.
 
 ### 4.17. `TeamColorsChange(teamId: int, value: TeamColors, byId: int)`
 
