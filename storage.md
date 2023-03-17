@@ -26,7 +26,7 @@ Avatar of the player. Default value is `null`.
 
 ### 1.6. `geo: GeoLocation`
 
-Geolocation of the player. ([[documentation|geoLocation]])
+Geolocation of the player. ([[documentation|structs/geoLocation]])
 
 Default values are `{ lat: 40, lon: 40, flag: "tr" }`.
 
