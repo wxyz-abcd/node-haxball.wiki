@@ -181,6 +181,38 @@ Array of currently active plugins. This is used internally for callbacks.
 
 All available plugins mapped as `pluginsMap[plugin.name] = plugin`, for meaningful communication between plugins/renderers/roomConfigs inside our custom Plugin/Renderer/RoomConfig codes.
 
+### 2.11. `name: string`
+
+Current name of the room. read-only.
+
+### 2.12. `link: string`
+
+Current url of the room. read-only.
+
+### 2.13. `timeLimit: int`
+
+The game's current time limit. read-only.
+
+### 2.14. `scoreLimit: int`
+
+The game's current score limit. read-only.
+
+### 2.15. `stadium: Stadium`
+
+Current stadium object of the room. read-only.
+
+### 2.16. `redScore: int | null`
+
+Red team's current score. `null` if game is not active. read-only.
+
+### 2.17. `blueScore: int | null`
+
+Blue team's current score. `null` if game is not active. read-only.
+
+### 2.18. `timeElapsed: int | null`
+
+Elapsed time in current game. `null` if game is not active. read-only.
+
 ## 3. Functions
 
 ### 3.1. <u>`leave()`</u>
@@ -983,23 +1015,7 @@ The internal room object that contains every original Haxball object inside the 
 
 <u>**Parameters:**</u> None
 
-### 3.47. <u>`getURL(): string`</u>
-
-Returns the URL link to the current room.
-
-<u>**Return value:**</u> A string.
-
-<u>**Parameters:**</u>
-
-### 3.48. <u>`getCurrentStadium(): Stadium`</u>
-
-Returns the stadium object that is currently active in the current room.
-
-<u>**Return value:**</u> A Stadium object.
-
-<u>**Parameters:**</u>
-
-### 3.49. <u>`stadiumChecksum(stadium: Stadium): string | null`</u>
+### 3.47. <u>`stadiumChecksum(stadium: Stadium): string | null`</u>
 
 Returns the checksum for the given stadium, or `null` for the default stadiums.
 
@@ -1007,11 +1023,11 @@ Returns the checksum for the given stadium, or `null` for the default stadiums.
 
 <u>**Parameters:**</u>
 
-#### 3.49.1. `stadium: Stadium`
+#### 3.47.1. `stadium: Stadium`
 
 The stadium object whose checksum is to be calculated.
 
-### 3.50. <u>`setPluginActive(name: string, active: boolean)`</u>
+### 3.48. <u>`setPluginActive(name: string, active: boolean)`</u>
 
 Activate or deactivate the plugin whose name is `name`.
 
@@ -1019,15 +1035,15 @@ Activate or deactivate the plugin whose name is `name`.
 
 <u>**Parameters:**</u>
 
-#### 3.50.1. `name: string`
+#### 3.48.1. `name: string`
 
 Name of the plugin that is desired to be activated/deactivated.
 
-#### 3.50.2. `active: boolean`
+#### 3.48.2. `active: boolean`
 
 Whether to activate(active = `true`) the plugin or to deactivate(active = `false`) it.
 
-### 3.51. <u>`startRecording(): boolean`</u>
+### 3.49. <u>`startRecording(): boolean`</u>
 
 Start recording replay. Recording should be stopped before calling this.
 
@@ -1035,7 +1051,7 @@ Start recording replay. Recording should be stopped before calling this.
 
 <u>**Parameters:**</u> None
 
-### 3.52. <u>`stopRecording(): UInt8Array | null`</u>
+### 3.50. <u>`stopRecording(): UInt8Array | null`</u>
 
 Stop recording replay. Recording should be started before calling this.
 
@@ -1043,7 +1059,7 @@ Stop recording replay. Recording should be started before calling this.
 
 <u>**Parameters:**</u> None
 
-### 3.53. <u>`isRecording(): boolean`</u>
+### 3.51. <u>`isRecording(): boolean`</u>
 
 Returns whether the replay recorder is active or not.
 
@@ -1051,7 +1067,7 @@ Returns whether the replay recorder is active or not.
 
 <u>**Parameters:**</u> None
 
-### 3.54. <u>`setConfig(roomConfig: RoomConfig)`</u>
+### 3.52. <u>`setConfig(roomConfig: RoomConfig)`</u>
 
 Sets the `RoomConfig` object that contains all the main callbacks of this room.
 
@@ -1059,9 +1075,9 @@ Sets the `RoomConfig` object that contains all the main callbacks of this room.
 
 <u>**Parameters:**</u>
 
-#### 3.54.1. `roomConfig: RoomConfig`
+#### 3.52.1. `roomConfig: RoomConfig`
 
-### 3.55. <u>`mixConfig(roomConfig: RoomConfig)`</u>
+### 3.53. <u>`mixConfig(roomConfig: RoomConfig)`</u>
 
 Adds all callbacks in `roomConfig` into the room's current RoomConfig object. If there is a callback with the same name, a new callback is created that calls both of them. (The current callback is called first.)
 
@@ -1069,11 +1085,11 @@ Adds all callbacks in `roomConfig` into the room's current RoomConfig object. If
 
 <u>**Parameters:**</u>
 
-#### 3.55.1. `roomConfig: RoomConfig`
+#### 3.53.1. `roomConfig: RoomConfig`
 
 The RoomConfig object to be mixed with the current room's RoomConfig object.
 
-### 3.56. <u>`updatePlugin(pluginIndex: int, newPluginObj: Plugin)`</u>
+### 3.54. <u>`updatePlugin(pluginIndex: int, newPluginObj: Plugin)`</u>
 
 Replaces the `Plugin` at the specified `pluginIndex` with the `newPluginObj` plugin. The old plugin is deactivated and finalized and the new plugin is initialized. If the old plugin was active before, the new plugin is also activated. The names of the plugins must be the same.
 
@@ -1081,15 +1097,15 @@ Replaces the `Plugin` at the specified `pluginIndex` with the `newPluginObj` plu
 
 <u>**Parameters:**</u>
 
-#### 3.56.1. `pluginIndex: int`
+#### 3.54.1. `pluginIndex: int`
 
 The index of the plugin that is about to be replaced with the new Plugin object.
 
-#### 3.56.2. `newPluginObj: Plugin`
+#### 3.54.2. `newPluginObj: Plugin`
 
 The new Plugin object that will replace the old one.
 
-### 3.57. <u>`setRenderer(renderer: Renderer)`</u>
+### 3.55. <u>`setRenderer(renderer: Renderer)`</u>
 
 Sets the `Renderer` object that will render the game. If exists, the old renderer is finalized and the new renderer is initialized.
 
@@ -1097,7 +1113,7 @@ Sets the `Renderer` object that will render the game. If exists, the old rendere
 
 <u>**Parameters:**</u>
 
-#### 3.57.1. `renderer: Renderer`
+#### 3.55.1. `renderer: Renderer`
 
 The new Renderer object that will replace the old one.
 
