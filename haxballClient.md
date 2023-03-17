@@ -56,7 +56,7 @@ Called when Joining a room failed.
 
 <u>**Parameters:**</u>
 
-- `error: HBError`: The error that caused the failure.
+- `error: HBError`: The error that caused the failure. ([[documentation|errors]])
 
 ### 2.3. `onLeave(msg: HBError)`
 
