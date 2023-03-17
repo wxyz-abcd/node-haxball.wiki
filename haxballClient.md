@@ -38,7 +38,7 @@ When we kick the ball, it causes us to release kick button by default. This API 
 
 ### 1.9 `room: Room`
 
-This value is `null` until joinRoom or createRoom operation is successful. After that, a pointer to the created/joined room object is auto-assigned to this variable. Do not modify this value.
+This value is `null` until joinRoom or createRoom operation is successful. After that, a pointer to the created/joined room object is auto-assigned to this variable. Do not modify this value. ([[documentation|room]])
 
 ## 2. Callbacks
 
@@ -48,7 +48,7 @@ Called when joining or creating a room was successful.
 
 <u>**Parameters:**</u>
 
-- `room: Room`: The room that succeeded in being created/joined.
+- `room: Room`: The room that succeeded in being created/joined. ([[documentation|room]])
 
 ### 2.2. `onFailure(error: HBError)`
 
@@ -64,7 +64,7 @@ Triggered while leaving the room.
 
 <u>**Parameters:**</u>
 
-- `msg: HBError`: The reason of leaving the room.
+- `msg: HBError`: The reason of leaving the room. ([[documentation|errors]])
 
 ### 2.4. `onConnectionStateChange(state: ConnectionState)`
 
@@ -72,7 +72,7 @@ Triggered when the connection's state changed.
 
 <u>**Parameters:**</u>
 
-- `state: ConnectionState`: The new connection state.
+- `state: ConnectionState`: The new connection state. ([[documentation|connectionState]])
 
 ### 2.5. `onReverseConnection()`
 
@@ -90,7 +90,8 @@ This function cancels the process of joining a room. Does nothing if not current
 
 ### 3.2. `useRecaptchaToken(token: string)`
 
-Should be used to send the recaptcha token after `onRequestRecaptcha` callback is called. Currently only working while creating a room. Workaround: In order to send the token to try and join a recaptcha-protected room, cleanup old resources and use `Room.join` with the new token.
+Should be used to send the recaptcha token after `onRequestRecaptcha` callback is called. Currently only working while creating a room. 
+Workaround: In order to send the token to try and join a recaptcha-protected room, clean up old resources and use `Room.join` with the new token.
 
 <u>**Parameters:**</u>
 
