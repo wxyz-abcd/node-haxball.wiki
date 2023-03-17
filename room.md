@@ -36,7 +36,7 @@ Determines whether a player object will be created for the room host or not.
 
 ##### 1.1.1.5. `geo: GeoLocation`
 
-The geolocation value of the room about to be created. [[(documentation)|structs/geoLocation]]
+The geolocation value of the room about to be created. [[(documentation)|geoLocation]]
 
 ##### 1.1.1.6. `playerCount: int | null`
 
@@ -226,7 +226,7 @@ The desired password of the current room, or `null` to clear the password.
 
 #### 3.2.1.3. `geo: GeoLocation | null`
 
-The desired geolocation of the current room. [[(documentation)|structs/geoLocation]]
+The desired geolocation of the current room. [[(documentation)|geoLocation]]
 
 #### 3.2.1.4. `playerCount: int | null`
 
