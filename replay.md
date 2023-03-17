@@ -32,6 +32,7 @@ The returned object has the following structure:
   - `length()`: Returns the length of replay content in milliseconds.
   - `getTime()`: Returns the current time in milliseconds.
   - `setTime(destinationTime)`: Plays the replay until the `destinationTime`(in milliseconds) or end of replay is reached. Note that it may take some time to reach the destination time(especially if you are trying to rewind time), because the game state data is generated on the fly and not stored in memory. (It would probably use huge amounts of RAM.)
+  - `getSpeed`: Returns the current speed of playing the replay.
   - `setSpeed(coefficient)`: Changes the speed of playing the replay. `coefficient` must be a real number >=0. 
     - `coefficient` = 0 : stop replay.
     - 0 < `coefficient` < 1 : slow-motion replay.
