@@ -201,15 +201,19 @@ The game's current score limit. read-only.
 
 Current stadium object of the room. read-only.
 
-### 2.16. `redScore: int | null`
+### 2.16. `players: Array<Player>`
+
+Current list of players in the room. read-only.
+
+### 2.17. `redScore: int | null`
 
 Red team's current score. `null` if game is not active. read-only.
 
-### 2.17. `blueScore: int | null`
+### 2.18. `blueScore: int | null`
 
 Blue team's current score. `null` if game is not active. read-only.
 
-### 2.18. `timeElapsed: int | null`
+### 2.19. `timeElapsed: int | null`
 
 Elapsed time in current game. `null` if game is not active. read-only.
 
@@ -911,19 +915,24 @@ Returns the Player object for the player whose id is `id`.
 
 Id of the player.
 
-### 3.40. <u>`getPlayers(): Array<Player>`</u>
-
-Returns the room's players array.
-
-<u>**Return value:**</u> An array that consists of Player objects.
-
-<u>**Parameters:**</u> None
-
-### 3.41. <u>`getBall(extrapolated: boolean = true): Disc`</u>
+### 3.40. <u>`getBall(extrapolated: boolean = true): Disc`</u>
 
 Returns the ball disc.
 
 <u>**Return value:**</u> A Disc object.
+
+<u>**Parameters:**</u>
+
+#### 3.40.1. `extrapolated: boolean = true`
+
+- `true`: return the latest extrapolated version.
+- `false`: return the original version.
+
+### 3.41. <u>`getDiscs(extrapolated: boolean = true): Array<Disc>`</u>
+
+Returns the disc array of the current room.
+
+<u>**Return value:**</u> An array that consists of Disc objects.
 
 <u>**Parameters:**</u>
 
@@ -932,20 +941,7 @@ Returns the ball disc.
 - `true`: return the latest extrapolated version.
 - `false`: return the original version.
 
-### 3.42. <u>`getDiscs(extrapolated: boolean = true): Array<Disc>`</u>
-
-Returns the disc array of the current room.
-
-<u>**Return value:**</u> An array that consists of Disc objects.
-
-<u>**Parameters:**</u>
-
-#### 3.42.1. `extrapolated: boolean = true`
-
-- `true`: return the latest extrapolated version.
-- `false`: return the original version.
-
-### 3.43. <u>`getDisc(discId: int, extrapolated: boolean = true): Disc`</u>
+### 3.42. <u>`getDisc(discId: int, extrapolated: boolean = true): Disc`</u>
 
 Returns the disc whose id is `discId`.
 
@@ -953,18 +949,35 @@ Returns the disc whose id is `discId`.
 
 <u>**Parameters:**</u>
 
-#### 3.43.1. `discId: int`
+#### 3.42.1. `discId: int`
 
 Id of the disc to be returned.
+
+#### 3.42.2. `extrapolated: boolean = true`
+
+- `true`: return the latest extrapolated version.
+- `false`: return the original version.
+
+### 3.43. <u>`getPlayerDisc(playerId: int, extrapolated: boolean = true): Disc`</u>
+
+Returns the disc that belongs to the player whose id is `playerId`.
+
+<u>**Return value:**</u> A Disc object.
+
+<u>**Parameters:**</u>
+
+#### 3.43.1. `playerId: int`
+
+Id of the player whose disc is to be returned.
 
 #### 3.43.2. `extrapolated: boolean = true`
 
 - `true`: return the latest extrapolated version.
 - `false`: return the original version.
 
-### 3.44. <u>`getPlayerDisc(playerId: int, extrapolated: boolean = true): Disc`</u>
+### 3.44. <u>`getPlayerDisc_exp(playerId: int): Disc`</u>
 
-Returns the disc that belongs to the player whose id is `playerId`.
+Returns the disc that belongs to the player whose id is `playerId`. Faster than `getPlayerDisc`, but experimental. Use at your own risk.
 
 <u>**Return value:**</u> A Disc object.
 
@@ -974,48 +987,31 @@ Returns the disc that belongs to the player whose id is `playerId`.
 
 Id of the player whose disc is to be returned.
 
-#### 3.44.2. `extrapolated: boolean = true`
-
-- `true`: return the latest extrapolated version.
-- `false`: return the original version.
-
-### 3.45. <u>`getPlayerDisc_exp(playerId: int): Disc`</u>
-
-Returns the disc that belongs to the player whose id is `playerId`. Faster than `getPlayerDisc`, but experimental. Use at your own risk.
-
-<u>**Return value:**</u> A Disc object.
-
-<u>**Parameters:**</u>
-
-#### 3.45.1. `playerId: int`
-
-Id of the player whose disc is to be returned.
-
-### 3.46. <u>`getRoomData(): object`</u>
+### 3.45. <u>`getRoomData(): object`</u>
 
 Returns the most important objects that have parts of the current room data. 
 
 <u>**Return value:**</u> An object consisting of the following keys:
 
-#### 3.46.1. `o: RoomState`
+#### 3.45.1. `o: RoomState`
 
 This is the original room state object for the current room.
 
-#### 3.46.2. `p: GameState`
+#### 3.45.2. `p: GameState`
 
 This is the original game/physical state object for the current room. It is `null` when the game is stopped.
 
-#### 3.46.3. `ep: GameState`
+#### 3.45.3. `ep: GameState`
 
 This is the latest extrapolated game/physical state object for the current room. It is `null` when the game is stopped, and also at the beginning of the game.
 
-#### 3.46.4. `q: HBRoom`
+#### 3.45.4. `q: HBRoom`
 
 The internal room object that contains every original Haxball object inside the current room.
 
 <u>**Parameters:**</u> None
 
-### 3.47. <u>`stadiumChecksum(stadium: Stadium): string | null`</u>
+### 3.46. <u>`stadiumChecksum(stadium: Stadium): string | null`</u>
 
 Returns the checksum for the given stadium, or `null` for the default stadiums.
 
@@ -1023,11 +1019,11 @@ Returns the checksum for the given stadium, or `null` for the default stadiums.
 
 <u>**Parameters:**</u>
 
-#### 3.47.1. `stadium: Stadium`
+#### 3.46.1. `stadium: Stadium`
 
 The stadium object whose checksum is to be calculated.
 
-### 3.48. <u>`setPluginActive(name: string, active: boolean)`</u>
+### 3.47. <u>`setPluginActive(name: string, active: boolean)`</u>
 
 Activate or deactivate the plugin whose name is `name`.
 
@@ -1035,15 +1031,15 @@ Activate or deactivate the plugin whose name is `name`.
 
 <u>**Parameters:**</u>
 
-#### 3.48.1. `name: string`
+#### 3.47.1. `name: string`
 
 Name of the plugin that is desired to be activated/deactivated.
 
-#### 3.48.2. `active: boolean`
+#### 3.47.2. `active: boolean`
 
 Whether to activate(active = `true`) the plugin or to deactivate(active = `false`) it.
 
-### 3.49. <u>`startRecording(): boolean`</u>
+### 3.48. <u>`startRecording(): boolean`</u>
 
 Start recording replay. Recording should be stopped before calling this.
 
@@ -1051,7 +1047,7 @@ Start recording replay. Recording should be stopped before calling this.
 
 <u>**Parameters:**</u> None
 
-### 3.50. <u>`stopRecording(): UInt8Array | null`</u>
+### 3.49. <u>`stopRecording(): UInt8Array | null`</u>
 
 Stop recording replay. Recording should be started before calling this.
 
@@ -1059,7 +1055,7 @@ Stop recording replay. Recording should be started before calling this.
 
 <u>**Parameters:**</u> None
 
-### 3.51. <u>`isRecording(): boolean`</u>
+### 3.50. <u>`isRecording(): boolean`</u>
 
 Returns whether the replay recorder is active or not.
 
@@ -1067,7 +1063,7 @@ Returns whether the replay recorder is active or not.
 
 <u>**Parameters:**</u> None
 
-### 3.52. <u>`setConfig(roomConfig: RoomConfig)`</u>
+### 3.51. <u>`setConfig(roomConfig: RoomConfig)`</u>
 
 Sets the `RoomConfig` object that contains all the main callbacks of this room.
 
@@ -1075,9 +1071,9 @@ Sets the `RoomConfig` object that contains all the main callbacks of this room.
 
 <u>**Parameters:**</u>
 
-#### 3.52.1. `roomConfig: RoomConfig`
+#### 3.51.1. `roomConfig: RoomConfig`
 
-### 3.53. <u>`mixConfig(roomConfig: RoomConfig)`</u>
+### 3.52. <u>`mixConfig(roomConfig: RoomConfig)`</u>
 
 Adds all callbacks in `roomConfig` into the room's current RoomConfig object. If there is a callback with the same name, a new callback is created that calls both of them. (The current callback is called first.)
 
@@ -1085,11 +1081,11 @@ Adds all callbacks in `roomConfig` into the room's current RoomConfig object. If
 
 <u>**Parameters:**</u>
 
-#### 3.53.1. `roomConfig: RoomConfig`
+#### 3.52.1. `roomConfig: RoomConfig`
 
 The RoomConfig object to be mixed with the current room's RoomConfig object.
 
-### 3.54. <u>`updatePlugin(pluginIndex: int, newPluginObj: Plugin)`</u>
+### 3.53. <u>`updatePlugin(pluginIndex: int, newPluginObj: Plugin)`</u>
 
 Replaces the `Plugin` at the specified `pluginIndex` with the `newPluginObj` plugin. The old plugin is deactivated and finalized and the new plugin is initialized. If the old plugin was active before, the new plugin is also activated. The names of the plugins must be the same.
 
@@ -1097,7 +1093,7 @@ Replaces the `Plugin` at the specified `pluginIndex` with the `newPluginObj` plu
 
 <u>**Parameters:**</u>
 
-#### 3.54.1. `pluginIndex: int`
+#### 3.53.1. `pluginIndex: int`
 
 The index of the plugin that is about to be replaced with the new Plugin object.
 
@@ -1105,7 +1101,7 @@ The index of the plugin that is about to be replaced with the new Plugin object.
 
 The new Plugin object that will replace the old one.
 
-### 3.55. <u>`setRenderer(renderer: Renderer)`</u>
+### 3.54. <u>`setRenderer(renderer: Renderer)`</u>
 
 Sets the `Renderer` object that will render the game. If exists, the old renderer is finalized and the new renderer is initialized.
 
@@ -1113,7 +1109,7 @@ Sets the `Renderer` object that will render the game. If exists, the old rendere
 
 <u>**Parameters:**</u>
 
-#### 3.55.1. `renderer: Renderer`
+#### 3.54.1. `renderer: Renderer`
 
 The new Renderer object that will replace the old one.
 
