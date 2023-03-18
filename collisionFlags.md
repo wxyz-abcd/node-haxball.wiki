@@ -1,17 +1,50 @@
 ## CollisionFlags
 
-These flags are used internally in Haxball's physics engine to decide whether collision check should happen or not. Note that these values are only string representations, and the names here are only to export stadium files(.hbs) or to show in the GUI. In fact, `2^(array index)` is the real numeric value of collision flag for any string in this array.
+These flags are used internally in Haxball's physics engine. They are designed to act like flags and be used in bitwise operations. Most types of stadium objects have collisionMask and collisionGroup properties that directly uses these flags to decide whether collision check should happen or not.
 
 Let's say discA seemingly collided with discB. The physics engine will just skip the collision without doing any further calculation if the below condition is not satisfied:
 
 ```js
-((discA.collisionMask & discB.collisionGrup)>0) && ((discB.collisionMask & discA.collisionGrup)>0)
+((discA.collisionMask & discB.collisionGroup)>0) && ((discB.collisionMask & discA.collisionGroup)>0)
 ```
 
 Here are the collision flags:
 
 ```js
-const CollisionFlags = ["none", "ball", "red", "blue", "redKO", "blueKO", "wall", "kick", "score","free1", "free2", "free3", "free4", "free5", "free6", "free7", "free8", "free9", "free10", "free11", "free12", "free13", "free14", "free15", "free16", "free17", "free18", "free19", "free20", "c0", "c1", "c2", "c3"];
+const CollisionFlags = {
+  ball: 0,
+  red: 1,
+  blue: 2,
+  redKO: 3,
+  blueKO: 4,
+  wall: 5,
+  kick: 6,
+  score: 7,
+  free1: 8,
+  free2: 9,
+  free3: 10,
+  free4: 11,
+  free5: 12,
+  free6: 13,
+  free7: 14,
+  free8: 15,
+  free9: 16,
+  free10: 17,
+  free11: 18,
+  free12: 19,
+  free13: 20,
+  free14: 21,
+  free15: 22,
+  free16: 23,
+  free17: 24,
+  free18: 25,
+  free19: 26,
+  free20: 27,
+  c0: 28,
+  c1: 29,
+  c2: 30,
+  c3: 31
+};
 ```
 
 ### Short description for each flag:
