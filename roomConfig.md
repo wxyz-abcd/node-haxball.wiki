@@ -77,7 +77,7 @@ We have to select the callbacks that we want to use and transform the callback s
 
 NOTE: To use the modifier callbacks(except `onOperationReceived`, which is just like the other callbacks) in RoomConfig classes, we do not prepend `onBefore`, `on`, and `onAfter`. Instead, we append `Before`, nothing and `After`. The `before` callback has to return an array with two objects, the last one being the `customData`. So for example, the modifier callback `newFrameNo = modifyFrameNo(frameNo: int)` has 3 callbacks in a RoomConfig: `[newFrameNo, customData] = modifyFrameNoBefore(frameNo: int)`, `newFrameNo = modifyFrameNo(frameNo: int, customData: any)` and `newFrameNo = modifyFrameNoAfter(frameNo: int, customData: any)`.
 
-NOTE: All callbacks are also accessible through all room objects directly. For example; we can write the code to add a `onRoomPropertiesChange` callback to room's config in two different ways:
+NOTE: All callbacks are also accessible through all room objects directly. For example; we can write the code to add an `onRoomPropertiesChange` callback to room's config in two different ways:
 
   - Inside a RoomConfig:
     

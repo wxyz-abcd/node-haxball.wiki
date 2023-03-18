@@ -12,7 +12,7 @@ This is the abbreviation of the current language. Defaults to `'GB'`. It is poss
 
 ### 1.2. `currentData: object` (read-only)
 
-Returns all name mappings for the current language, namely `errorsMap`, `connectionStateTextMap` and `rendererTextMap` that are already described in section 2.1.
+Returns all name mappings for the current language, namely `errorsTextMap`, `connectionStateTextMap` and `rendererTextMap` that are already described in section 2.1.
 
 ### 1.3. `indices: { ErrorCodes: object, ConnectionState: object, RendererTextIndices: object }` (read-only)
 
@@ -26,7 +26,7 @@ Returns the global name-to-integer mappings that shortly describe the language s
 
 ## 2. Functions
 
-### 2.1. `add(abbr: string, errorsMap: object, connectionStateTextMap: object, rendererTextMap: object)`
+### 2.1. `add(abbr: string, errorsTextMap: object, connectionStateTextMap: object, rendererTextMap: object)`
 
 Adds a new language with given properties. Throws an error while trying to add an already-existing language.
 
@@ -34,7 +34,7 @@ Adds a new language with given properties. Throws an error while trying to add a
 
 The language abbreviation value. Must be unique. This value is automatically transformed into upper-case. 
 
-#### 2.1.2. `errorsMap`
+#### 2.1.2. `errorsTextMap`
 
 An object that has a description function for each error code where each function returns a string. 
 

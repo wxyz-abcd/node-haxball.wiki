@@ -681,7 +681,7 @@ The game has just been stopped.
 
 Beware that these callbacks do not exist in Renderer objects, but they do in all RoomConfig and Plugin objects.
 
-### 5.1. `modifyPlayerData(playerId: int, name: string, flag: string, avatar: string, conn: string, auth: string)`
+### 5.1. `[modifiedName, modifiedFlag, modifiedAvatar] = modifyPlayerData(playerId: int, name: string, flag: string, avatar: string, conn: string, auth: string)`
 
 If defined, modifies the player's properties just before the player has joined the room.
 
@@ -838,12 +838,6 @@ If defined, runs for each message received from all clients in a host room.
    The frame no that this client's physics engine is at, at the time that the message is received.
 
 **Expected return values:**
-
-- `return newFrameNo: int`:
-
-   Sets the frameNo of the physics engine to `newFrameNo`.
-
-Expected return values:
 
   - `true`: accept event.
 
