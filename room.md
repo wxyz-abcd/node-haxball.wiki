@@ -58,9 +58,9 @@ If set to `true` or `false`, the room will set its password-protected status to 
 
 Whether to show this room in the room list or not.
 
-##### 1.1.1.11. `onError: Function(error: HBError, clientConnectionObj: ClientConnection)`
+##### 1.1.1.11. `onError: Function(error: HBError, playerId: int)`
 
-Called when a exception is thrown by one of the client connections. clientConnectionObj is the connection object of the client that caused the exception. The connection will be closed just after this callback is executed.
+Called when a exception is thrown by one of the client connections. playerId is the id of the player that caused the exception. The player's connection will be closed just after this callback is executed.
 
 #### 1.1.2. commonParams: HaxballClient
 
