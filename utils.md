@@ -2,7 +2,7 @@
 
 This object consists of several helper utility functions for developers.
 
-## `generateAuth(): Promise([authKey: string, authObj: Auth])`
+## <u>`generateAuth(): Promise([authKey: string, authObj: Auth])`</u>
 
 Generates a new `player_auth_key` along with its companion auth object(`auhObj`) to be used as parameters to the function `Room.join`. We should store the auth key and use it later if we want to be recognized in Haxball rooms.
 
@@ -34,7 +34,7 @@ function joinRoomWithNewAuth(roomId, playerName, playerAvatar){
 }
 ```
 
-## `authFromKey(authKey): Promise(Auth)`
+## <u>`authFromKey(authKey): Promise(Auth)`</u>
 
 Recreates the auth object from the given `authKey`. The object is only to be used as parameter to the function `Room.join`.
 
@@ -68,7 +68,7 @@ function joinRoomWithOldAuth(roomId, authKey, playerName, playerAvatar){
 }
 ```
 
-## `getRoomList(): Promise(roomListArray: Array of RoomData)`
+## <u>`getRoomList(): Promise(roomListArray: RoomData[])`</u>
 
 Connects to Haxball's backend server, retrieves the current room list and returns it.
 
@@ -82,7 +82,7 @@ Utils.getRoomList().then((list)=>{
 });
 ```
 
-## `numberToColor(number: int): string`
+## <u>`numberToColor(number: int): string`</u>
 
 Returns the html color string (rgba representation) of the given `number`. This function is mostly intended to be used in renderers and map editors.
 
@@ -101,7 +101,7 @@ function drawTextWithColor(canvas, x, y, text, color){
 }
 ```
 
-## `colorToNumber(color: string): int`
+## <u>`colorToNumber(color: string): int`</u>
 
 Returns the number representation of the given html color string. (rgba representation) This function is mostly intended to be used in renderers and map editors.
 
@@ -114,16 +114,16 @@ Returns the number representation of the given html color string. (rgba represen
 
 ```js
 function createCustomSegment(x1, y1, x2, y2, curve, rgbColor){
-  return room.roomData.createSegmentFromObj({
-    v0: room.roomData.createVertex({x: x1, y: y1}),
-    v1: room.roomData.createVertex({x: x2, y: y2}),
+  return room.state.createSegmentFromObj({
+    v0: room.state.createVertex({x: x1, y: y1}),
+    v1: room.state.createVertex({x: x2, y: y2}),
     curve: curve, 
     color: Utils.colorToNumber(rgbColor)
   });
 }
 ```
 
-## `keyState(dirX: int, dirY: int, kick: boolean): int`
+## <u>`keyState(dirX: int, dirY: int, kick: boolean): int`</u>
 
 Returns an integer key state value, only to be used with `Room.setKeyState`. 
 
@@ -139,7 +139,7 @@ Returns an integer key state value, only to be used with `Room.setKeyState`.
 room.setKeyState(Utils.keyState(-1, 0, true));
 ```
 
-## `getGeo(): Promise(GeoLocation)`
+## <u>`getGeo(): Promise(GeoLocation)`</u>
 
 Connects to Haxball's backend server, retrieves your locatin based on IP address using backend's geolocation API and returns it. The object is mostly to be used as parameter to the function `Room.join`.
 
@@ -176,11 +176,11 @@ function joinRoomWithNewAuthAndBackendGeo(roomId, playerName, playerAvatar){
 }
 ```
 
-## `getDefaultStadiums(): array of Stadium`
+## <u>`getDefaultStadiums(): Stadium[]`</u>
 
 Returns the default stadium array.
 
-## `exportStadium(stadium): string`
+## <u>`exportStadium(stadium): string`</u>
 
 Generate and return text content from a `stadium` object that can be directly written in a .hbs file.
 
@@ -193,7 +193,7 @@ function exportDefaultStadium(index){
 }
 ```
 
-## `parseStadium(textDataFromHbsFile: string, onError: Function): Stadium`
+## <u>`parseStadium(textDataFromHbsFile: string, onError: Function): Stadium`</u>
 
 Parses text as a Stadium object and return it.
 
@@ -214,3 +214,47 @@ function changeStadium(room, fileObj){
   fr.readAsText(fileObj);
 }
 ```
+
+## <u>`stadiumChecksum(stadium: Stadium): string | null`</u>
+
+Returns the checksum for the given stadium, or `null` for the default stadiums.
+
+<u>**Return value:**</u> A checksum string or null.
+
+<u>**Parameters:**</u>
+
+### `stadium: Stadium`
+
+The stadium object whose checksum is to be calculated.
+
+## <u>`geoFromJSON(json: object): GeoLocation`</u>
+
+Creates and returns a `GeoLocation` object from a json object.
+
+<u>**Return value:**</u> An original `GeoLocation` object.
+
+<u>**Parameters:**</u>
+
+### `json: object`
+
+An object that has the following keys:
+
+- `lat`: Latitude value.
+- `lon`: Longitude value.
+- `flag`: Country code.
+
+## <u>`geoFromString(jsonStr: string): GeoLocation`</u>
+
+Creates and returns a `GeoLocation` object from a stringified json object.
+
+<u>**Return value:**</u> An original `GeoLocation` object.
+
+<u>**Parameters:**</u>
+
+### `jsonStr: string`
+
+Stringified version of an object that has the following keys:
+
+- `lat`: Latitude value.
+- `lon`: Longitude value.
+- `flag`: Country code.

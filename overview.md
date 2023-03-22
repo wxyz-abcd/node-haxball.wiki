@@ -16,7 +16,15 @@ These are some constant values defined mostly to let us understand returning val
 
 `AllowFlags`: Click [[here|allowFlags]] for detailed explanation.
 
+`Direction`: Click [[here|direction]] for detailed explanation.
+
 `CollisionFlags`: Click [[here|collisionFlags]] for detailed explanation.
+
+`CameraFollow`: Click [[here|cameraFollow]] for detailed explanation.
+
+`BackgroundType`: Click [[here|backgroundType]] for detailed explanation.
+
+`GamePlayState`: Click [[here|gamePlayState]] for detailed explanation.
 
 ## Interfaces
 

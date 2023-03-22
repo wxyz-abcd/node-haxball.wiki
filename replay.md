@@ -27,7 +27,9 @@ Creates and returns a non-blocking replay reader object.
 The returned object has the following structure:
 
 - properties:
-  - `roomData`: An object containing all information about the current room state.
+  - `state`: An object containing all information about the current room state.
+  - `gameState`: An object containing the game state information. Returns null if game is not active.
+  - `currentPlayerId`: This is a read-only property that always returns -1. It is only added for compatibility with renderers. (And it is only used in the initialization code of renderers.)
 - functions:
   - `length()`: Returns the length of replay content in milliseconds.
   - `getTime()`: Returns the current time in milliseconds.

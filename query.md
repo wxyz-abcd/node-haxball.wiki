@@ -6,7 +6,7 @@ This object only has static functions designed to query map features.
 
 - Currently, the physics engine should be active while using these functions. They will (probably) not work while the game is stopped.
 
-- The `roomState` object must come from inside a Room object. You can get it via `room.getRoomDataOriginal().q.ya`.
+- The `roomState` object must come from inside a Room object. You can get it via either `room.state` (normal state) or `room.stateExt` (extrapolated state).
 
 - The `mapCoordinate` should be an object that has x, y coordinate values as keys. The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
 
