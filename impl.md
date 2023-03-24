@@ -46,7 +46,25 @@ TeamColors class.
 
 Team class
 
-#### 1.3.1. Properties
+#### 1.3.1. Static objects
+
+- `spec: Team`
+
+  The static spectators team.
+
+- `red: Team`
+
+  The static red team.
+
+- `blue: Team`
+
+  The static blue team.
+
+- `byId: Team[]`
+
+  A static array to get all teams using their ids. Its definition is `Team.byId = [Team.spec, Team.red, Team.blue]`.
+
+#### 1.3.2. Properties
 
 - `rival: Team`
 
@@ -67,6 +85,10 @@ Team class
 - `colors: TeamColors`
 
   Object that stores custom color values to render striped team colors.
+
+- `className: string`
+
+  Name of the class for HTML elements. Can be either "t-spec", "t-red", or "t-blue".
 
 ### 1.4. `T`
 

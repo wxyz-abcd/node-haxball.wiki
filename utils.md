@@ -82,6 +82,22 @@ Utils.getRoomList().then((list)=>{
 });
 ```
 
+## <u>`calculateAllRoomDistances(geo: GeoLocation, roomList: RoomData[])`</u>
+
+Calculates the distances to the given GeoLocation `geo` of all rooms in given `roomList` and stores them inside each room's `dist` property.
+
+### Example:
+
+```js
+function getRoomListSortedByDistanceToGeoLocation(geoLocation){
+  return Utils.getRoomList().then((list)=>{
+    calculateAllRoomDistances(geo, list);
+    list.sort((a, b) => (a.dist - b.dist));
+    return list;
+  });
+}
+```
+
 ## <u>`numberToColor(number: int): string`</u>
 
 Returns the html color string (rgba representation) of the given `number`. This function is mostly intended to be used in renderers and map editors.
