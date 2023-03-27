@@ -53,7 +53,9 @@ flowchart TD
     break[Break player's connection to host]
     discard[Block event]
     accept[Accept event]
-    poe[Plugin.onEvent]
+    subgraph poe[For each Plugin]
+      xxx[Plugin.onEvent]
+    end
     rcoe[RoomConfig.onEvent]
     roe[Renderer.onEvent]
     rcoae[RoomConfig.onAfterEvent]
