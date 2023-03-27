@@ -7,29 +7,33 @@
     <details open>
       <summary>Constants</summary>
 
-      * [[OperationType|operationType]]
-      * [[VariableType|variableType]]
-      * [[ConnectionState|connectionState]]
-      * [[AllowFlags|allowFlags]]
-      * [[CollisionFlags|collisionFlags]]
+      * [[OperationType|constants/operationType]]
+      * [[VariableType|constants/variableType]]
+      * [[ConnectionState|constants/connectionState]]
+      * [[AllowFlags|constants/allowFlags]]
+      * [[Direction|constants/direction]]
+      * [[CollisionFlags|constants/collisionFlags]]
+      * [[CameraFollow|constants/cameraFollow]]
+      * [[BackgroundType|constants/backgroundType]]
+      * [[GamePlayState|constants/gamePlayState]]
     </details>
     <details open>
       <summary>Interfaces</summary>
 
-      * [[Callback|callback]]
-      * [[Utils|utils]]
-      * [[Room|room]]
-      * [[Replay|replay]]
-      * [[Query|query]]
-      * [[Language|language]]
-      * [[Errors|errors]]
-      * [[Impl|impl]]
+      * [[Callback|interfaces/callback]]
+      * [[Utils|interfaces/utils]]
+      * [[Room|interfaces/room]]
+      * [[Replay|interfaces/replay]]
+      * [[Query|interfaces/query]]
+      * [[Language|interfaces/language]]
+      * [[Errors|interfaces/errors]]
+      * [[Impl|interfaces/impl]]
     </details>
     <details open>
       <summary>Classes</summary>
 
-      * [[RoomConfig|roomConfig]]
-      * [[Plugin|plugin]]
-      * [[Renderer|renderer]]
+      * [[RoomConfig|classes/roomConfig]]
+      * [[Plugin|classes/plugin]]
+      * [[Renderer|classes/renderer]]
     </details>
   </details>

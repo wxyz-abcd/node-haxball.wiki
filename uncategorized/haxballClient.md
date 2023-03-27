@@ -10,17 +10,17 @@ The keys for this object can be grouped in three categories:
 
 - `useDefaultChatCommandMechanism: boolean`: If `false`, you will have to write `onBeforeOperationReceived` and `onAfterOperationReceived` callbacks by yourself. By default, `onBeforeOperationReceived` is a function that determines whether a chat message is a command or not by looking at the chat message's first character(should be '!'); and `onAfterOperationReceived` is a function that blocks these command messages from being sent to the clients. All plugins can run their own `onOperationReceived` after this `onBeforeOperationReceived` function call, and all of them can block/modify all messages before the messages reach to `onAfterOperationReceived`.
 
-- `config: RoomConfig | null`: The `RoomConfig` object that contains all the main callbacks of this room. Default value is `null`. Note that the api will generate an empty config if you do not provide one. Look at examples/roomConfigs/method2 folder for example RoomConfigs to use here, or src/roomConfigTemplate_method2.js for a template RoomConfig that contains all callbacks. ([[documentation|roomConfig]])
+- `config: RoomConfig | null`: The `RoomConfig` object that contains all the main callbacks of this room. Default value is `null`. Note that the api will generate an empty config if you do not provide one. Look at examples/roomConfigs/method2 folder for example RoomConfigs to use here, or src/roomConfigTemplate_method2.js for a template RoomConfig that contains all callbacks. ([[documentation|classes/roomConfig]])
 
-- `renderer: Renderer | null`: The `Renderer` object that will render the game. The object should be derived from the provided `Renderer` class. Default value is `null`. Look at examples/renderers folder for example RoomConfigs to use here, or src/rendererTemplate.js for a template Renderer that contains all callbacks. ([[documentation|renderer]])
+- `renderer: Renderer | null`: The `Renderer` object that will render the game. The object should be derived from the provided `Renderer` class. Default value is `null`. Look at examples/renderers folder for example RoomConfigs to use here, or src/rendererTemplate.js for a template Renderer that contains all callbacks. ([[documentation|classes/renderer]])
 
-- `plugins: Array<Plugin>`: An array of `Plugin` objects to be used. the objects should be derived from the provided `Plugin` class. Default value is `[]`. Look at examples/plugins folder for example Plugins to use here, or src/pluginTemplate.js for a template Plugin that contains all callbacks. ([[documentation|plugin]])
+- `plugins: Array<Plugin>`: An array of `Plugin` objects to be used. the objects should be derived from the provided `Plugin` class. Default value is `[]`. Look at examples/plugins folder for example Plugins to use here, or src/pluginTemplate.js for a template Plugin that contains all callbacks. ([[documentation|classes/plugin]])
 
 - `version: int`: Haxball's version number. Other clients cannot join this room if their version number is different than this number. Default value is `9`.
 
 - `kickTimeout: int`: When we kick the ball, it causes us to release kick button by default. This API changes it so that it causes a timeout that makes us automatically press kick button again. We may assign a negative value to disable this feature. Default value is `-1`.
 
-- `room: Room`: This value is `null` until joinRoom or createRoom operation is successful. After that, a pointer to the created/joined room object is auto-assigned to this variable. Do not modify this value. ([[documentation|room]])
+- `room: Room`: This value is `null` until joinRoom or createRoom operation is successful. After that, a pointer to the created/joined room object is auto-assigned to this variable. Do not modify this value. ([[documentation|interfaces/room]])
 
 ## 2. Callbacks
 
@@ -31,7 +31,7 @@ The keys for this object can be grouped in three categories:
 
   <u>**Parameters:**</u>
 
-  - `room: Room`: The room that succeeded in being created/joined. ([[documentation|room]])
+  - `room: Room`: The room that succeeded in being created/joined. ([[documentation|interfaces/room]])
 
   <u>**Return value:**</u> void.
 </details>
@@ -43,7 +43,7 @@ The keys for this object can be grouped in three categories:
 
   <u>**Parameters:**</u>
 
-  - `error: HBError`: The error that caused the failure. ([[documentation|errors]])
+  - `error: HBError`: The error that caused the failure. ([[documentation|interfaces/errors]])
 
   <u>**Return value:**</u> void.
 </details>
@@ -55,7 +55,7 @@ The keys for this object can be grouped in three categories:
 
   <u>**Parameters:**</u>
 
-  - `msg: HBError`: The reason of leaving the room. ([[documentation|errors]])
+  - `msg: HBError`: The reason of leaving the room. ([[documentation|interfaces/errors]])
 
   <u>**Return value:**</u> void.
 </details>
@@ -67,7 +67,7 @@ The keys for this object can be grouped in three categories:
 
   <u>**Parameters:**</u>
 
-  - `state: ConnectionState`: The new connection state. ([[documentation|connectionState]])
+  - `state: ConnectionState`: The new connection state. ([[documentation|constants/connectionState]])
 
   <u>**Return value:**</u> void.
 </details>

@@ -54,7 +54,7 @@ These functions are used to create/join a room or room-like object.
 
   <u>**Parameters:**</u>
   
-  - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `3.1`, `4` and `6` of our event callbacks [[documentation|commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|renderer]].
+  - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `3.1`, `4` and `6` of our event callbacks [[documentation|commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
   - `options: object`: An object that might have the following keys:
     - `controlledPlayerId: int | null`: Id of the player to be controlled.
     - `requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null`: Override function for `requestAnimationFrame`. (`null` = use library's default `requestAnimationFrame`.)

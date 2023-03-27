@@ -8,50 +8,50 @@ Here is a classification of these components:
 
 These are some constant values defined mostly to let us understand returning values of some functions.
 
-`OperationType`: Click [[here|operationType]] for detailed explanation.
+`OperationType`: Click [[here|constants/operationType]] for detailed explanation.
 
-`VariableType`: Click [[here|variableType]] for detailed explanation.
+`VariableType`: Click [[here|constants/variableType]] for detailed explanation.
 
-`ConnectionState`: Click [[here|connectionState]] for detailed explanation.
+`ConnectionState`: Click [[here|constants/connectionState]] for detailed explanation.
 
-`AllowFlags`: Click [[here|allowFlags]] for detailed explanation.
+`AllowFlags`: Click [[here|constants/allowFlags]] for detailed explanation.
 
-`Direction`: Click [[here|direction]] for detailed explanation.
+`Direction`: Click [[here|constants/direction]] for detailed explanation.
 
-`CollisionFlags`: Click [[here|collisionFlags]] for detailed explanation.
+`CollisionFlags`: Click [[here|constants/collisionFlags]] for detailed explanation.
 
-`CameraFollow`: Click [[here|cameraFollow]] for detailed explanation.
+`CameraFollow`: Click [[here|constants/cameraFollow]] for detailed explanation.
 
-`BackgroundType`: Click [[here|backgroundType]] for detailed explanation.
+`BackgroundType`: Click [[here|constants/backgroundType]] for detailed explanation.
 
-`GamePlayState`: Click [[here|gamePlayState]] for detailed explanation.
+`GamePlayState`: Click [[here|constants/gamePlayState]] for detailed explanation.
 
 ## Interfaces
 
 These are mostly big objects, some consisting of many constants, functions or objects.
 
-`Callback`: Click [[here|callback]] for detailed explanation.
+`Callback`: Click [[here|interfaces/callback]] for detailed explanation.
 
-`Utils`: Click [[here|utils]] for detailed explanation.
+`Utils`: Click [[here|interfaces/utils]] for detailed explanation.
 
-`Room`: Click [[here|room]] for detailed explanation.
+`Room`: Click [[here|interfaces/room]] for detailed explanation.
 
-`Replay`: Click [[here|replay]] for detailed explanation.
+`Replay`: Click [[here|interfaces/replay]] for detailed explanation.
 
-`Query`: Click [[here|query]] for detailed explanation.
+`Query`: Click [[here|interfaces/query]] for detailed explanation.
 
-`Language`: Click [[here|language]] for detailed explanation.
+`Language`: Click [[here|interfaces/language]] for detailed explanation.
 
-`Errors`: Click [[here|errors]] for detailed explanation.
+`Errors`: Click [[here|interfaces/errors]] for detailed explanation.
 
-`Impl`: Click [[here|impl]] for detailed explanation.
+`Impl`: Click [[here|interfaces/impl]] for detailed explanation.
 
 ## Classes
 
 These are some important helper classes.
 
-`RoomConfig`: Click [[here|roomConfig]] for detailed explanation.
+`RoomConfig`: Click [[here|classes/roomConfig]] for detailed explanation.
 
-`Plugin`: Click [[here|plugin]] for detailed explanation.
+`Plugin`: Click [[here|classes/plugin]] for detailed explanation.
 
-`Renderer`: Click [[here|renderer]] for detailed explanation.
+`Renderer`: Click [[here|classes/renderer]] for detailed explanation.
