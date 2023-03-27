@@ -2,19 +2,37 @@
 
 This object consists of functions regarding event callbacks. Here is a detailed [[documentation|commonEventCallbacks]] of the default event callbacks for this API.
 
-## `add(eventName: string, metadata: object): void`
+## Static Functions:
 
-Creates all custom callbacks about a new event called `eventName` which should start with a capital letter. `metadata` is not used, but this is the library's current metadata structure: `{ params: array of string }`. 
+* <details>
+  <summary><u>add(eventName: string, metadata: object): void</u></summary>
 
-For example, this function might have to be used (and maybe overridden for usage of `metadata`) in a GUI application to define event callbacks related to gui events such as keyboard, mouse, touch, timer etc. The main event callback defined in all room objects to trigger the new callbacks is `"_on" + eventName`.
+  Creates all custom callbacks about a new event called `eventName`. For example, this function might have to be used (and maybe overridden for usage of `metadata`) in a GUI application to define event callbacks related to gui events such as keyboard, mouse, touch, timer etc. The main event callback defined in all `Room` objects to trigger the new callbacks is `"_on" + eventName`.
 
-## `remove(eventName: string): void`
+  <u>**Parameters:**</u>
 
-Removes the callbacks created by `Callback.add`. Added for convenience. This function should not normally be needed.
+  - `eventName: string`: The name of the new event, which should start with a _capital_ letter.
+  - `metadata: object`: This value is currently not used anywhere; but just in case, the default keys for this object is as follows: 
+    - `params: string[]`: Short explanations for each parameter of this event.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>remove(eventName: string): void</u></summary>
+
+  Removes the callbacks created by `Callback.add`. Added for convenience. This function should not normally be needed.
+
+  <u>**Parameters:**</u>
+
+  - `eventName: string`: The name of the event to be removed.
+
+  <u>**Return value:**</u> void
+</details>
 
 ---
 
-### Example Scenario:
+## Example Scenario:
 
 Let's say that we are working in browser environment and we need our plugins to react to mouse wheel events on a HTMLElement. Here are the steps to make this happen:
 
@@ -34,7 +52,7 @@ Let's say that we are working in browser environment and we need our plugins to 
   };
   ```
 
-  It will trigger all RoomConfig, Plugin and Renderer callbacks for the `room` object.
+  It will trigger all RoomConfig, Plugin and Renderer callbacks for all `Room` objects.
 
 - Now we might define and use the callbacks wherever we want. Note that the structure of these functions will always be the same for every callback created by `Callback.add`.
 

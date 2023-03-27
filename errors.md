@@ -16,16 +16,17 @@ This is the class that is instantiated while any error is being thrown from the 
 
 #### 2.1.1. Properties
 
-- `code: int`
-
-  The error code that has been thrown.
-
-- `params: Array`
-
-  Parameters for the error.
+- `code: int`: The error code that has been thrown.
+- `params: object[]`: Parameters for the error.
 
 #### 2.1.2. Functions
 
-- `toString(): string`
+* <details>
+  <summary><u>toString(): string</u></summary>
 
   Returns the full description of the current error object depending on the API's current language.
+
+  <u>**Parameters:**</u> None.
+  
+  <u>**Return value:**</u> Full description of this error object in the API's current language.
+</details>

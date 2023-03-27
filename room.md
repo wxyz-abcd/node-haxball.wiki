@@ -6,3091 +6,1715 @@ The class/object that currently hosts all room operations. Can only be instantia
 
 These functions are used to create/join a room or room-like object.
 
-### 1.1. <u>`Room.create(createParams: object, commonParams: HaxballClient): HaxballClient`</u>
+* <details>
+  <summary><u>Room.create(createParams: object, commonParams: HaxballClient): HaxballClient</u></summary>
 
-Creates a room with given parameters.
+  Creates a room with given parameters.
 
-<u>**Return value:**</u> A custom `HaxballClient` object. [[(documentation)|haxballClient]]
+  <u>**Parameters:**</u>
 
-<u>**Parameters:**</u>
+  - `createParams: object`: An object that might have the following keys:
+    - `name: string`: Name of the room.
+    - `password: string | null`: A password string to protect the room, or `null` for no password.
+    - `token: string`: In order to create a room, we have to solve a recaptcha challenge and write the resulting token into this key. The recaptcha token can be originally obtained from `https://www.haxball.com/headlesstoken`. However, this url will be different while using a custom backend server.
+    - `noPlayer: boolean`: Determines whether a player object will be created for the room host or not.
+    - `geo: GeoLocation`: The geolocation value of the room about to be created. [[(documentation)|geoLocation]]
+    - `playerCount: int | null`: If set to an `int`, fixes the current player count to this specific value.
+    - `maxPlayerCount: int`: The maximum allowed player count in the room.
+    - `unlimitedPlayerCount: boolean`: If set to `true`, bypasses the player count checks, resulting in unlimited maximum player count. However, the default backend will not show the room in the room list if the player count > `30`.
+    - `fakePassword: boolean | null`: If set to `true` or `false`, the room will set its password-protected status to your value. Passing `null` disables this behaviour.
+    - `showInRoomList: boolean`: Whether to show this room in the room list or not.
+    - `onError: Function(error: HBError, playerId: int)`: Called when a exception is thrown by one of the client connections. playerId is the id of the player that caused the exception. The player's connection will be closed just after this callback is executed.
+  - `commonParams: HaxballClient`: A custom `HaxballClient`-like object. [[(documentation)|haxballClient]]
 
-#### 1.1.1. createParams
+  <u>**Return value:**</u> A custom `HaxballClient` object. [[(documentation)|haxballClient]]
+</details>
 
-An object that might have the following keys:
+* <details>
+  <summary><u>join(joinParams: object, commonParams: HaxballClient): HaxballClient</u></summary>
 
-##### 1.1.1.1. `name: string`
+  Tries to join a room using the given parameters.
 
-Name of the room.
+  <u>**Parameters:**</u>
+  
+  - `joinParams: object`: An object that might have the following keys:
+    - `id: string`: The id of the room to join. For example, if the room link is `https://www.haxball.com/play?c=31IBNI3w4F0`, the id of this room is `31IBNI3w4F0`.
+    - `password: string | null`: A password value to join the room if the room is password-protected.
+    - `token: string | null`: If the room is recaptcha-protected, you have to use a client token. Currently there is not any other clean way of generating this token for Haxball's original backend except using the NW.js token generator project, so you might want to look at it.
+    - `authObj: AuthObj`: An auth object that has to be initialized by `Utils.generateAuth()` or `Utils.authFromKey()` before being used here.
+  - `commonParams: object`: A custom `HaxballClient`-like object. [[(documentation)|haxballClient]]
 
-##### 1.1.1.2. `password: string | null`
+  <u>**Return value:**</u> A custom `HaxballClient` object. [[documentation|haxballClient]]
+</details>
 
-A password string to protect the room, or `null` for no password.
+* <details>
+  <summary><u>sandbox(callbacks: object, options: object): SandboxRoom</u></summary>
 
-##### 1.1.1.3. `token: string`
+  Creates a sandbox room object.
 
-In order to create a room, we have to solve a recaptcha challenge and write the resulting token into this key. The recaptcha token can be originally obtained from `https://www.haxball.com/headlesstoken`. However, this url will be different while using a custom backend server.
+  <u>**Parameters:**</u>
+  
+  - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `3.1`, `4` and `6` of our event callbacks [[documentation|commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|renderer]].
+  - `options: object`: An object that might have the following keys:
+    - `controlledPlayerId: int | null`: Id of the player to be controlled.
+    - `requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null`: Override function for `requestAnimationFrame`. (`null` = use library's default `requestAnimationFrame`.)
+    - `cancelAnimationFrame: ((handle: number)=>void) | null`: Override function for `cancelAnimationFrame`. (`null` = use library's default `cancelAnimationFrame`.)
+    - `fps_limit: int | null`: Any positive number that will be used as the fps limit. (`null` = no limit)
 
-##### 1.1.1.4. `noPlayer: boolean`
-
-Determines whether a player object will be created for the room host or not.
-
-##### 1.1.1.5. `geo: GeoLocation`
-
-The geolocation value of the room about to be created. [[(documentation)|geoLocation]]
-
-##### 1.1.1.6. `playerCount: int | null`
-
-If set to an `int`, fixes the current player count to this specific value.
-
-##### 1.1.1.7. `maxPlayerCount: int`
-
-The maximum allowed player count in the room.
-
-##### 1.1.1.8. `unlimitedPlayerCount: boolean`
-
-If set to `true`, bypasses the player count checks, resulting in unlimited maximum player count. However, the default backend will not show the room in the room list if the player count > `30`.
-
-##### 1.1.1.9. `fakePassword: boolean | null`
-
-If set to `true` or `false`, the room will set its password-protected status to your value. Passing `null` disables this behaviour.
-
-##### 1.1.1.10. `showInRoomList: boolean`
-
-Whether to show this room in the room list or not.
-
-##### 1.1.1.11. `onError: Function(error: HBError, playerId: int)`
-
-Called when a exception is thrown by one of the client connections. playerId is the id of the player that caused the exception. The player's connection will be closed just after this callback is executed.
-
-#### 1.1.2. commonParams: HaxballClient
-
-A custom `HaxballClient`-like object. [[(documentation)|haxballClient]]
-
-### 1.2. <u>`join(joinParams: object, commonParams: HaxballClient): HaxballClient`</u>
-
-Tries to join a room using the given parameters.
-
-<u>**Return value:**</u> A custom `HaxballClient` object. [[documentation|haxballClient]]
-
-<u>**Parameters:**</u>
-
-#### 1.2.1. joinParams: object
-
-##### 1.2.1.1. `id: string`
-
-The id of the room to join. For example, if the room link is `https://www.haxball.com/play?c=31IBNI3w4F0`, the id of this room is `31IBNI3w4F0`.
-
-##### 1.2.1.2. `password: string | null`
-
-A password value to join the room if the room is password-protected.
-
-##### 1.2.1.3. `token: string | null`
-
-if the room is recaptcha-protected, you have to use a client token. Currently there is not any other clean way of generating this token for Haxball's original backend except using the NW.js token generator project, so you might want to look at it.
-
-##### 1.2.1.4. `authObj: AuthObj`
-
-An auth object that has to be initialized by `Utils.generateAuth()` or `Utils.authFromKey()` before being used here.
-
-#### 1.2.2. commonParams: object
-
-A custom `HaxballClient`-like object. [[(documentation)|haxballClient]]
-
-### 1.3. <u>`sandbox(callbacks: object, options: object): SandboxRoom`</u>
-
-Creates a sandbox room object.
-
-<u>**Return value:**</u>
-
-An instance of the SandboxRoom structure [[(documentation)|sandboxRoom]].
-
-<u>**Parameters:**</u>
-
-#### 1.3.1.1. `callbacks: object`
-
-An object that may have all callbacks defined in sections `2`, `3.1`, `4` and `6` of our event callbacks [[documentation|commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3.3` of our `Renderer` [[documentation|renderer]].
-
-#### 1.3.1.2. `options: object`
-
-An object with the following structure:
-
-```ts
-options = {
-  controlledPlayerId: int | null,
-  requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null, 
-  cancelAnimationFrame: ((handle: number)=>void) | null,
-  fps_limit: int | null
-}
-```
-
-##### 1.3.1.2.1. `controlledPlayerId`
-
-Id of the player to be controlled.
-
-##### 1.3.1.2.2. `requestAnimationFrame`
-
-Override function for `requestAnimationFrame`. (`null` = use library's default `requestAnimationFrame`.)
-
-##### 1.3.1.2.3. `cancelAnimationFrame`
-
-Override function for `cancelAnimationFrame`. (`null` = use library's default `cancelAnimationFrame`.)
-
-##### 1.3.1.2.4. `fps_limit`
-
-Any positive number that will be used as the fps limit. (`null` = no limit)
+  <u>**Return value:**</u> An instance of the SandboxRoom structure [[(documentation)|sandboxRoom]].
+</details>
 
 ## 2. Properties
 
-### 2.1. `isHost: boolean`
-
-`true` for a host room, `false` for a client room.
-
-### 2.2. `client: HaxballClient`
-
-A reference to a HaxballClient[[(documentation)|haxballClient]] object. This object is used internally. 
-
-### 2.3. `currentPlayerId: int`
-
-Current player's id.
-
-### 2.4. `currentPlayer: Player`
-
-The original current player object.
-
-### 2.5. `state: RoomState`
-
-The original object that holds the whole room state.
-
-### 2.6. `stateExt: RoomState | null`
-
-The original object that holds the whole extrapolated room state. Returns null if no extrapolated data is available yet.
-
-### 2.6. `gameState: GameState | null`
-
-The original object that holds the game state information. Returns null if game is not active.
-
-### 2.7. `gameStateExt: GameState | null`
-
-The original object that holds the extrapolated game state information. Returns null if game is not active or no extrapolated data is available yet.
-
-### 2.8. `sdp: string`
-
-Current room's sdp value. (only for client rooms)
-
-### 2.9. `kickTimeout: int`
-
-Time between releasing and re-pressing the kick key. `kickTimeout` <= `0` means that this feature is disabled. (in milliseconds, defaults to `-1`)
-
-### 2.10. `renderer: Renderer`
-
-Room's current renderer object. Might be null.
-
-### 2.11. `plugins: Array<Plugin>`
-
-Array of all available plugins. This is used internally to restore the order of plugins while a plugin is being activated/deactivated.
-
-### 2.12. `activePlugins: Array<Plugin>`
-
-Array of currently active plugins. This is used internally for callbacks.
-
-### 2.13. `pluginsMap: object`
-
-All available plugins mapped as `pluginsMap[plugin.name] = plugin`, for meaningful communication between plugins/renderers/roomConfigs inside our custom Plugin/Renderer/RoomConfig codes.
-
-### 2.14. `name: string`
-
-Current name of the room. read-only.
-
-### 2.15. `link: string`
-
-Current url of the room. read-only.
-
-### 2.16. `timeLimit: int`
-
-The game's current time limit. read-only.
-
-### 2.17. `scoreLimit: int`
-
-The game's current score limit. read-only.
-
-### 2.18. `stadium: Stadium`
-
-Current stadium object of the room. read-only.
-
-### 2.19. `players: Array<Player>`
-
-Current list of players in the room. read-only.
-
-### 2.20. `redScore: int | null`
-
-Red team's current score. `null` if game is not active. read-only.
-
-### 2.21. `blueScore: int | null`
-
-Blue team's current score. `null` if game is not active. read-only.
-
-### 2.22. `timeElapsed: int | null`
-
-Elapsed time in current game. `null` if game is not active. read-only.
+- `isHost: boolean`: `true` for a host room, `false` for a client room.
+- `client: HaxballClient`: A reference to a HaxballClient[[(documentation)|haxballClient]] object. This object is used internally. 
+- `currentPlayerId: int`: Current player's id.
+- `currentPlayer: Player`: The original current player object.
+- `state: RoomState`: The original object that holds the whole room state.
+- `stateExt: RoomState | null`: The original object that holds the whole extrapolated room state. Returns null if no extrapolated data is available yet.
+- `gameState: GameState | null`: The original object that holds the game state information. Returns null if game is not active.
+- `gameStateExt: GameState | null`: The original object that holds the extrapolated game state information. Returns null if game is not active or no extrapolated data is available yet.
+- `sdp: string`: Current room's sdp value. (only for client rooms)
+- `kickTimeout: int`: Time between releasing and re-pressing the kick key. `kickTimeout` <= `0` means that this feature is disabled. (in milliseconds, defaults to `-1`)
+- `renderer: Renderer`: Room's current renderer object. Might be null.
+- `plugins: Plugin[]`: Array of all available plugins. This is used internally to restore the order of plugins while a plugin is being activated/deactivated.
+- `activePlugins: Plugin[]`: Array of currently active plugins. This is used internally for callbacks.
+- `pluginsMap: object`: All available plugins mapped as `pluginsMap[plugin.name] = plugin`, for meaningful communication between plugins/renderers/roomConfigs inside our custom Plugin/Renderer/RoomConfig codes.
+- `name: string`: Current name of the room. read-only.
+- `link: string`: Current url of the room. read-only.
+- `timeLimit: int`: The game's current time limit. read-only.
+- `scoreLimit: int`: The game's current score limit. read-only.
+- `stadium: Stadium`: Current stadium object of the room. read-only.
+- `players: Player[]`: Current list of players in the room. read-only.
+- `redScore: int | null`: Red team's current score. `null` if game is not active. read-only.
+- `blueScore: int | null`: Blue team's current score. `null` if game is not active. read-only.
+- `timeElapsed: int | null`: Elapsed time in current game. `null` if game is not active. read-only.
 
 ## 3. Functions
 
-### 3.1. <u>`leave()`</u>
+* <details>
+  <summary><u>leave()</u></summary>
 
-Releases all objects created by this Room object and leaves the room.
+  Sets the room's `properties`.  Only room host can use this function.
 
-<u>**Return value:**</u> void
+  <u>**Parameters:**</u> None.
 
-<u>**Parameters:**</u> None
+  <u>**Return value:**</u> void.
+</details>
 
-### 3.2. <u>`setProperties(properties: object)`</u>
+* <details>
+  <summary><u>setProperties(properties: object)</u></summary>
 
-Sets the room's `properties`.  Only room host can use this function.
+  <u>**Parameters:**</u>
+  
+  - `properties: object`: An object that might have the following keys: (You might omit any key if you don't want to change its value.)
+    - `name: string | null`: The desired name of the current room.
+    - `password: string | null`: The desired password of the current room, or `null` to clear the password.
+    - `geo: GeoLocation | null`: The desired geolocation of the current room. [[(documentation)|geoLocation]]
+    - `playerCount: int | null`: An integer value to fix the player count of the current room to that number, or `null` to return to normal behaviour. Original Haxball backend has the current restriction about this value: `0` <= `playerCount` <= `30`. If the room does not satisfy this, it is not shown in the room list.
+    - `maxPlayerCount: int | null`: The maximum player count value of the current room. Original Haxball backend has the current restriction about this value: `0` <= `maxPlayerCount` <= `30`. If the room does not satisfy this, it is not shown in the room list.
+    - `fakePassword: boolean | null`: If set to `true` or `false`, the room will set its password-protected status to your value. Passing `null` disables this behaviour.
 
-<u>**Return value:**</u> void
+  <u>**Return value:**</u> void.
+</details>
 
-<u>**Parameters:**</u>
+* <details>
+  <summary><u>setRecaptcha(on: boolean)</u></summary>
 
-#### 3.2.1. `properties: object`
+  Enables or disables recaptcha-solving to join this room. host-only.
 
-An object that might has the following structure:
+  <u>**Parameters:**</u>
+  
+  - `on: boolean`: Whether we want to activate recaptcha or not.
 
-```ts
-properties = {
-  name: string | null,
-  password: string | null,
-  geo: GeoLocation | null,
-  playerCount: int | null,
-  maxPlayerCount: int | null,
-  fakePassword: boolean | null
-}
-```
+  <u>**Return value:**</u> void.
+</details>
 
-You might omit any key if you don't want to change its value.
+* <details>
+  <summary><u>setKickRateLimit(min: int, rate: int, burst: int)</u></summary>
 
-#### 3.2.1.1. `name: string | null`
+  Sets the kick rate limit of the current room. admins-only.
 
-The desired name of the current room.
+  <u>**Parameters:**</u>
 
-#### 3.2.1.2. `password: string | null`
+  - `min: int`: The desired `min` value of kick rate limit. `0` <= `min` <= `255`.
+  - `rate: int`: The desired `rate` value of kick rate limit. `0` <= `rate` <= `255`.
+  - `burst: int`: The desired `burst` value of kick rate limit. `0` <= `burst` <= `100`.
 
-The desired password of the current room, or `null` to clear the password.
+  <u>**Return value:**</u> void
+</details>
 
-#### 3.2.1.3. `geo: GeoLocation | null`
+* <details>
+  <summary><u>setHandicap(handicap: int)</u></summary>
 
-The desired geolocation of the current room. [[(documentation)|geoLocation]]
+  Sets the current player's `handicap` value in msecs.
 
-#### 3.2.1.4. `playerCount: int | null`
+  <u>**Parameters:**</u>
 
-An integer value to fix the player count of the current room to that number, or `null` to return to normal behaviour. Original Haxball backend has the current restriction about this value: `0` <= `playerCount` <= `30`. If the room does not satisfy this, it is not shown in the room list.
+  - `handicap: int`: The desired handicap value. `0` <= `handicap` <= `300`.
 
-#### 3.2.1.5. `maxPlayerCount: int | null`
+  <u>**Return value:**</u> void
+</details>
 
-The maximum player count value of the current room. Original Haxball backend has the current restriction about this value: `0` <= `maxPlayerCount` <= `30`. If the room does not satisfy this, it is not shown in the room list.
+* <details>
+  <summary><u>setExtrapolation(extrapolation: int)</u></summary>
 
-#### 3.2.1.6. `fakePassword: boolean | null`
+  Sets the current player's `extrapolation` value in msecs.
 
-If set to `true` or `false`, the room will set its password-protected status to your value. Passing `null` disables this behaviour.
+  <u>**Parameters:**</u>
 
-### 3.3. <u>`setRecaptcha(on: boolean)`</u>
+  - `extrapolation: int`: The desired extrapolation value. -`200` <= `extrapolation` <= `200`.
 
-Enables or disables recaptcha-solving to join this room. host-only.
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Return value:**</u> void
+* <details>
+  <summary><u>clearBans()</u></summary>
 
-<u>**Parameters:**</u>
+  Clears all bans. host-only.
 
-#### 3.3.1. `on: boolean`
+  <u>**Parameters:**</u> None
 
-Whether we want to activate recaptcha or not.
+  <u>**Return value:**</u> void
+</details>
 
-### 3.4. <u>`setKickRateLimit(min: int, rate: int, burst: int)`</u>
+* <details>
+  <summary><u>setAvatar(avatar: string)</u></summary>
 
-Sets the kick rate limit of the current room. admins-only.
+  Sets the current player's client `avatar` value.
 
-<u>**Return value:**</u> void
+  <u>**Parameters:**</u>
 
-<u>**Parameters:**</u>
+  - `avatar: string`: The desired avatar value. `avatar.length` must be <= `2`.
 
-#### 3.4.1. `min: int`
+  <u>**Return value:**</u> void
+</details>
 
-The desired `min` value of kick rate limit. `0` <= `min` <= `255`.
+* <details>
+  <summary><u>setPlayerAvatar(id: int, value: string, headless: boolean)</u></summary>
 
-#### 3.4.2. `rate: int`
+  Sets the avatar to `value` for the player whose id is `id`. host-only.
 
-The desired `rate` value of kick rate limit. `0` <= `rate` <= `255`.
+  <u>**Parameters:**</u>
 
-#### 3.4.3. `burst: int`
+  - `id: int`: Id of the player whose avatar is being changed.
+  - `value: string`: The desired avatar value. `avatar.length` must be <= `2`.
+  - `headless: boolean`: If `true`, sets the headless avatar. Otherwise, sets the client avatar.
 
-The desired `burst` value of kick rate limit. `0` <= `burst` <= `100`.
+  <u>**Return value:**</u> void
+</details>
 
-### 3.5. <u>`setHandicap(handicap: int)`</u>
+* <details>
+  <summary><u>setChatIndicatorActive(active: boolean)</u></summary>
 
-Sets the current player's `handicap` value in msecs.
+  Sets the current player's chat indicator status.
 
-<u>**Return value:**</u> void
+  <u>**Parameters:**</u>
 
-<u>**Parameters:**</u>
+  - `active: boolean`: `true` activates the chat indicator, `false` deactivates it.
 
-#### 3.5.1. `handicap: int`
+  <u>**Return value:**</u> void
+</details>
 
-The desired handicap value. `0` <= `handicap` <= `300`.
+* <details>
+  <summary><u>setTeamColors(teamId: int, angle: int, ...colors: string)</u></summary>
 
-### 3.6. <u>`setExtrapolation(extrapolation: int)`</u>
+  Sets the team colors for the team whose id is `teamId`. admins-only.
 
-Sets the current player's `extrapolation` value in msecs.
+  <u>**Parameters:**</u>
 
-<u>**Return value:**</u> void
+  - `teamId: int`: Id of the team whose colors are desired to be changed. Can either be `1`(red) or `2`(blue).
+  - `angle: int`: The desired angle of stripes. Should be between `-180` and `180`.
+  - `...colors: string`: Minimum 1, maximum 4 parseable(hex-rgb) color parameters. First parameter is the text color, and the others are stripe colors.
 
-<u>**Parameters:**</u>
+  <u>**Return value:**</u> void
+</details>
 
-#### 3.6.1. `extrapolation: int`
+* <details>
+  <summary><u>setUnlimitedPlayerCount(on: boolean)</u></summary>
 
-The desired extrapolation value. -`200` <= `extrapolation` <= `200`.
+  When a player joins the room, the engine is first checking whether the current player count>=room's maximum player count value. This function enables or disables this check. host-only.
 
-### 3.7. <u>`clearBans()`</u>
+  <u>**Parameters:**</u>
 
-Clears all bans. host-only.
+  - `on: boolean`: Whether the unlimited player count feature is desired to be active or not.
 
-<u>**Return value:**</u> void
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Parameters:**</u> None
+* <details>
+  <summary><u>setFakePassword(fakePwd: boolean | null)</u></summary>
 
-### 3.8. <u>`setAvatar(avatar: string)`</u>
+  Fakes Haxball's backend by directly modifying the password-protectedness of the room. host-only.
 
-Sets the current player's client `avatar` value.
+  <u>**Parameters:**</u>
 
-<u>**Return value:**</u> void
+  - `fakePwd: boolean | null`: If `fakePwd` is `true` or `false`, the room will set its password-protected status to the passed `fakePwd` value regardless of the room's actual `password` value. Passing `null` returns to default behaviour. host-only.
 
-<u>**Parameters:**</u>
+  <u>**Return value:**</u> void
+</details>
 
-#### 3.8.1. `avatar: string`
+* <details>
+  <summary><u>sendChat(msg: string, targetId: int | null)</u></summary>
 
-The desired avatar value. `avatar.length` must be <= `2`.
+  Sends a chat message.
 
-### 3.9. <u>`setPlayerAvatar(id: int, value: string, headless: boolean)`</u>
+  <u>**Parameters:**</u>
 
-Sets the avatar to `value` for the player whose id is `id`. host-only.
+  - `msg: string`: The message that is desired to be sent. `msg.length` must be <= `140`.
+  - `targetId: int | null`: If `null`, the message is sent to everyone; otherwise, only the player whose id is `targetId` will receive this chat message. host-only.
 
-<u>**Return value:**</u> void
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Parameters:**</u>
+* <details>
+  <summary><u>sendAnnouncement(msg: string, targetId: int | null, color: int, style: int, sound: int)</u></summary>
 
-#### 3.9.1. `id: int`
+  Sends an announcement message. host-only.
 
-Id of the player whose avatar is being changed.
+  <u>**Parameters:**</u>
 
-#### 3.9.2. `value: string`
+  - `msg: string`: The announcement message that is desired to be sent. `msg.length` must be <= `1000`.
+  - `targetId: int | null`: If `null`, the message is sent to everyone; otherwise, only the player whose id is `targetId` will receive this announcement.
+  - `color: int`: The desired color of the announcement. Range: `-1` <= `color` < `16777216`.
+    - The color value can be converted into a rgba string via API's `Utils.numberToColor` function.
+    - The special value `-1` means transparent.
+  - `style: int`: The desired font style of the announcement. Must be one of the following:
+    - `0`: use document's default font style.
+    - `1`: fontWeight = "bold".
+    - `2`: fontStyle = "italic".
+    - `3`: fontSize = "12px".
+    - `4`: fontWeight = "bold", fontSize = "12px".
+    - `5`: fontWeight = "italic", fontSize = "12px".
+  - `sound: int`: The desired sound of the announcement. Must be one of the following:
+    - `0`: no sound.
+    - `1`: chat sound.
+    - `2`: highlight sound.
 
-The desired avatar value. `avatar.length` must be <= `2`.
+  <u>**Return value:**</u> void
+</details>
 
-#### 3.9.3. `headless: boolean`
+* <details>
+  <summary><u>setDiscProperties(discId: int, properties: object)</u></summary>
 
-If `true`, sets the headless avatar. Otherwise, sets the client avatar.
+  Sets the properties of a disc. host-only.
 
-### 3.10. <u>`setChatIndicatorActive(active: boolean)`</u>
+  <u>**Parameters:**</u>
 
-Sets the current player's chat indicator status.
+  - `discId: int`: Id of the disc whose properties are desired to be set.
+  - `properties: object`: The desired properties to set. This will not change the omitted keys of the disc. `properties` has the following structure:
+    - `x: number | null`: The desired x coordinate of the disc.
+    - `y: number | null`: The desired y coordinate of the disc.
+    - `xspeed: number | null`: Desired x component of the speed of the disc.
+    - `yspeed: number | null`: Desired y component of the speed of the disc.
+    - `xgravity: number | null`: Desired x component of the gravity of the disc.
+    - `ygravity: number | null`: Desired y component of the gravity of the disc.
+    - `radius: number | null`: The desired radius of the disc.
+    - `bCoeff: number | null`: The desired bouncing coefficient of the disc.
+    - `invMass: number | null`: The desired inverse mass of the disc.
+    - `damping: number | null`: The desired damping of the disc.
+    - `color: int | null`: The desired color of the disc.
+    - `cMask: int | null`: The desired collision mask of the disc.
+    - `cGroup: int | null`: The desired collision group of the disc.
 
-<u>**Return value:**</u> void
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Parameters:**</u>
+* <details>
+  <summary><u>setPlayerDiscProperties(playerId: int, properties: object)</u></summary>
 
-#### 3.10.1. `active: boolean`
+  Sets the desired disc properties of any player. host-only.
 
-`true` activates the chat indicator, `false` deactivates it.
+  <u>**Parameters:**</u>
 
-### 3.11. <u>`setTeamColors(teamId: int, angle: int, ...colors: string)`</u>
+  - `playerId: int`: Id of the player whose disc properties are desired to be changed.
+  - `properties: object`: The desired properties to set. This will not change the omitted keys of the disc. `properties` has the following structure:
+    - `x: number | null`: The desired x coordinate of the disc.
+    - `y: number | null`: The desired y coordinate of the disc.
+    - `xspeed: number | null`: Desired x component of the speed of the disc.
+    - `yspeed: number | null`: Desired y component of the speed of the disc.
+    - `xgravity: number | null`: Desired x component of the gravity of the disc.
+    - `ygravity: number | null`: Desired y component of the gravity of the disc.
+    - `radius: number | null`: The desired radius of the disc.
+    - `bCoeff: number | null`: The desired bouncing coefficient of the disc.
+    - `invMass: number | null`: The desired inverse mass of the disc.
+    - `damping: number | null`: The desired damping of the disc.
+    - `color: int | null`: The desired color of the disc.
+    - `cMask: int | null`: The desired collision mask of the disc.
+    - `cGroup: int | null`: The desired collision group of the disc.
 
-Sets the team colors for the team whose id is `teamId`. admins-only.
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Return value:**</u> void
+* <details>
+  <summary><u>reorderPlayers(playerIdList: int[], moveToTop: boolean)</u></summary>
 
-<u>**Parameters:**</u>
+  Removes all of the players whose ids exist in the array `playerIdList`, and adds them back in the given order to the top or bottom of the player list depending on the `moveToTop` value. host-only.
 
-#### 3.11.1. `teamId: int`
+  <u>**Parameters:**</u>
 
-Id of the team whose colors are desired to be changed. Can either be `1`(red) or `2`(blue).
+  - `playerIdList: int[]`: The ids of players that are desired to be removed from the room's players list, reordered to match the order in idList and added back to the room's players list.
+  - `moveToTop: boolean`: Whether to add the players to the top or bottom of the room's players list.
 
-#### 3.11.2. `angle: int`
+  <u>**Return value:**</u> void
+</details>
 
-The desired angle of stripes. Should be between `-180` and `180`.
+* <details>
+  <summary><u>sendCustomEvent(type: int, data: object)</u></summary>
 
-#### 3.11.3. `...colors: string`
+  Creates a `CustomEvent` event message with given `type` and `data` properties and sends it. The values `type` and `data` completely depend on your custom event's order and logic. Note that the message can only be received by the users of this modified client.
 
-Minimum 1, maximum 4 parseable(hex-rgb) color parameters. First parameter is the text color, and the others are stripe colors.
+  <u>**Parameters:**</u>
 
-### 3.12. <u>`setUnlimitedPlayerCount(on: boolean)`</u>
+  - `type: int`: The type of the custom event.
+  - `data: object`: Any custom data for this specific event. This is converted to a string via `JSON.stringify` while being serialized.
 
-When a player joins the room, the engine is first checking whether the current player count>=room's maximum player count value. This function enables or disables this check. host-only.
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Return value:**</u> void
+* <details>
+  <summary><u>getKeyState()</u></summary>
 
-<u>**Parameters:**</u>
+  Returns the current player's key state value.
 
-#### 3.12.1. `on: boolean`
+  <u>**Parameters:**</u> None
 
-Whether the unlimited player count feature is desired to be active or not.
+  <u>**Return value:**</u> void
+</details>
 
-### 3.13. <u>`setFakePassword(fakePwd: boolean | null)`</u>
+* <details>
+  <summary><u>setKeyState(state: int)</u></summary>
 
-Fakes Haxball's backend by directly modifying the password-protectedness of the room. host-only.
+  Sets the current player's key state value.
 
-<u>**Return value:**</u> void
+  <u>**Parameters:**</u>
 
-<u>**Parameters:**</u>
+  - `state: int`: The desired key state value. `0` <= `state` <= `31`.
 
-#### 3.13.1. `fakePwd: boolean | null`
+  <u>**Return value:**</u> void
+</details>
 
-If `fakePwd` is `true` or `false`, the room will set its password-protected status to the passed `fakePwd` value regardless of the room's actual `password` value. Passing `null` returns to default behaviour. host-only.
+* <details>
+  <summary><u>startGame()</u></summary>
 
-### 3.14. <u>`sendChat(msg: string, targetId: int | null)`</u>
+  Starts the game. admin-only.
 
-Sends a chat message.
+  <u>**Parameters:**</u> None
 
-<u>**Return value:**</u> void
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Parameters:**</u>
+* <details>
+  <summary><u>stopGame()</u></summary>
 
-#### 3.14.1. `msg: string`
+  Stops the game. admin-only.
 
-The message that is desired to be sent. `msg.length` must be <= `140`.
+  <u>**Parameters:**</u> None
 
-#### 3.14.2. `targetId: int | null`
+  <u>**Return value:**</u> void
+</details>
 
-If `null`, the message is sent to everyone; otherwise, only the player whose id is `targetId` will receive this chat message. host-only.
+* <details>
+  <summary><u>pauseGame()</u></summary>
 
-### 3.15. <u>`sendAnnouncement(msg: string, targetId: int | null, color: int, style: int, sound: int)`</u>
+  Pauses or resumes the game. admin-only.
 
-Sends an announcement message. host-only.
+  <u>**Parameters:**</u> None
 
-<u>**Return value:**</u> void
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Parameters:**</u>
+* <details>
+  <summary><u>isGamePaused()</u></summary>
 
-#### 3.15.1. `msg: string`
+  Returns `true` if game is paused.
 
-The announcement message that is desired to be sent. `msg.length` must be <= `1000`.
+  <u>**Parameters:**</u> None
 
-#### 3.15.2. `targetId: int | null`
+  <u>**Return value:**</u> void
+</details>
 
-If `null`, the message is sent to everyone; otherwise, only the player whose id is `targetId` will receive this announcement.
+* <details>
+  <summary><u>autoTeams()</u></summary>
 
-#### 3.15.3. `color: int`
+  Removes the last two players from spectators and adds them to consecutive teams. The first is always added to red, the second is always blue, etc. If there is only one player, it is added to a random team. admin-only.
 
-The desired color of the announcement. Range: `-1` <= `color` < `16777216`.
+  <u>**Parameters:**</u> None
 
-- The color value can be converted into a rgba string via API's `Utils.numberToColor` function.
-- The special value `-1` means transparent.
+  <u>**Return value:**</u> void
+</details>
 
-#### 3.15.4. `style: int`
+* <details>
+  <summary><u>lockTeams()</u></summary>
 
-The desired font style of the announcement. Must be one of the following:
+  Locks or unlocks the ability for non-admin players to change teams while the game is not active. admin-only.
 
-- `0`: use document's default font style.
-- `1`: fontWeight = "bold".
-- `2`: fontStyle = "italic".
-- `3`: fontSize = "12px".
-- `4`: fontWeight = "bold", fontSize = "12px".
-- `5`: fontWeight = "italic", fontSize = "12px".
+  <u>**Parameters:**</u> None
 
-#### 3.15.5. `sound: int`
+  <u>**Return value:**</u> void
+</details>
 
-The desired sound of the announcement. Must be one of the following:
+* <details>
+  <summary><u>resetTeams()</u></summary>
 
-- `0`: no sound.
-- `1`: chat sound.
-- `2`: highlight sound.
+  Moves every player to spectators. admin-only.
 
-### 3.16. <u>`setDiscProperties(discId: int, properties: object)`</u>
+  <u>**Parameters:**</u> None
 
-Sets the properties of a disc. host-only.
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Return value:**</u> void
+* <details>
+  <summary><u>randTeams()</u></summary>
 
-<u>**Parameters:**</u>
+  Removes the last two players from spectators and adds them to consecutive teams. The first is added to a random team, the second is added to the rival of the first team, etc. If there is only one player, it is added to a random team. admin-only.
 
-#### 3.16.1. `discId: int`
+  <u>**Parameters:**</u> None
 
-Id of the disc whose properties are desired to be set.
+  <u>**Return value:**</u> void
+</details>
 
-#### 3.16.2. `properties: object`
+* <details>
+  <summary><u>resetTeam(teamId: int)</u></summary>
 
-The desired properties to set. This will not change the omitted keys of the disc. `properties` has the following structure:
+  Moves every player in a team to spectators. admin-only.
 
-```ts
-properties = {
-  x: number | null
-  y: number | null
-  xspeed: number | null
-  yspeed: number | null
-  xgravity: number | null
-  ygravity: number | null
-  radius: number | null
-  bCoeff: number | null
-  invMass: number | null
-  damping: number | null
-  color: int | null
-  cMask: int | null
-  cGroup: int | null
-}
-```
+  <u>**Parameters:**</u>
 
-##### 3.16.2.1. `x: number | null`
+  - `teamId: int`: Id of the team whose whose players will be moved to spectator.
 
-The desired x coordinate of the disc.
+  <u>**Return value:**</u> void
+</details>
 
-##### 3.16.2.2. `y: number | null`
+* <details>
+  <summary><u>setSync(value: boolean)</u></summary>
 
-The desired y coordinate of the disc.
+  Sets the synchronization status of the current player.
 
-##### 3.16.2.3. `xspeed: number | null`
+  <u>**Parameters:**</u>
 
-Desired x component of the speed of the disc.
+  - `value: boolean`: The desired synchronization status.
 
-##### 3.16.2.4. `yspeed: number | null`
+  <u>**Return value:**</u> void
+</details>
 
-Desired y component of the speed of the disc.
+* <details>
+  <summary><u>setCurrentStadium(stadium: Stadium, onError: Function)</u></summary>
 
-##### 3.16.2.5. `xgravity: number | null`
+  Sets the current stadium to `stadium`. The game must be stopped first. admin-only.
 
-Desired x component of the gravity of the disc.
+  <u>**Parameters:**</u>
 
-##### 3.16.2.6. `ygravity: number | null`
+  - `stadium: Stadium`: The desired stadium to be set as the room's current stadium.
+  - `onError: Function`: This function is called if an error occurs.
 
-Desired y component of the gravity of the disc.
+  <u>**Return value:**</u> void
+</details>
 
-##### 3.16.2.7. `radius: number | null`
+* <details>
+  <summary><u>setTimeLimit(value: int)</u></summary>
 
-The desired radius of the disc.
+  Sets the time limit of the room. The game must be stopped first. admin-only.
 
-##### 3.16.2.8. `bCoeff: number | null`
+  <u>**Parameters:**</u>
 
-The desired bouncing coefficient of the disc.
+  - `value: int`: The desired time limit. 0 <= `value` <= 99. `0` means unlimited.
 
-##### 3.16.2.9. `invMass: number | null`
+  <u>**Return value:**</u> void
+</details>
 
-The desired inverse mass of the disc.
+* <details>
+  <summary><u>setScoreLimit(value: int)</u></summary>
 
-##### 3.16.2.10. `damping: number | null`
+  Sets the score limit of the room. The game must be stopped first. admin-only.
 
-The desired damping of the disc.
+  <u>**Parameters:**</u>
 
-##### 3.16.2.11. `color: int | null`
+  - `value: int`: The desired score limit. 0 <= `value` <= 99. `0` means unlimited.
 
-The desired color of the disc.
+  <u>**Return value:**</u> void
+</details>
 
-##### 3.16.2.12. `cMask: int | null`
+* <details>
+  <summary><u>changeTeam(teamId: int)</u></summary>
 
-The desired collision mask of the disc.
+  Moves the current player to the team whose id is `teamId`. 
+  This operation is blocked if the current player is not admin and (the game is active or teams are locked).
 
-##### 3.16.2.13. `cGroup: int | null`
+  <u>**Parameters:**</u>
 
-The desired collision group of the disc.
+  - `teamId: int`: Id of the team that is desired to join.
 
-### 3.17. <u>`setPlayerDiscProperties(playerId: int, properties: object)`</u>
+  <u>**Return value:**</u> void
+</details>
 
-Sets the desired disc properties of any player. host-only.
+* <details>
+  <summary><u>setPlayerTeam(playerId: int, teamId: int)</u></summary>
 
-<u>**Return value:**</u> void
+  Moves a player to a different team. admin-only.
 
-<u>**Parameters:**</u>
+  <u>**Parameters:**</u>
 
-#### 3.17.1. `playerId: int`
+  - `playerId: int`: Id of the player to be moved to a different team.
+  - `teamId: int`: Id of the team to move the player to.
 
-Id of the player whose disc properties are desired to be changed.
+  <u>**Return value:**</u> void
+</details>
 
-#### 3.17.2. `properties: object`
+* <details>
+  <summary><u>setPlayerAdmin(playerId: int, isAdmin: boolean)</u></summary>
 
-The desired properties to set. This will not change the omitted keys of the disc. `properties` has the following structure:
+  Give/take away admin rights to/from a player. admin-only.
 
-```ts
-properties = {
-  x: number | null
-  y: number | null
-  xspeed: number | null
-  yspeed: number | null
-  xgravity: number | null
-  ygravity: number | null
-  radius: number | null
-  bCoeff: number | null
-  invMass: number | null
-  damping: number | null
-  color: int | null
-  cMask: int | null
-  cGroup: int | null
-}
-```
+  <u>**Parameters:**</u>
 
-##### 3.17.2.1. `x: number | null`
+  - `playerId: int`: Id of the player who will have his/her admin rights changed.
+  - `isAdmin: boolean`: Whether the player is desired to have admin rights or not.
 
-The desired x coordinate of the disc.
+  <u>**Return value:**</u> void
+</details>
 
-##### 3.17.2.2. `y: number | null`
+* <details>
+  <summary><u>kickPlayer(playerId: int, reason: string | null, isBanning: boolean)</u></summary>
 
-The desired y coordinate of the disc.
+  Kicks or bans a player.
 
-##### 3.17.2.3. `xspeed: number | null`
+  <u>**Parameters:**</u>
 
-Desired x component of the speed of the disc.
+  - `playerId: int`: Id of the player who is being kicked/banned.
+  - `reason: string`: The kick/ban reason. If `null`, it is interpreted as he/she leaving by himself/herself, and the `ban` value is ignored in that case.
+  - `isBanning: boolean`: if `true`, the player is being banned; otherwise, the player is being kicked.
 
-##### 3.17.2.4. `yspeed: number | null`
+  <u>**Return value:**</u> void
+</details>
 
-Desired y component of the speed of the disc.
+* <details>
+  <summary><u>getPlayer(id: int): Player</u></summary>
 
-##### 3.17.2.5. `xgravity: number | null`
+  Returns the Player object for the player whose id is `id`.
 
-Desired x component of the gravity of the disc.
+  <u>**Parameters:**</u>
 
-##### 3.17.2.6. `ygravity: number | null`
+  - `id: int`: Id of the player.
 
-Desired y component of the gravity of the disc.
+  <u>**Return value:**</u> A Player object.
+</details>
 
-##### 3.17.2.7. `radius: number | null`
+* <details>
+  <summary><u>getBall(extrapolated: boolean = true): Disc</u></summary>
 
-The desired radius of the disc.
+  Returns the ball disc.
 
-##### 3.17.2.8. `bCoeff: number | null`
+  <u>**Parameters:**</u>
 
-The desired bouncing coefficient of the disc.
+  - `extrapolated: boolean = true`:
+    - `true`: return the latest extrapolated version.
+    - `false`: return the original version.
 
-##### 3.17.2.9. `invMass: number | null`
+  <u>**Return value:**</u> A Disc object.
+</details>
 
-The desired inverse mass of the disc.
+* <details>
+  <summary><u>getDiscs(extrapolated: boolean = true): Disc[]</u></summary>
 
-##### 3.17.2.10. `damping: number | null`
+  Returns the disc array of the current room.
 
-The desired damping of the disc.
+  <u>**Parameters:**</u>
 
-##### 3.17.2.11. `color: int | null`
+  - `extrapolated: boolean = true`:
+    - `true`: return the latest extrapolated version.
+    - `false`: return the original version.
 
-The desired color of the disc.
+  <u>**Return value:**</u> An array that consists of Disc objects.
+</details>
 
-##### 3.17.2.12. `cMask: int | null`
+* <details>
+  <summary><u>getDisc(discId: int, extrapolated: boolean = true): Disc</u></summary>
 
-The desired collision mask of the disc.
+  Returns the disc whose id is `discId`.
 
-##### 3.17.2.13. `cGroup: int | null`
+  <u>**Parameters:**</u>
 
-The desired collision group of the disc.
+  - `discId: int`: Id of the disc to be returned.
+  - `extrapolated: boolean = true`:
+    - `true`: return the latest extrapolated version.
+    - `false`: return the original version.
 
-### 3.18. <u>`reorderPlayers(playerIdList: Array<int>, moveToTop: boolean)`</u>
+  <u>**Return value:**</u> A Disc object.
+</details>
 
-Removes all of the players whose ids exist in the array `playerIdList`, and adds them back in the given order to the top or bottom of the player list depending on the `moveToTop` value. host-only.
+* <details>
+  <summary><u>getPlayerDisc(playerId: int, extrapolated: boolean = true): Disc</u></summary>
 
-<u>**Return value:**</u> void
+  Returns the disc that belongs to the player whose id is `playerId`.
 
-<u>**Parameters:**</u>
+  <u>**Parameters:**</u>
 
-#### 3.18.1. `playerIdList: Array<int>`
+  - `playerId: int`: Id of the player whose disc is to be returned.
+  - `extrapolated: boolean = true`:
+    - `true`: return the latest extrapolated version.
+    - `false`: return the original version.
 
-The ids of players that are desired to be removed from the room's players list, reordered to match the order in idList and added back to the room's players list.
+  <u>**Return value:**</u> A Disc object.
+</details>
 
-#### 3.18.2. `moveToTop: boolean`
+* <details>
+  <summary><u>getPlayerDisc_exp(playerId: int): Disc</u></summary>
 
-Whether to add the players to the top or bottom of the room's players list.
+  Returns the disc that belongs to the player whose id is `playerId`. Faster than `getPlayerDisc`, but experimental. Use at your own risk.
 
-### 3.19. <u>`sendCustomEvent(type: int, data: object)`</u>
+  <u>**Parameters:**</u>
 
-Creates a `CustomEvent` event message with given `type` and `data` properties and sends it. The values `type` and `data` completely depend on your custom event's order and logic. Note that the message can only be received by the users of this modified client.
+  - `playerId: int`: Id of the player whose disc is to be returned.
 
-<u>**Return value:**</u> void
+  <u>**Return value:**</u> A Disc object.
+</details>
 
-<u>**Parameters:**</u>
+* <details>
+  <summary><u>setPluginActive(name: string, active: boolean)</u></summary>
 
-#### 3.19.1. `type: int`
+  Activate or deactivate the plugin whose name is `name`.
 
-The type of the custom event.
+  <u>**Parameters:**</u>
 
-#### 3.19.2. `data: object`
+  - `name: string`: Name of the plugin that is desired to be activated/deactivated.
+  - `active: boolean`: Whether to activate(active = `true`) the plugin or to deactivate(active = `false`) it.
 
-Any custom data for this specific event. This is converted to a string via `JSON.stringify` while being serialized.
+  <u>**Return value:**</u> void
+</details>
 
-### 3.20. <u>`getKeyState()`</u>
+* <details>
+  <summary><u>startRecording(): boolean</u></summary>
 
-Returns the current player's key state value.
+  Start recording replay. Recording should be stopped before calling this.
 
-<u>**Return value:**</u> void
+  <u>**Parameters:**</u> None
 
-<u>**Parameters:**</u> None
+  <u>**Return value:**</u> `true` if succeeded, `false` otherwise.
+</details>
 
-### 3.21. <u>`setKeyState(state: int)`</u>
+* <details>
+  <summary><u>stopRecording(): UInt8Array | null</u></summary>
 
-Sets the current player's key state value.
+  Stop recording replay. Recording should be started before calling this.
 
-<u>**Return value:**</u> void
+  <u>**Parameters:**</u> None
 
-<u>**Parameters:**</u>
+  <u>**Return value:**</u> `UInt8Array` data if succeeded, `null` otherwise.
+</details>
 
-#### 3.21.1. `state: int`
+* <details>
+  <summary><u>isRecording(): boolean</u></summary>
 
-The desired key state value. `0` <= `state` <= `31`.
+  Returns whether the replay recorder is active or not.
 
-### 3.22. <u>`startGame()`</u>
+  <u>**Parameters:**</u> None
 
-Starts the game. admin-only.
+  <u>**Return value:**</u> `true` if replay recording is active; `false` otherwise.
+</details>
 
-<u>**Return value:**</u> void
+* <details>
+  <summary><u>setConfig(roomConfig: RoomConfig)</u></summary>
 
-<u>**Parameters:**</u> None
+  Sets the `RoomConfig` object that contains all the main callbacks of this room.
 
-### 3.23. <u>`stopGame()`</u>
+  <u>**Parameters:**</u>
 
-Stops the game. admin-only.
+  - `roomConfig: RoomConfig`: 
+  
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Return value:**</u> void
+* <details>
+  <summary><u>mixConfig(roomConfig: RoomConfig)</u></summary>
 
-<u>**Parameters:**</u> None
+  Adds all callbacks in `roomConfig` into the room's current RoomConfig object. If there is a callback with the same name, a new callback is created that calls both of them. (The current callback is called first.)
 
-### 3.24. <u>`pauseGame()`</u>
+  <u>**Parameters:**</u>
 
-Pauses or resumes the game. admin-only.
+  - `roomConfig: RoomConfig`: The RoomConfig object to be mixed with the current room's RoomConfig object.
 
-<u>**Return value:**</u> void
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Parameters:**</u> None
+* <details>
+  <summary><u>updatePlugin(pluginIndex: int, newPluginObj: Plugin)</u></summary>
 
-### 3.25. <u>`isGamePaused()`</u>
+  Replaces the `Plugin` at the specified `pluginIndex` with the `newPluginObj` plugin. The old plugin is deactivated and finalized and the new plugin is initialized. If the old plugin was active before, the new plugin is also activated. The names of the plugins must be the same.
 
-Returns `true` if game is paused.
+  <u>**Parameters:**</u>
 
-<u>**Return value:**</u> void
+  - `pluginIndex: int`: The index of the plugin that is about to be replaced with the new Plugin object.
+  - `newPluginObj: Plugin`: The new Plugin object that will replace the old one.
 
-<u>**Parameters:**</u> None
+  <u>**Return value:**</u> void
+</details>
 
-### 3.26. <u>`autoTeams()`</u>
+* <details>
+  <summary><u>setRenderer(renderer: Renderer)</u></summary>
 
-Removes the last two players from spectators and adds them to consecutive teams. The first is always added to red, the second is always blue, etc. If there is only one player, it is added to a random team. admin-only.
+  Sets the `Renderer` object that will render the game. If exists, the old renderer is finalized and the new renderer is initialized.
 
-<u>**Return value:**</u> void
+  <u>**Parameters:**</u>
 
-<u>**Parameters:**</u> None
+  - `renderer: Renderer`: The new Renderer object that will replace the old one.
 
-### 3.27. <u>`lockTeams()`</u>
-
-Locks or unlocks the ability for non-admin players to change teams while the game is not active. admin-only.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u> None
-
-### 3.28. <u>`resetTeams()`</u>
-
-Moves every player to spectators. admin-only.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u> None
-
-### 3.29. <u>`randTeams()`</u>
-
-Removes the last two players from spectators and adds them to consecutive teams. The first is added to a random team, the second is added to the rival of the first team, etc. If there is only one player, it is added to a random team. admin-only.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u> None
-
-### 3.30. <u>`resetTeam(teamId: int)`</u>
-
-Moves every player in a team to spectators. admin-only.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.30.1. `teamId: int`
-
-Id of the team whose whose players will be moved to spectator.
-
-### 3.31. <u>`setSync(value: boolean)`</u>
-
-Sets the synchronization status of the current player.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.31.1. `value: boolean`
-
-The desired synchronization status.
-
-### 3.32. <u>`setCurrentStadium(stadium: Stadium, onError: Function)`</u>
-
-Sets the current stadium to `stadium`. The game must be stopped first. admin-only.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.32.1. `stadium: Stadium`
-
-The desired stadium to be set as the room's current stadium.
-
-#### 3.32.2. `onError: Function`
-
-This function is called if an error occurs.
-
-### 3.33. <u>`setTimeLimit(value: int)`</u>
-
-Sets the time limit of the room. The game must be stopped first. admin-only.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.33.1. `value: int`
-
-The desired time limit. 0 <= `value` <= 99. `0` means unlimited.
-
-### 3.34. <u>`setScoreLimit(value: int)`</u>
-
-Sets the score limit of the room. The game must be stopped first. admin-only.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.34.1. `value: int`
-
-The desired score limit. 0 <= `value` <= 99. `0` means unlimited.
-
-### 3.35. <u>`changeTeam(teamId: int)`</u>
-
-Moves the current player to the team whose id is `teamId`. 
-This operation is blocked if the current player is not admin and (the game is active or teams are locked).
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.35.1. `teamId: int`
-
-Id of the team that is desired to join.
-
-### 3.36. <u>`setPlayerTeam(playerId: int, teamId: int)`</u>
-
-Moves a player to a different team. admin-only.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.36.1. `playerId: int`
-
-Id of the player to be moved to a different team.
-
-#### 3.36.2. `teamId: int`
-
-Id of the team to move the player to.
-
-### 3.37. <u>`setPlayerAdmin(playerId: int, isAdmin: boolean)`</u>
-
-Give/take away admin rights to/from a player. admin-only.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.37.1. `playerId: int`
-
-Id of the player who will have his/her admin rights changed.
-
-#### 3.37.2. `isAdmin: boolean`
-
-Whether the player is desired to have admin rights or not.
-
-### 3.38. <u>`kickPlayer(playerId: int, reason: string | null, isBanning: boolean)`</u>
-
-Kicks or bans a player.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.38.1. `playerId: int`
-
-Id of the player who is being kicked/banned.
-
-#### 3.38.2. `reason: string`
-
-The kick/ban reason. If `null`, it is interpreted as he/she leaving by himself/herself, and the `ban` value is ignored in that case.
-
-#### 3.38.3. `isBanning: boolean`
-
-if `true`, the player is being banned; otherwise, the player is being kicked.
-
-### 3.39. <u>`getPlayer(id: int): Player`</u>
-
-Returns the Player object for the player whose id is `id`.
-
-<u>**Return value:**</u> A Player object.
-
-<u>**Parameters:**</u>
-
-#### 3.39.1. `id: int`
-
-Id of the player.
-
-### 3.40. <u>`getBall(extrapolated: boolean = true): Disc`</u>
-
-Returns the ball disc.
-
-<u>**Return value:**</u> A Disc object.
-
-<u>**Parameters:**</u>
-
-#### 3.40.1. `extrapolated: boolean = true`
-
-- `true`: return the latest extrapolated version.
-- `false`: return the original version.
-
-### 3.41. <u>`getDiscs(extrapolated: boolean = true): Array<Disc>`</u>
-
-Returns the disc array of the current room.
-
-<u>**Return value:**</u> An array that consists of Disc objects.
-
-<u>**Parameters:**</u>
-
-#### 3.41.1. `extrapolated: boolean = true`
-
-- `true`: return the latest extrapolated version.
-- `false`: return the original version.
-
-### 3.42. <u>`getDisc(discId: int, extrapolated: boolean = true): Disc`</u>
-
-Returns the disc whose id is `discId`.
-
-<u>**Return value:**</u> A Disc object.
-
-<u>**Parameters:**</u>
-
-#### 3.42.1. `discId: int`
-
-Id of the disc to be returned.
-
-#### 3.42.2. `extrapolated: boolean = true`
-
-- `true`: return the latest extrapolated version.
-- `false`: return the original version.
-
-### 3.43. <u>`getPlayerDisc(playerId: int, extrapolated: boolean = true): Disc`</u>
-
-Returns the disc that belongs to the player whose id is `playerId`.
-
-<u>**Return value:**</u> A Disc object.
-
-<u>**Parameters:**</u>
-
-#### 3.43.1. `playerId: int`
-
-Id of the player whose disc is to be returned.
-
-#### 3.43.2. `extrapolated: boolean = true`
-
-- `true`: return the latest extrapolated version.
-- `false`: return the original version.
-
-### 3.44. <u>`getPlayerDisc_exp(playerId: int): Disc`</u>
-
-Returns the disc that belongs to the player whose id is `playerId`. Faster than `getPlayerDisc`, but experimental. Use at your own risk.
-
-<u>**Return value:**</u> A Disc object.
-
-<u>**Parameters:**</u>
-
-#### 3.44.1. `playerId: int`
-
-Id of the player whose disc is to be returned.
-
-### 3.45. <u>`setPluginActive(name: string, active: boolean)`</u>
-
-Activate or deactivate the plugin whose name is `name`.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.45.1. `name: string`
-
-Name of the plugin that is desired to be activated/deactivated.
-
-#### 3.45.2. `active: boolean`
-
-Whether to activate(active = `true`) the plugin or to deactivate(active = `false`) it.
-
-### 3.46. <u>`startRecording(): boolean`</u>
-
-Start recording replay. Recording should be stopped before calling this.
-
-<u>**Return value:**</u> `true` if succeeded, `false` otherwise.
-
-<u>**Parameters:**</u> None
-
-### 3.47. <u>`stopRecording(): UInt8Array | null`</u>
-
-Stop recording replay. Recording should be started before calling this.
-
-<u>**Return value:**</u> `UInt8Array` data if succeeded, `null` otherwise.
-
-<u>**Parameters:**</u> None
-
-### 3.48. <u>`isRecording(): boolean`</u>
-
-Returns whether the replay recorder is active or not.
-
-<u>**Return value:**</u> `true` if replay recording is active; `false` otherwise.
-
-<u>**Parameters:**</u> None
-
-### 3.49. <u>`setConfig(roomConfig: RoomConfig)`</u>
-
-Sets the `RoomConfig` object that contains all the main callbacks of this room.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.49.1. `roomConfig: RoomConfig`
-
-### 3.50. <u>`mixConfig(roomConfig: RoomConfig)`</u>
-
-Adds all callbacks in `roomConfig` into the room's current RoomConfig object. If there is a callback with the same name, a new callback is created that calls both of them. (The current callback is called first.)
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.50.1. `roomConfig: RoomConfig`
-
-The RoomConfig object to be mixed with the current room's RoomConfig object.
-
-### 3.51. <u>`updatePlugin(pluginIndex: int, newPluginObj: Plugin)`</u>
-
-Replaces the `Plugin` at the specified `pluginIndex` with the `newPluginObj` plugin. The old plugin is deactivated and finalized and the new plugin is initialized. If the old plugin was active before, the new plugin is also activated. The names of the plugins must be the same.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.51.1. `pluginIndex: int`
-
-The index of the plugin that is about to be replaced with the new Plugin object.
-
-#### 3.51.2. `newPluginObj: Plugin`
-
-The new Plugin object that will replace the old one.
-
-### 3.52. <u>`setRenderer(renderer: Renderer)`</u>
-
-Sets the `Renderer` object that will render the game. If exists, the old renderer is finalized and the new renderer is initialized.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 3.52.1. `renderer: Renderer`
-
-The new Renderer object that will replace the old one.
+  <u>**Return value:**</u> void
+</details>
 
 ## 4. Sandbox Mode Functions
 
 These functions are not supported by the original Haxball client. You would need to create `CustomEvent`s to use them within a synchronized(network) environment. For now, the game must NOT be stopped for these functions to work.
 
-### 4.1. <u>`takeSnapshot(): RoomStateSnapshot`</u>
+* <details>
+  <summary><u>takeSnapshot(): RoomStateSnapshot</u></summary>
 
-Returns a snapshot of the current game state. you can load this object directly into sandbox using its `useSnapshot(roomState)` function. Note that the values stored here are the currently active values, not the static and stored ones.
+  Returns a snapshot of the current game state. you can load this object directly into sandbox using its `useSnapshot(roomState)` function. Note that the values stored here are the currently active values, not the static and stored ones.
+</details>
 
-### 4.2. <u>`exportStadium(): object`</u>
+* <details>
+  <summary><u>exportStadium(): object</u></summary>
 
-Returns all current game objects in hbs/json format. Note that the values written here are the currently active values, not the static and stored ones.
+  Returns all current game objects in hbs/json format. Note that the values written here are the currently active values, not the static and stored ones.
 
-<u>**Return value:**</u> a json object.
+  <u>**Return value:**</u> a json object.
+</details>
 
-### 4.3. <u>`createVertex(data: object): Vertex`</u>
+* <details>
+  <summary><u>createVertex(data: object): Vertex</u></summary>
 
-Creates a vertex object in memory and returns it. 
+  Creates a vertex object in memory and returns it. 
 
-<u>**Return value:**</u> an original Vertex object.
+  <u>**Parameters:**</u>
 
-<u>**Parameters:**</u>
+    - `data: object`: An object with the following structure:
+      - `x: number`: The x component of the position of the new vertex.
+      - `y: number`: The y component of the position of the new vertex.
+      - `bCoef: number | null`: The bouncing coefficient of the new vertex.
+      - `cMask: string[] | null`: The collision mask of the new vertex.
+      - `cGroup: string[] | null`: The collision group of the new vertex.
 
-#### 4.3.1. `data: object`
+  <u>**Return value:**</u> an original Vertex object.
+</details>
 
-An object with the following structure:
+* <details>
+  <summary><u>createSegment(data: object): Segment</u></summary>
 
-```ts
-data = {
-  x: number,
-  y: number, 
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
+  Creates a segment object in memory using vertex indices and returns it. The vertices must exist at the given indices in the `vertices` array of the current room.
 
-#### 4.3.1.1. `x: number`
+  <u>**Parameters:**</u>
 
-The x component of the position of the new vertex.
+    - `data: object`: An object with the following structure:
+      - `v0: int`: Index of the first vertex of the new segment.
+      - `v1: int`: Index of the second vertex of the new segment.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: Color of the new segment.
+      - `bias: number | null`: Bias of the new segment.
+      - `curve: number | null`: Curve of the new segment. (unit: angles)
+      - `curveF: number | null`: Curve of the new segment. (unit: radians) While modifying this, the engine does not update some values. Only use this if you know what you are doing.
+      - `vis: boolean | null`: Visibility of the new segment.
+      - `bCoef: number | null`: Bouncing coefficient of the new segment.
+      - `cMask: string[] | null`: Collision mask of the new segment.
+      - `cGroup: string[] | null`: Collision group of the new segment.
 
-#### 4.3.1.2. `y: number` 
+  <u>**Return value:**</u> A Segment object.
+</details>
 
-The y component of the position of the new vertex.
+* <details>
+  <summary><u>createSegmentFromObj(data: object): Segment</u></summary>
 
-#### 4.3.1.3. `bCoef: number | null`
+  Creates a segment object in memory using vertex objects and returns it. 
 
-The bouncing coefficient of the new vertex.
+  <u>**Parameters:**</u>
 
-#### 4.3.1.4. `cMask: Array<string> | null`
+    - `data: object`: An object with the following structure:
+      - `v0: Vertex`: First vertex of the new segment.
+      - `v1: Vertex`: Second vertex of the new segment.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: Color of the new segment.
+      - `bias: number | null`: Bias of the new segment.
+      - `curve: number | null`: Curve of the new segment. (unit: angles)
+      - `curveF: number | null`: Curve of the new segment. (unit: radians) While modifying this, the engine does not update some values. Only use this if you know what you are doing.
+      - `vis: boolean | null`: Visibility of the new segment.
+      - `bCoef: number | null`: Bouncing coefficient of the new segment.
+      - `cMask: string[] | null`: Collision mask of the new segment.
+      - `cGroup: string[] | null`: Collision group of the new segment.
 
-The collision mask of the new vertex.
+  <u>**Return value:**</u> An original Segment object.
+</details>
 
-#### 4.3.1.5. `cGroup: Array<string> | null`
+* <details>
+  <summary><u>createGoal(data: object): Goal</u></summary>
 
-The collision group of the new vertex.
+  Creates a goal object in memory and returns it.
 
-### 4.4. <u>`createSegment(data: object): Segment`</u>
+  <u>**Parameters:**</u>
 
-Creates a segment object in memory using vertex indices and returns it. The vertices must exist at the given indices in the `vertices` array of the current room.
+    - `data: object`: An object with the following structure:
+      - `p0: [x: number, y: number]`: The starting point of the new goal object.
+      - `p1: [x: number, y: number]`: The ending point of the new goal object.
+      - `team: "red" | "blue"`: The team of the new goal object.
 
-<u>**Return value:**</u> A Segment object.
+  <u>**Return value:**</u> An original Goal object.
+</details>
 
-<u>**Parameters:**</u>
+* <details>
+  <summary><u>createPlane(data: object): Plane</u></summary>
 
-#### 4.4.1. `data: object`
+  Creates a plane object in memory and returns it.
 
-An object with the following structure:
+  <u>**Parameters:**</u>
 
-```ts
-data = {
-  v0: int,
-  v1: int,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,
-  bias: number | null,
-  curve: number | null,
-  curveF: number | null,
-  vis: boolean | null,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
+    - `data: object`: An object with the following structure:
+      - `normal: [x: number, y: number]`: The normal of the new plane. This value is normalized automatically.
+      - `dist: number`: The distance of the new plane to the origin(0,0).
+      - `bCoef: number | null`: The bouncing coefficient of the new plane.
+      - `cMask: string[] | null`: The collision mask of the new plane.
+      - `cGroup: string[] | null`: The collision group of the new plane.
 
-#### 4.4.1.1. `v0: int`
+  <u>**Return value:**</u> An original Plane object.
+</details>
 
-Index of the first vertex of the new segment.
+* <details>
+  <summary><u>createDisc(data: object): Disc</u></summary>
 
-#### 4.4.1.2. `v1: int`
+  Creates a disc object in memory and returns it.
 
-Index of the second vertex of the new segment.
+  <u>**Parameters:**</u>
 
-#### 4.4.1.3. `color: "transparent" | string | [r: int, g: int, b: int] | null`
+    - `data: object`: An object with the following structure:
+      - `pos: [x: number, y: number]`: The position of the new disc.
+      - `speed: [x: number, y: number] | null`: The speed of the new disc.
+      - `gravity: [x: number, y: number] | null`: The gravity (acceleration) of the new disc.
+      - `radius: number`: The radius of the new disc.
+      - `invMass: number | null`: The inverse mass of the new disc.
+      - `damping: number | null`: The damping of the new disc.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: The color of the new disc.
+      - `bCoef: number | null`: The bouncing coefficient of the new disc.
+      - `cMask: string[] | null`: The collision mask of the new disc.
+      - `cGroup: string[] | null`: The collision group of the new disc.
 
-Color of the new segment.
+  <u>**Return value:**</u> An original Disc object.
+</details>
 
-#### 4.4.1.4. `bias: number | null`
+* <details>
+  <summary><u>createJoint(data: object): Joint</u></summary>
 
-Bias of the new segment.
+  Creates a joint object in memory using disc indices and returns it.
 
-#### 4.4.1.5. `curve: number | null`
+  <u>**Parameters:**</u>
 
-Curve of the new segment. (unit: angles)
+    - `data: object`: An object with the following structure:
+      - `d0: int`: The first disc index of the new joint.
+      - `d1: int`: The second disc index of the new joint.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: The color of the new joint.
+      - `strength: "rigid" | number | null`: The strengh of the new joint.
+      - `length: number | [min: number, max: number] | null`: The length of the new joint.
 
-#### 4.4.1.6. `curveF: number | null`
+  <u>**Return value:**</u> An original Joint object.
+</details>
 
-Curve of the new segment. (unit: radians) While modifying this, the engine does not update some values. Only use this if you know what you are doing.
+* <details>
+  <summary><u>createJointFromObj(data: object): Joint</u></summary>
 
-#### 4.4.1.7. `vis: boolean | null`
+  Creates a joint object in memory using disc objects and returns it.
 
-Visibility of the new segment.
+  <u>**Parameters:**</u>
 
-#### 4.4.1.8. `bCoef: number | null`
+    - `data: object`: An object with the following structure:
+      - `d0: Disc`: The first disc of the new joint.
+      - `d1: Disc`: The second disc of the new joint.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: The color of the new joint.
+      - `strength: "rigid" | number | null`: The strength of the new joint.
+      - `length: number | [min: number, max: number] | null`: The length of the new joint.
 
-Bouncing coefficient of the new segment.
+  <u>**Return value:**</u> An original Joint object.
+</details>
 
-#### 4.4.1.9. `cMask: Array<string> | null`
+* <details>
+  <summary><u>addVertex(data: object)</u></summary>
 
-Collision mask of the new segment.
+  Creates a vertex object and adds it to the current stadium.
 
-#### 4.4.1.10. `cGroup: Array<string> | null`
+  <u>**Parameters:**</u>
 
-Collision group of the new segment.
+    - `data: object`: An object with the following structure:
+      - `x: number`: The x component of the position of the new vertex.
+      - `y: number`: The y component of the position of the new vertex.
+      - `bCoef: number | null`: The bouncing coefficient of the new vertex.
+      - `cMask: string[] | null`: The collision mask of the new vertex.
+      - `cGroup: string[] | null`: The collision group of the new vertex.
 
-### 4.5. <u>`createSegmentFromObj(data: object): Segment`</u>
+  <u>**Return value:**</u> void
+</details>
 
-Creates a segment object in memory using vertex objects and returns it. 
+* <details>
+  <summary><u>addSegment(data: object)</u></summary>
 
-<u>**Return value:**</u> An original Segment object.
+  Creates a segment object using vertex indices and adds it to the current stadium. The vertices must exist at the given indices in the `vertices` array of the current room.
 
-<u>**Parameters:**</u>
+  <u>**Parameters:**</u>
 
-#### 4.5.1. `data: object`
+    - `data: object`: An object with the following structure:
+      - `v0: int`: Index of the first vertex of the new segment.
+      - `v1: int`: Index of the second vertex of the new segment.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: Color of the new segment.
+      - `bias: number | null`: Bias of the new segment.
+      - `curve: number | null`: Curve of the new segment. (unit: angles)
+      - `curveF: number | null`: Curve of the new segment. (unit: radians) While modifying this, the engine does not update some values. Only use this if you know what you are doing.
+      - `vis: boolean | null`: Visibility of the new segment.
+      - `bCoef: number | null`: Bouncing coefficient of the new segment.
+      - `cMask: string[] | null`: Collision mask of the new segment.
+      - `cGroup: string[] | null`: Collision group of the new segment.
 
-An object with the following structure:
+  <u>**Return value:**</u> void
+</details>
 
-```ts
-data = {
-  v0: Vertex
-  v1: Vertex,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,
-  bias: number | null,
-  curve: number | null,
-  curveF: number | null,
-  vis: boolean | null,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
+* <details>
+  <summary><u>addGoal(data: object)</u></summary>
 
-#### 4.5.1.1. `v0: Vertex`
+  Creates a goal object and adds it to the current stadium.
 
-First vertex of the new segment.
+  <u>**Parameters:**</u>
 
-#### 4.5.1.2. `v1: Vertex`
+    - `data: object`: An object with the following structure:
+      - `p0: [x: number, y: number]`: The starting point of the new goal object.
+      - `p1: [x: number, y: number]`: The ending point of the new goal object.
+      - `team: "red" | "blue"`: The team of the new goal object.
 
-Second vertex of the new segment.
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.5.1.3. `color: "transparent" | string | [r: int, g: int, b: int] | null`
+* <details>
+  <summary><u>addPlane(data: object)</u></summary></summary>
 
-Color of the new segment.
+  Creates a plane object and adds it to the current stadium.
 
-#### 4.5.1.4. `bias: number | null`
+  <u>**Parameters:**</u>
 
-Bias of the new segment.
+    - `data: object`: An object with the following structure:
+      - `normal: [x: number, y: number]`: The normal of the new plane. This value is normalized automatically.
+      - `dist: number`: The distance of the new plane to the origin(0,0).
+      - `bCoef: number | null`: The bouncing coefficient of the new plane.
+      - `cMask: string[] | null`: The collision mask of the new plane.
+      - `cGroup: string[] | null`: The collision group of the new plane.
 
-#### 4.5.1.5. `curve: number | null`
+  <u>**Return value:**</u> void
+</details>
 
-Curve of the new segment. (unit: angles)
+* <details>
+  <summary><u>addDisc(data: object)</u></summary>
 
-#### 4.5.1.6. `curveF: number | null`
+  Creates a disc object and adds it to the current stadium.
 
-Curve of the new segment. (unit: radians) While modifying this, the engine does not update some values. Only use this if you know what you are doing.
+  <u>**Parameters:**</u>
 
-#### 4.5.1.7. `vis: boolean | null`
+    - `data: object`: An object with the following structure:
+      - `pos: [x: number, y: number]`: The position of the new disc.
+      - `speed: [x: number, y: number] | null`: The speed of the new disc.
+      - `gravity: [x: number, y: number] | null`: The gravity (acceleration) of the new disc.
+      - `radius: number`: The radius of the new disc.
+      - `invMass: number | null`: The inverse mass of the new disc.
+      - `damping: number | null`: The damping of the new disc.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: The color of the new disc.
+      - `bCoef: number | null`: The bouncing coefficient of the new disc.
+      - `cMask: string[] | null`: The collision mask of the new disc.
+      - `cGroup: string[] | null`: The collision group of the new disc.
 
-Visibility of the new segment.
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.5.1.8. `bCoef: number | null`
+* <details>
+  <summary><u>addJoint(data: object)</u></summary>
 
-Bouncing coefficient of the new segment.
+  Creates a joint object and adds it to the current stadium.
 
-#### 4.5.1.9. `cMask: Array<string> | null`
+  <u>**Parameters:**</u>
 
-Collision mask of the new segment.
+    - `data: object`: An object with the following structure:
+      - `d0: int`: The first disc index of the new joint.
+      - `d1: int`: The second disc index of the new joint.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: The color of the new joint.
+      - `strength: "rigid" | number | null`: The strengh of the new joint.
+      - `length: number | [min: number, max: number] | null`: The length of the new joint.
 
-#### 4.5.1.10. `cGroup: Array<string> | null`
+  <u>**Return value:**</u> void
+</details>
 
-Collision group of the new segment.
+* <details>
+  <summary><u>addSpawnPoint(data: object)</u></summary>
 
-### 4.6. <u>`createGoal(data: object): Goal`</u>
+  Adds a spawn point with given coordinate to the given team in the current stadium.
 
-Creates a goal object in memory and returns it.
+  <u>**Parameters:**</u>
 
-<u>**Return value:**</u> An original Goal object.
+    - `data: object`: An object with the following structure:
+      - `x: number`: The x coordinate of the new spawn point.
+      - `y: number`: The y coordinate of the new spawn point.
+      - `team: "red" | "blue"`: The team of the new spawn point.
 
-<u>**Parameters:**</u>
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.6.1. `data: object`
+* <details>
+  <summary><u>addPlayer(data: object)</u></summary>
 
-An object with the following structure:
+  Adds a player with given properties to the current stadium.
 
-```ts
-data = {
-  p0: [x: number, y: number],
-  p1: [x: number, y: number],
-  team: "red" | "blue"
-}
-```
+  <u>**Parameters:**</u>
 
-#### 4.6.1.1. `p0: [x: number, y: number]`
+    - `data: object`: An object with the following structure:
+      - `id: int`: The id the new player. Already existing ids should not be used. 0 < `id` < 65535.
+      - `name: string`: The name of the new player.
+      - `avatar: string`: The avatar of the new player.
+      - `flag: string`: The country code of the new player.
+      - `team: "spec" | "red" | "blue"`: The team of the new player. If this is "spec", the keys after this are ignored. Otherwise, player is moved to the specified team, a player disc is automatically generated and the below values are applied to the new disc.
+      - `pos: [x: number, y: number] | null`: The position of the new player. Team must not be "spec".
+      - `speed: [x: number, y: number] | null`: The speed of the new player. Team must not be "spec".
+      - `gravity: [x: number, y: number] | null`: The gravity (acceleration) of the new player. Team must not be "spec".
+      - `radius: number | null`: The radius of the new player. Team must not be "spec".
+      - `invMass: number | null`: The inverse mass of the new player. Team must not be "spec".
+      - `damping: number | null`: The damping of the new player. Team must not be "spec".
+      - `bCoef: number | null`: The bouncing coefficient of the new player. Team must not be "spec".
+      - `cMask: string[] | null`: The collision mask of the new player. Team must not be "spec".
+      - `cGroup: string[] | null`: The collision group of the new player. Team must not be "spec".
 
-The starting point of the new goal object.
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.6.1.2. `p1: [x: number, y: number]`
+* <details>
+  <summary><u>findVertexIndicesOfSegmentObj(obj: Segment): int[]</u></summary>
 
-The ending point of the new goal object.
+  Returns the indices of vertices that form a segment. 
 
-#### 4.6.1.3. `team: "red" | "blue"`
+  <u>**Parameters:**</u>
 
-The team of the new goal object.
+    - `obj: Segment`: The segment that contain the vertices whose indices we are trying to find.
 
-### 4.7. <u>`createPlane(data: object): Plane`</u>
+  <u>**Return value:**</u> An array in this format: `[index1: int, index2: int]`. `index1` and `index2` are the indices of the 1st and 2nd vertices of the queried segment.
+</details>
 
-Creates a plane object in memory and returns it.
+* <details>
+  <summary><u>findVertexIndicesOfSegment(idx: int): int[]</u></summary>
 
-<u>**Return value:**</u> An original Plane object.
+  Returns the indices of vertices that form a segment. 
 
-<u>**Parameters:**</u>
+  <u>**Parameters:**</u>
 
-#### 4.7.1. `data: object`
+    - `idx: int`: The index of the segment that contain the vertices whose indices we are trying to find.
 
-An object with the following structure:
+  <u>**Return value:**</u> An array in this format: `[index1: int, index2: int]`. `index1` and `index2` are the indices of the 1st and 2nd vertices of the queried segment.
+</details>
 
-```ts
-data = {
-  normal: [x: number, y: number],
-  dist: number,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
+* <details>
+  <summary><u>updateVertex(idx: int, data: object)</u></summary>
 
-#### 4.7.1.1. `normal: [x: number, y: number]`
+  Updates the `idx`th vertex's only the given values.
 
-The normal of the new plane. This value is normalized automatically.
+  <u>**Parameters:**</u>
 
-#### 4.7.1.2. `dist: number`
+    - `idx: int`: Index of the vertex that is desired to be updated.
+    - `data: object`: An object with the following structure:
+      - `x: number | null`: The new x coordinate of the vertex.
+      - `y: number | null`: The new y coordinate of the vertex.
+      - `bCoef: number | null`: The new bouncing coefficient of the vertex.
+      - `cMask: string[] | null`: The new collision mask of the vertex.
+      - `cGroup: string[] | null`: The new collision group of the vertex.
 
-The distance of the new plane to the origin(0,0).
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.7.1.3. `bCoef: number | null`
+* <details>
+  <summary><u>updateSegment(idx: int, data: object)</u></summary>
 
-The bouncing coefficient of the new plane.
+  Updates the `idx`th segment's only the given values.
 
-#### 4.7.1.4. `cMask: Array<string> | null`
+  <u>**Parameters:**</u>
 
-The collision mask of the new plane.
+    - `idx: int`: Index of the segment that is desired to be updated.
+    - `data: object`: An object with the following structure:
+      - `v0: int | null`: The new first vertex index of the segment.
+      - `v1: int | null`: The new second vertex index of the segment.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: The new color of the segment.
+      - `bias: number | null`: The new bias of the segment.
+      - `curve: number | null`: The new curve of the segment. (unit: degrees)
+      - `curveF: number | null`: The new curve of the segment. (unit: radians) While modifying this, the engine does not update some values. Only use this if you know what you are doing.
+      - `vis: boolean | null`: The new visibility of the segment.
+      - `bCoef: number | null`: The new bouncing coefficient of the segment.
+      - `cMask: string[] | null`: The new collision mask of the segment.
+      - `cGroup: string[] | null`: The new collision group of the segment.
 
-#### 4.7.1.5. `cGroup: Array<string> | null`
+  <u>**Return value:**</u> void
+</details>
 
-The collision group of the new plane.
+* <details>
+  <summary><u>updateGoal(idx: int, data: object)</u></summary>
 
-### 4.8. <u>`createDisc(data: object): Disc`</u>
+  Updates the `idx`th goal's only the given values.
 
-Creates a disc object in memory and returns it.
+  <u>**Parameters:**</u>
 
-<u>**Return value:**</u> An original Disc object.
+    - `idx: int`: Index of the goal that is desired to be updated.
+    - `data: object`: An object with the following structure:
+      - `p0: [x: number, y: number] | null`: The new first point of the goal.
+      - `p1: [x: number, y: number] | null`: The new second point of the goal.
+      - `team: "red" | "blue" | null`: The new team of the goal.
 
-<u>**Parameters:**</u>
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.8.1. `data: object`
+* <details>
+  <summary><u>updatePlane(idx: int, data: object)</u></summary>
 
-An object with the following structure:
+  Updates the `idx`th plane's only the given values.
 
-```ts
-data = {
-  pos: [x: number, y: number],
-  speed: [x: number, y: number] | null,
-  gravity: [x: number, y: number] | null,
-  radius: number,
-  invMass: number | null,
-  damping: number | null,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
+  <u>**Parameters:**</u>
 
-#### 4.8.1.1. `pos: [x: number, y: number]`
+    - `idx: int`: Index of the plane that is desired to be updated.
+    - `data: object`: An object with the following structure:
+      - `normal: [x: number, y: number] | null`: The new normal of the plane. This value is normalized automatically.
+      - `dist: number | null`: The new distance of the plane to the origin. (0, 0)
+      - `bCoef: number | null`: The new bouncing coefficient of the plane.
+      - `cMask: string[] | null`: The new collision mask of the plane.
+      - `cGroup: string[] | null`: The new collision group of the plane.
 
-The position of the new disc.
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.8.1.2. `speed: [x: number, y: number] | null`
+* <details>
+  <summary><u>updateDisc(idx: int, data: object)</u></summary>
 
-The speed of the new disc.
+  Updates the `idx`th disc's only the given values.
 
-#### 4.8.1.3. `gravity: [x: number, y: number] | null`
+  <u>**Parameters:**</u>
 
-The gravity (acceleration) of the new disc.
+    - `idx: int`: Index of the disc that is desired to be updated.
+    - `data: object`: An object with the following structure:
+      - `pos: [x: number, y: number] | null`: The new position of the disc.
+      - `speed: [x: number, y: number] | null`: The new speed of the disc.
+      - `gravity: [x: number, y: number] | null`: The new gravity (acceleration) of the disc.
+      - `radius: number | null`: The new radius of the disc.
+      - `invMass: number | null`: The new inverse mass of the disc.
+      - `damping: number | null`: The new damping of the disc.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: The new color of the disc.
+      - `bCoef: number | null`: The new bouncing coefficient of the disc.
+      - `cMask: string[] | null`: The new collision mask of the disc.
+      - `cGroup: string[] | null`: The new collision group of the disc.
 
-#### 4.8.1.4. `radius: number`
+  <u>**Return value:**</u> void
+</details>
 
-The radius of the new disc.
+* <details>
+  <summary><u>updateDiscObj(discObj: Disc, data: object)</u></summary>
 
-#### 4.8.1.5. `invMass: number | null`
+  Updates the given disc object(`discObj`)'s only the given values.
 
-The inverse mass of the new disc.
+  <u>**Parameters:**</u>
 
-#### 4.8.1.6. `damping: number | null`
+    - `idx: int`: Index of the disc that is desired to be updated.
+    - `data: object`: An object with the following structure:
+      - `pos: [x: number, y: number] | null`: The new position of the disc.
+      - `speed: [x: number, y: number] | null`: The new speed of the disc.
+      - `gravity: [x: number, y: number] | null`: The new gravity (acceleration) of the disc.
+      - `radius: number | null`: The new radius of the disc.
+      - `invMass: number | null`: The new inverse mass of the disc.
+      - `damping: number | null`: The new damping of the disc.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: The new color of the disc.
+      - `bCoef: number | null`: The new bouncing coefficient of the disc.
+      - `cMask: string[] | null`: The new collision mask of the disc.
+      - `cGroup: string[] | null`: The new collision group of the disc.
 
-The damping of the new disc.
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.8.1.7. `color: "transparent" | string | [r: int, g: int, b: int] | null`
+* <details>
+  <summary><u>updateJoint(idx: int, data: object)</u></summary>
 
-The color of the new disc.
+  <u>**Parameters:**</u>
 
-#### 4.8.1.8. `bCoef: number | null`
+  Updates the `idx`th joint's only the given values.
 
-The bouncing coefficient of the new disc.
+    - `idx: int`: Index of the joint that is desired to be updated.
+    - `data: object`: An object with the following structure:
+      - `d0: int | null`: The new first disc index of the joint.
+      - `d1: int | null`: The new second disc index of the joint.
+      - `color: "transparent" | string | [r: int, g: int, b: int] | null`: The new color of the joint.
+      - `strength: "rigid" | number | null`: The new strength of the joint.
+      - `length: number | [min: number, max: number] | null`: The new length of the joint.
 
-#### 4.8.1.9. `cMask: Array<string> | null`
+  <u>**Return value:**</u> void
+</details>
 
-The collision mask of the new disc.
+* <details>
+  <summary><u>updateSpawnPoint(idx: int, team: "red" | "blue", data: object)</u></summary>
 
-#### 4.8.1.10. `cGroup: Array<string> | null`
+  Updates the `idx`th spawn point in team(`team`) using only the given values.
 
-The collision group of the new disc.
+  <u>**Parameters:**</u>
 
-### 4.9. <u>`createJoint(data: object): Joint`</u>
+    - `idx: int`: Index of the spawn point that is desired to be updated.
+    - `team: "red" | "blue"`: Current team of the spawn point that is desired to be updated.
+    - `data: object`: An object with the following structure:
+      - `x: number | null`: The new x coordinate of the spawn point.
+      - `y: number | null`: The new y coordinate of the spawn point.
+      - `team: "red" | "blue" | null`: The new team of the spawn point.
 
-Creates a joint object in memory using disc indices and returns it.
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Return value:**</u> An original Joint object.
+* <details>
+  <summary><u>updatePlayer(playerId: int, data: object)</u></summary>
 
-<u>**Parameters:**</u>
+  Updates the player(`playerId`)'s only the given values.
 
-#### 4.9.1. `data: object`
+  <u>**Parameters:**</u>
 
-An object with the following structure:
+    - `playerId: int`: Id of the player that is desired to be updated.
+    - `data: object`: An object with the following structure:
+      - `name: string | null`: The new name of the player.
+      - `avatar: string | null`: The new avatar of the player.
+      - `flag: string | null`: The new flag of the player.
+      - `team: "spec" | "red" | "blue" | null`: The new team of the player.
+      - `pos: [x: number, y: number] | null`: The new position of the player.
+      - `speed: [x: number, y: number] | null`: The new speed of the player.
+      - `gravity: [x: number, y: number] | null`: The new gravity (acceleration) of the player.
+      - `radius: number | null`: The new radius of the player.
+      - `invMass: number | null`: The new inverse mass of the player.
+      - `damping: number | null`: The new damping of the player.
+      - `bCoef: number | null`: The new bouncing coefficient of the player.
+      - `cMask: string[] | null`: The new collision mask of the player.
+      - `cGroup: string[] | null`: The new collision group of the player.
 
-```ts
-data = {
-  d0: int,
-  d1: int,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,
-  strength: "rigid" | number | null,
-  length: number | [min: number, max: number] | null
-}
-```
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.9.1.1. `d0: int`
+* <details>
+  <summary><u>removeVertex(idx: int)</u></summary>
 
-The first disc index of the new joint.
+  Removes a vertex from the current room.
 
-#### 4.9.1.2. `d1: int`
+  <u>**Parameters:**</u>
 
-The second disc index of the new joint.
+    - `idx: int`: Index of the vertex to remove.
 
-#### 4.9.1.3. `color: "transparent" | string | [r: int, g: int, b: int] | null`
+  <u>**Return value:**</u> void
+</details>
 
-The color of the new joint.
+* <details>
+  <summary><u>removeSegment(idx: int)</u></summary>
 
-#### 4.9.1.4. `strength: "rigid" | number | null`
+  Removes a segment from the current room.
 
-The strengh of the new joint.
+  <u>**Parameters:**</u>
 
-#### 4.9.1.5. `length: number | [min: number, max: number] | null`
+    - `idx: int`: Index of the segment to remove.
 
-The length of the new joint.
+  <u>**Return value:**</u> void
+</details>
 
-### 4.10. <u>`createJointFromObj(data: object): Joint`</u>
+* <details>
+  <summary><u>removeGoal(idx: int)</u></summary>
 
-Creates a joint object in memory using disc objects and returns it.
+  Removes a goal from the current room.
 
-<u>**Return value:**</u> An original Joint object.
+  <u>**Parameters:**</u>
 
-<u>**Parameters:**</u>
+    - `idx: int`: Index of the goal to remove.
 
-#### 4.10.1. `data: object`
+  <u>**Return value:**</u> void
+</details>
 
-An object with the following structure:
+* <details>
+  <summary><u>removePlane(idx: int)</u></summary>
 
-```ts
-data = {
-  d0: Disc,
-  d1: Disc,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,
-  strength: "rigid" | number | null,
-  length: number | [min: number, max: number] | null
-}
-```
+  Removes a plane from the current room.
 
-#### 4.10.1.1. `d0: Disc`
+  <u>**Parameters:**</u>
 
-The first disc of the new joint.
+    - `idx: int`: Index of the plane to remove.
 
-#### 4.10.1.2. `d1: Disc`
+  <u>**Return value:**</u> void
+</details>
 
-The second disc of the new joint.
+* <details>
+  <summary><u>removeDisc(idx: int)</u></summary>
 
-#### 4.10.1.3. `color: "transparent" | string | [r: int, g: int, b: int] | null`
+  Removes a disc from the current room.
 
-The color of the new joint.
+  <u>**Parameters:**</u>
 
-#### 4.10.1.4. `strength: "rigid" | number | null`
+    - `idx: int`: Index of the disc to remove.
 
-The strength of the new joint.
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.10.1.5. `length: number | [min: number, max: number] | null`
+* <details>
+  <summary><u>removeJoint(idx: int)</u></summary>
 
-The length of the new joint.
+  Removes a joint from the current room.
 
-### 4.11. <u>`addVertex(data: object)`</u>
+  <u>**Parameters:**</u>
 
-Creates a vertex object and adds it to the current stadium.
+    - `idx: int`: Index of the joint to remove.
 
-<u>**Return value:**</u> void
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Parameters:**</u>
+* <details>
+  <summary><u>removeSpawnPoint(idx: int, team: string)</u></summary>
 
-#### 4.11.1. `data: object`
+  Removes a spawn point from the current room.
 
-An object with the following structure:
+  <u>**Parameters:**</u>
 
-```ts
-data = {
-  x: number,
-  y: number, 
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
+    - `idx: int`: Index of the spawn point to remove.
+    - `team: "red" | "blue"`: The team that the spawn point belongs to.
 
-#### 4.11.1.1. `x: number`
+  <u>**Return value:**</u> void
+</details>
 
-The x component of the position of the new vertex.
+* <details>
+  <summary><u>removePlayer(playerId: int)</u></summary>
 
-#### 4.11.1.2. `y: number` 
+  Removes a player from the current room.
 
-The y component of the position of the new vertex.
+  <u>**Parameters:**</u>
 
-#### 4.11.1.3. `bCoef: number | null`
+    - `playerId: int`: Id of the player to remove.
 
-The bouncing coefficient of the new vertex.
+  <u>**Return value:**</u> void
+</details>
 
-#### 4.11.1.4. `cMask: Array<string> | null`
+* <details>
+  <summary><u>updateStadiumPlayerPhysics(data: object)</u></summary>
 
-The collision mask of the new vertex.
+  Updates the current stadium's only the given player physics values.
 
-#### 4.11.1.5. `cGroup: Array<string> | null`
+  <u>**Parameters:**</u>
 
-The collision group of the new vertex.
+    - `data: object`: An object with the following structure:
+      - `radius: number | null`: The new radius value of the player physics of the current stadium.
+      - `gravity: [x: number, y: number] | null`: The new gravity (acceleration) value of the player physics of the current stadium.
+      - `invMass: number | null`: The new inverse mass value of the player physics of the current stadium.
+      - `bCoef: number | null`: The new bouncing coefficient value of the player physics of the current stadium.
+      - `cGroup: string[] | null`: The new collision group value of the player physics of the current stadium.
+      - `damping: number | null`: The new damping value of the player physics of the current stadium.
+      - `kickingDamping: number | null`: The new kicking damping value of the player physics of the current stadium.
+      - `acceleration: number | null`: The new acceleration value of the player physics of the current stadium.
+      - `kickingAcceleration: number | null`: The new kickingAcceleration value of the player physics of the current stadium.
+      - `kickStrength: number | null`: The new kick strength value of the player physics of the current stadium.
+      - `kickback: number | null`: The new kick back value of the player physics of the current stadium.
 
-### 4.12. <u>`addSegment(data: object)`</u>
+  <u>**Return value:**</u> void
+</details>
 
-Creates a segment object using vertex indices and adds it to the current stadium. The vertices must exist at the given indices in the `vertices` array of the current room.
+* <details>
+  <summary><u>updateStadiumBg(data: object)</u></summary>
 
-<u>**Return value:**</u> void
+  Updates the current stadium's only the given background values.
 
-<u>**Parameters:**</u>
+  <u>**Parameters:**</u>
 
-#### 4.12.1. `data: object`
+    - `data: object`: An object with the following structure:
+      - `type: 0 | 1 | 2 | null`: The new background type of the current stadium. (`0`: "none", `1`: "grass", `2`: "hockey")
+      - `width: number | null`: The new background width of the current stadium.
+      - `height: number | null`: The new background height of the current stadium.
+      - `kickOffRadius: number | null`: The new kick off radius of the current stadium.
+      - `cornerRadius: number | null`: The new background corner radius of the current stadium.
+      - `color: "transparent" | string | [r: number, g: number, b: number] | null`: The new background color of the current stadium.
+      - `goalLine: number | null`: The new goal line distance of the current stadium.
 
-An object with the following structure:
+  <u>**Return value:**</u> void
+</details>
 
-```ts
-data = {
-  v0: int,
-  v1: int,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,
-  bias: number | null,
-  curve: number | null,
-  curveF: number | null,
-  vis: boolean | null,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
+* <details>
+  <summary><u>updateStadiumGeneral(data: object)</u></summary>
 
-#### 4.12.1.1. `v0: int`
+  Updates the current stadium's only the given general values.
 
-Index of the first vertex of the new segment.
+  <u>**Parameters:**</u>
 
-#### 4.12.1.2. `v1: int`
+    - `data: object`: An object with the following structure:
+      - `name: string | null`: The new name of the current stadium.
+      - `width: number | null`: The new width of the current stadium.
+      - `height: number | null`: The new height of the current stadium.
+      - `maxViewWidth: number | null`: The new max view width of the current stadium.
+      - `cameraFollow: 0 | 1 | null`: The new camera follow value of the current stadium. (`0`: "", `1`: "player")
+      - `spawnDistance: number | null`: The new spawn distance value of the current stadium.
+      - `kickOffReset: boolean | null`: The new kick off reset value of the current stadium. `true`: "full", `false`: "partial"
+      - `canBeStored: boolean | null`: The new can-be-stored value of the current stadium.
 
-Index of the second vertex of the new segment.
-
-#### 4.12.1.3. `color: "transparent" | string | [r: int, g: int, b: int] | null`
-
-Color of the new segment.
-
-#### 4.12.1.4. `bias: number | null`
-
-Bias of the new segment.
-
-#### 4.12.1.5. `curve: number | null`
-
-Curve of the new segment. (unit: angles)
-
-#### 4.12.1.6. `curveF: number | null`
-
-Curve of the new segment. (unit: radians) While modifying this, the engine does not update some values. Only use this if you know what you are doing.
-
-#### 4.12.1.7. `vis: boolean | null`
-
-Visibility of the new segment.
-
-#### 4.12.1.8. `bCoef: number | null`
-
-Bouncing coefficient of the new segment.
-
-#### 4.12.1.9. `cMask: Array<string> | null`
-
-Collision mask of the new segment.
-
-#### 4.12.1.10. `cGroup: Array<string> | null`
-
-Collision group of the new segment.
-
-### 4.13. <u>`addGoal(data: object)`</u>
-
-Creates a goal object and adds it to the current stadium.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.13.1. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  p0: [x: number, y: number],
-  p1: [x: number, y: number],
-  team: "red" | "blue"
-}
-```
-
-#### 4.13.1.1. `p0: [x: number, y: number]`
-
-The starting point of the new goal object.
-
-#### 4.13.1.2. `p1: [x: number, y: number]`
-
-The ending point of the new goal object.
-
-#### 4.13.1.3. `team: "red" | "blue"`
-
-The team of the new goal object.
-
-### 4.14. <u>`addPlane(data: object)`</u>
-
-Creates a plane object and adds it to the current stadium.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.14.1. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  normal: [x: number, y: number],
-  dist: number,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
-
-#### 4.14.1.1. `normal: [x: number, y: number]`
-
-The normal of the new plane. This value is normalized automatically.
-
-#### 4.14.1.2. `dist: number`
-
-The distance of the new plane to the origin(0,0).
-
-#### 4.14.1.3. `bCoef: number | null`
-
-The bouncing coefficient of the new plane.
-
-#### 4.14.1.4. `cMask: Array<string> | null`
-
-The collision mask of the new plane.
-
-#### 4.14.1.5. `cGroup: Array<string> | null`
-
-The collision group of the new plane.
-
-### 4.15. <u>`addDisc(data: object)`</u>
-
-Creates a disc object and adds it to the current stadium.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.15.1. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  pos: [x: number, y: number],
-  speed: [x: number, y: number] | null,
-  gravity: [x: number, y: number] | null,
-  radius: number,
-  invMass: number | null,
-  damping: number | null,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
-
-#### 4.15.1.1. `pos: [x: number, y: number]`
-
-The position of the new disc.
-
-#### 4.15.1.2. `speed: [x: number, y: number] | null`
-
-The speed of the new disc.
-
-#### 4.15.1.3. `gravity: [x: number, y: number] | null`
-
-The gravity (acceleration) of the new disc.
-
-#### 4.15.1.4. `radius: number`
-
-The radius of the new disc.
-
-#### 4.15.1.5. `invMass: number | null`
-
-The inverse mass of the new disc.
-
-#### 4.15.1.6. `damping: number | null`
-
-The damping of the new disc.
-
-#### 4.15.1.7. `color: "transparent" | string | [r: int, g: int, b: int] | null`
-
-The color of the new disc.
-
-#### 4.15.1.8. `bCoef: number | null`
-
-The bouncing coefficient of the new disc.
-
-#### 4.15.1.9. `cMask: Array<string> | null`
-
-The collision mask of the new disc.
-
-#### 4.15.1.10. `cGroup: Array<string> | null`
-
-The collision group of the new disc.
-
-### 4.16. <u>`addJoint(data: object)`</u>
-
-Creates a joint object and adds it to the current stadium.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.16.1. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  d0: int,
-  d1: int,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,
-  strength: "rigid" | number | null,
-  length: number | [min: number, max: number] | null
-}
-```
-
-#### 4.16.1.1. `d0: int`
-
-The first disc index of the new joint.
-
-#### 4.16.1.2. `d1: int`
-
-The second disc index of the new joint.
-
-#### 4.16.1.3. `color: "transparent" | string | [r: int, g: int, b: int] | null`
-
-The color of the new joint.
-
-#### 4.16.1.4. `strength: "rigid" | number | null`
-
-The strengh of the new joint.
-
-#### 4.16.1.5. `length: number | [min: number, max: number] | null`
-
-The length of the new joint.
-
-### 4.17. <u>`addSpawnPoint(data: object)`</u>
-
-Adds a spawn point with given coordinate to the given team in the current stadium.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.17.1. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  x: number,
-  y: number,
-  team: "red" | "blue"
-}
-```
-
-#### 4.17.1.1. `x: number`
-
-The x coordinate of the new spawn point.
-
-#### 4.17.1.2. `y: number`
-
-The y coordinate of the new spawn point.
-
-#### 4.17.1.3. `team: "red" | "blue"`
-
-The team of the new spawn point.
-
-### 4.18. <u>`addPlayer(data: object)`</u>
-
-Adds a player with given properties to the current stadium.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.18.1. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  id: int,
-  name: string,
-  avatar: string,
-  flag: string,
-  team: "spec" | "red" | "blue",
-  pos: [x: number, y: number] | null,
-  speed: [x: number, y: number] | null,
-  gravity: [x: number, y: number] | null,
-  radius: number | null,
-  invMass: number | null,
-  damping: number | null,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
-
-#### 4.18.1.1. `id: int`
-
-The id the new player. Already existing ids should not be used. 0 < `id` < 65535.
-
-#### 4.18.1.2. `name: string`
-
-The name of the new player.
-
-#### 4.18.1.3. `avatar: string`
-
-The avatar of the new player.
-
-#### 4.18.1.4. `flag: string`
-
-The country code of the new player.
-
-#### 4.18.1.5. `team: "spec" | "red" | "blue"`
-
-The team of the new player. If this is "spec", the keys after this are ignored. Otherwise, player is moved to the specified team, a player disc is automatically generated and the below values are applied to the new disc.
-
-#### 4.18.1.6. `pos: [x: number, y: number] | null`
-
-The position of the new player. Team must not be "spec".
-
-#### 4.18.1.7. `speed: [x: number, y: number] | null`
-
-The speed of the new player. Team must not be "spec".
-
-#### 4.18.1.8. `gravity: [x: number, y: number] | null`
-
-The gravity (acceleration) of the new player. Team must not be "spec".
-
-#### 4.18.1.9. `radius: number | null`
-
-The radius of the new player. Team must not be "spec".
-
-#### 4.18.1.10. `invMass: number | null`
-
-The inverse mass of the new player. Team must not be "spec".
-
-#### 4.18.1.11. `damping: number | null`
-
-The damping of the new player. Team must not be "spec".
-
-#### 4.18.1.12. `bCoef: number | null`
-
-The bouncing coefficient of the new player. Team must not be "spec".
-
-#### 4.18.1.13. `cMask: Array<string> | null`
-
-The collision mask of the new player. Team must not be "spec".
-
-#### 4.18.1.14. `cGroup: Array<string> | null`
-
-The collision group of the new player. Team must not be "spec".
-
-### 4.19. <u>`findVertexIndicesOfSegmentObj(obj: Segment): Array<int>`</u>
-
-Returns the indices of vertices that form a segment. 
-
-<u>**Return value:**</u> An array in this format: `[index1: int, index2: int]`. `index1` and `index2` are the indices of the 1st and 2nd vertices of the queried segment.
-
-<u>**Parameters:**</u>
-
-#### 4.19.1. `obj: Segment`
-
-The segment that contain the vertices whose indices we are trying to find.
-
-### 4.20. <u>`findVertexIndicesOfSegment(idx: int): Array<int>`</u>
-
-Returns the indices of vertices that form a segment. 
-
-<u>**Return value:**</u> An array in this format: `[index1: int, index2: int]`. `index1` and `index2` are the indices of the 1st and 2nd vertices of the queried segment.
-
-<u>**Parameters:**</u>
-
-#### 4.20.1. `idx: int`
-
-The index of the segment that contain the vertices whose indices we are trying to find.
-
-### 4.21. <u>`updateVertex(idx: int, data: object)`</u>
-
-Updates the `idx`th vertex's only the given values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.21.1. `idx: int`
-
-Index of the vertex that is desired to be updated.
-
-#### 4.21.2. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  x: number | null,
-  y: number | null, 
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
-
-#### 4.21.2.1. `x: number | null`
-
-The new x coordinate of the vertex.
-
-#### 4.21.2.2. `y: number | null` 
-
-The new y coordinate of the vertex.
-
-#### 4.21.2.3. `bCoef: number | null`
-
-The new bouncing coefficient of the vertex.
-
-#### 4.21.2.4. `cMask: Array<string> | null`
-
-The new collision mask of the vertex.
-
-#### 4.21.2.5. `cGroup: Array<string> | null`
-
-The new collision group of the vertex.
-
-### 4.22. <u>`updateSegment(idx: int, data: object)`</u>
-
-Updates the `idx`th segment's only the given values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.22.1. `idx: int`
-
-Index of the segment that is desired to be updated.
-
-#### 4.22.2. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  v0: int | null,
-  v1: int | null,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,
-  bias: number | null,
-  curve: number | null,
-  curveF: number | null,
-  vis: boolean | null,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
-
-#### 4.22.2.1. `v0: int | null`
-
-The new first vertex index of the segment.
-
-#### 4.22.2.2. `v1: int | null`
-
-The new second vertex index of the segment.
-
-#### 4.22.2.3. `color: "transparent" | string | [r: int, g: int, b: int] | null`
-
-The new color of the segment.
-
-#### 4.22.2.4. `bias: number | null`
-
-The new bias of the segment.
-
-#### 4.22.2.5. `curve: number | null`
-
-The new curve of the segment. (unit: degrees)
-
-#### 4.22.2.6. `curveF: number | null`
-
-The new curve of the segment. (unit: radians) While modifying this, the engine does not update some values. Only use this if you know what you are doing.
-
-#### 4.22.2.7. `vis: boolean | null`
-
-The new visibility of the segment.
-
-#### 4.22.2.8. `bCoef: number | null`
-
-The new bouncing coefficient of the segment.
-
-#### 4.22.2.9. `cMask: Array<string> | null`
-
-The new collision mask of the segment.
-
-#### 4.22.2.10. `cGroup: Array<string> | null`
-
-The new collision group of the segment.
-
-### 4.23. <u>`updateGoal(idx: int, data: object)`</u>
-
-Updates the `idx`th goal's only the given values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.23.1. `idx: int`
-
-Index of the goal that is desired to be updated.
-
-#### 4.23.2. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  p0: [x: number, y: number] | null,
-  p1: [x: number, y: number] | null,
-  team: "red" | "blue" | null
-}
-```
-
-#### 4.23.2.1. `p0: [x: number, y: number] | null`
-
-The new first point of the goal.
-
-#### 4.23.2.2. `p1: [x: number, y: number] | null`
-
-The new second point of the goal.
-
-#### 4.23.2.3. `team: "red" | "blue" | null`
-
-The new team of the goal.
-
-### 4.24. <u>`updatePlane(idx: int, data: object)`</u>
-
-Updates the `idx`th plane's only the given values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.24.1. `idx: int`
-
-Index of the plane that is desired to be updated.
-
-#### 4.24.2. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  normal: [x: number, y: number] | null,
-  dist: number | null,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
-
-#### 4.24.2.1. `normal: [x: number, y: number] | null`
-
-The new normal of the plane. This value is normalized automatically.
-
-#### 4.24.2.2. `dist: number | null`
-
-The new distance of the plane to the origin. (0, 0)
-
-#### 4.24.2.3. `bCoef: number | null`
-
-The new bouncing coefficient of the plane.
-
-#### 4.24.2.4. `cMask: Array<string> | null`
-
-The new collision mask of the plane.
-
-#### 4.24.2.5. `cGroup: Array<string> | null`
-
-The new collision group of the plane.
-
-### 4.25. <u>`updateDisc(idx: int, data: object)`</u>
-
-Updates the `idx`th disc's only the given values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.25.1. `idx: int`
-
-Index of the disc that is desired to be updated.
-
-#### 4.25.2. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  pos: [x: number, y: number] | null,
-  speed: [x: number, y: number] | null,
-  gravity: [x: number, y: number] | null,
-  radius: number | null,
-  invMass: number | null,
-  damping: number | null,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
-
-#### 4.25.2.1. `pos: [x: number, y: number] | null`
-
-The new position of the disc.
-
-#### 4.25.2.2. `speed: [x: number, y: number] | null`
-
-The new speed of the disc.
-
-#### 4.25.2.3. `gravity: [x: number, y: number] | null`
-
-The new gravity (acceleration) of the disc.
-
-#### 4.25.2.4. `radius: number | null`
-
-The new radius of the disc.
-
-#### 4.25.2.5. `invMass: number | null`
-
-The new inverse mass of the disc.
-
-#### 4.25.2.6. `damping: number | null`
-
-The new damping of the disc.
-
-#### 4.25.2.7. `color: "transparent" | string | [r: int, g: int, b: int] | null`
-
-The new color of the disc.
-
-#### 4.25.2.8. `bCoef: number | null`
-
-The new bouncing coefficient of the disc.
-
-#### 4.25.2.9. `cMask: Array<string> | null`
-
-The new collision mask of the disc.
-
-#### 4.25.2.10. `cGroup: Array<string> | null`
-
-The new collision group of the disc.
-
-### 4.26. <u>`updateDiscObj(discObj: Disc, data: object)`</u>
-
-Updates the given disc object(`discObj`)'s only the given values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.26.1. `idx: int`
-
-Index of the disc that is desired to be updated.
-
-#### 4.26.2. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  pos: [x: number, y: number] | null,
-  speed: [x: number, y: number] | null,
-  gravity: [x: number, y: number] | null,
-  radius: number | null,
-  invMass: number | null,
-  damping: number | null,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
-
-#### 4.26.2.1. `pos: [x: number, y: number] | null`
-
-The new position of the disc.
-
-#### 4.26.2.2. `speed: [x: number, y: number] | null`
-
-The new speed of the disc.
-
-#### 4.26.2.3. `gravity: [x: number, y: number] | null`
-
-The new gravity (acceleration) of the disc.
-
-#### 4.26.2.4. `radius: number | null`
-
-The new radius of the disc.
-
-#### 4.26.2.5. `invMass: number | null`
-
-The new inverse mass of the disc.
-
-#### 4.26.2.6. `damping: number | null`
-
-The new damping of the disc.
-
-#### 4.26.2.7. `color: "transparent" | string | [r: int, g: int, b: int] | null`
-
-The new color of the disc.
-
-#### 4.26.2.8. `bCoef: number | null`
-
-The new bouncing coefficient of the disc.
-
-#### 4.26.2.9. `cMask: Array<string> | null`
-
-The new collision mask of the disc.
-
-#### 4.26.2.10. `cGroup: Array<string> | null`
-
-The new collision group of the disc.
-
-### 4.27. <u>`updateJoint(idx: int, data: object)`</u>
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-Updates the `idx`th joint's only the given values.
-
-#### 4.27.1. `idx: int`
-
-Index of the joint that is desired to be updated.
-
-#### 4.27.2. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  d0: int,
-  d1: int,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,
-  strength: "rigid" | number | null,
-  length: number | [min: number, max: number] | null
-}
-```
-
-#### 4.27.2.1. `d0: int | null`
-
-The new first disc index of the joint.
-
-#### 4.27.2.2. `d1: int | null`
-
-The new second disc index of the joint.
-
-#### 4.27.2.3. `color: "transparent" | string | [r: int, g: int, b: int] | null`
-
-The new color of the joint.
-
-#### 4.27.2.4. `strength: "rigid" | number | null`
-
-The new strength of the joint.
-
-#### 4.27.2.5. `length: number | [min: number, max: number] | null`
-
-The new length of the joint.
-
-### 4.28. <u>`updateSpawnPoint(idx: int, team: "red" | "blue", data: object)`</u>
-
-Updates the `idx`th spawn point in team(`team`) using only the given values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.28.1. `idx: int`
-
-Index of the spawn point that is desired to be updated.
-
-#### 4.28.2. `team: "red" | "blue"`
-
-Current team of the spawn point that is desired to be updated.
-
-#### 4.28.3. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  x: number | null,
-  y: number | null,
-  team: "red" | "blue" | null
-}
-```
-
-#### 4.28.3.1. `x: number | null`
-
-The new x coordinate of the spawn point.
-
-#### 4.28.3.2. `y: number | null`
-
-The new y coordinate of the spawn point.
-
-#### 4.28.3.3. `team: "red" | "blue" | null`
-
-The new team of the spawn point.
-
-### 4.29. <u>`updatePlayer(playerId: int, data: object)`</u>
-
-Updates the player(`playerId`)'s only the given values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.29.1. `playerId: int`
-
-Id of the player that is desired to be updated.
-
-#### 4.29.2. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  name: string | null,
-  avatar: string | null,
-  flag: string | null,
-  team: "spec" | "red" | "blue" | null,
-  pos: [x: number, y: number] | null,
-  speed: [x: number, y: number] | null,
-  gravity: [x: number, y: number] | null,
-  radius: number | null,
-  invMass: number | null,
-  damping: number | null,
-  bCoef: number | null,
-  cMask: Array<string> | null,
-  cGroup: Array<string> | null
-}
-```
-
-#### 4.29.2.1. `name: string | null`
-
-The new name of the player.
-
-#### 4.29.2.2. `avatar: string | null`
-
-The new avatar of the player.
-
-#### 4.29.2.3. `flag: string | null`
-
-The new flag of the player.
-
-#### 4.29.2.4. `team: "spec" | "red" | "blue" | null`
-
-The new team of the player.
-
-#### 4.29.2.5. `pos: [x: number, y: number] | null`
-
-The new position of the player.
-
-#### 4.29.2.6. `speed: [x: number, y: number] | null`
-
-The new speed of the player.
-
-#### 4.29.2.7. `gravity: [x: number, y: number] | null`
-
-The new gravity (acceleration) of the player.
-
-#### 4.29.2.8. `radius: number | null`
-
-The new radius of the player.
-
-#### 4.29.2.9. `invMass: number | null`
-
-The new inverse mass of the player.
-
-#### 4.29.2.10. `damping: number | null`
-
-The new damping of the player.
-
-#### 4.29.2.11. `bCoef: number | null`
-
-The new bouncing coefficient of the player.
-
-#### 4.29.2.12. `cMask: Array<string> | null`
-
-The new collision mask of the player.
-
-#### 4.29.2.13. `cGroup: Array<string> | null`
-
-The new collision group of the player.
-
-### 4.30. <u>`removeVertex(idx: int)`</u>
-
-Removes a vertex from the current room.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.30.1. `idx: int`
-
-Index of the vertex to remove.
-
-### 4.31. <u>`removeSegment(idx: int)`</u>
-
-Removes a segment from the current room.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.31.1. `idx: int`
-
-Index of the segment to remove.
-
-### 4.32. <u>`removeGoal(idx: int)`</u>
-
-Removes a goal from the current room.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.32.1. `idx: int`
-
-Index of the goal to remove.
-
-### 4.33. <u>`removePlane(idx: int)`</u>
-
-Removes a plane from the current room.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.33.1. `idx: int`
-
-Index of the plane to remove.
-
-### 4.34. <u>`removeDisc(idx: int)`</u>
-
-Removes a disc from the current room.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.34.1. `idx: int`
-
-Index of the disc to remove.
-
-### 4.35. <u>`removeJoint(idx: int)`</u>
-
-Removes a joint from the current room.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.35.1. `idx: int`
-
-Index of the joint to remove.
-
-### 4.36. <u>`removeSpawnPoint(idx: int, team: string)`</u>
-
-Removes a spawn point from the current room.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.36.1. `idx: int`
-
-Index of the spawn point to remove.
-
-#### 4.36.2. `team: "red" | "blue"`
- 
-The team that the spawn point belongs to.
-
-### 4.37. <u>`removePlayer(playerId: int)`</u>
-
-Removes a player from the current room.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.37.1. `playerId: int`
-
-Id of the player to remove.
-
-### 4.38. <u>`updateStadiumPlayerPhysics(data: object)`</u>
-
-Updates the current stadium's only the given player physics values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.38.1. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  radius: number | null,
-  gravity: [x: number, y: number] | null,
-  invMass: number | null,
-  bCoef: number | null,
-  cGroup: Array<string> | null,
-  damping: number | null,
-  kickingDamping: number | null,
-  acceleration: number | null,
-  kickingAcceleration: number | null,
-  kickStrength: number | null,
-  kickback: number | null
-}
-```
-
-#### 4.38.1.1. `radius: number | null`
-
-The new radius value of the player physics of the current stadium.
-
-#### 4.38.1.2. `gravity: [x: number, y: number] | null`
-
-The new gravity (acceleration) value of the player physics of the current stadium.
-
-#### 4.38.1.3. `invMass: number | null`
-
-The new inverse mass value of the player physics of the current stadium.
-
-#### 4.38.1.4. `bCoef: number | null`
-
-The new bouncing coefficient value of the player physics of the current stadium.
-
-#### 4.38.1.5. `cGroup: Array<string> | null`
-
-The new collision group value of the player physics of the current stadium.
-
-#### 4.38.1.6. `damping: number | null`
-
-The new damping value of the player physics of the current stadium.
-
-#### 4.38.1.7. `kickingDamping: number | null`
-
-The new kicking damping value of the player physics of the current stadium.
-
-#### 4.38.1.8. `acceleration: number | null`
-
-The new acceleration value of the player physics of the current stadium.
-
-#### 4.38.1.9. `kickingAcceleration: number | null`
-
-The new kickingAcceleration value of the player physics of the current stadium.
-
-#### 4.38.1.10. `kickStrength: number | null`
-
-The new kick strength value of the player physics of the current stadium.
-
-#### 4.38.1.11. `kickback: number | null`
-
-The new kick back value of the player physics of the current stadium.
-
-### 4.39. <u>`updateStadiumBg(data: object)`</u>
-
-Updates the current stadium's only the given background values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.39.1. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  type: 0 | 1 | 2 | null,
-  width: number | null,
-  height: number | null,
-  kickOffRadius: number | null,
-  cornerRadius: number | null,
-  color: "transparent" | string | [r: int, g: int, b: int] | null,
-  goalLine: number | null
-}
-```
-
-#### 4.39.1.1. `type: 0 | 1 | 2 | null`
-
-The new background type of the current stadium. (`0`: "none", `1`: "grass", `2`: "hockey")
-
-#### 4.39.1.2. `width: number | null`
-
-The new background width of the current stadium.
-
-#### 4.39.1.3. `height: number | null`
-
-The new background height of the current stadium.
-
-#### 4.39.1.4. `kickOffRadius: number | null`
-
-The new kick off radius of the current stadium.
-
-#### 4.39.1.5. `cornerRadius: number | null`
-
-The new background corner radius of the current stadium.
-
-#### 4.39.1.6. `color: "transparent" | string | [r: number, g: number, b: number] | null`
-
-The new background color of the current stadium.
-
-#### 4.39.1.7. `goalLine: number | null`
-
-The new goal line distance of the current stadium.
-
-### 4.40. <u>`updateStadiumGeneral(data: object)`</u>
-
-Updates the current stadium's only the given general values.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 4.40.1. `data: object`
-
-An object with the following structure:
-
-```ts
-data = {
-  name: string | null,
-  width: number | null,
-  height: number | null,
-  maxViewWidth: number | null,
-  cameraFollow: 0 | 1 | null,
-  spawnDistance: number | null,
-  kickOffReset: boolean | null,
-  canBeStored: boolean | null
-}
-```
-
-#### 4.40.1.1. `name: string | null`
-
-The new name of the current stadium.
-
-#### 4.40.1.2. `width: number | null`
-
-The new width of the current stadium.
-
-#### 4.40.1.3. `height: number | null`
-
-The new height of the current stadium.
-
-#### 4.40.1.4. `maxViewWidth: number | null`
-
-The new max view width of the current stadium.
-
-#### 4.40.1.5. `cameraFollow: 0 | 1 | null`
-
-The new camera follow value of the current stadium. (`0`: "", `1`: "player")
-
-#### 4.40.1.6. `spawnDistance: number | null`
-
-The new spawn distance value of the current stadium.
-
-#### 4.40.1.7. `kickOffReset: boolean | null`
-
-The new kick off reset value of the current stadium. `true`: "full", `false`: "partial"
-
-#### 4.40.1.8. `canBeStored: boolean | null`
-
-The new can-be-stored value of the current stadium.
+  <u>**Return value:**</u> void
 
 ## 5. Fake Event Triggers
 
 These functions are intended to be used in host mode to create/control in-memory bot players that will run much more efficiently than standard networking bot players. They also work for normal player objects, and can be used to create some events belonging to a player that did not originate from that player. Most of these fake events also trigger an `onOperationReceived` call before being sent to clients.
 
-### 5.1. <u>`fakePlayerJoin(id: int, name: string, flag: string, avatar: string, conn: string, auth: string)`</u>
+* <details>
+  <summary><u>fakePlayerJoin(id: int, name: string, flag: string, avatar: string, conn: string, auth: string)</u></summary>
 
-Triggers a fake join room event; which in turn creates a new in-memory player object. If there was a player before with this id, old resources are automatically reassigned to this new player object, and that player will wake up.
+  Triggers a fake join room event; which in turn creates a new in-memory player object. If there was a player before with this id, old resources are automatically reassigned to this new player object, and that player will wake up.
 
-<u>**Return value:**</u> void
+  <u>**Parameters:**</u>
 
-<u>**Parameters:**</u>
+    - `id: int`: Id of the player. 0 <= `id` <= 65535
+    - `name: string`: Name of the player. 
+    - `flag: string`: Country code of the player. 
+    - `avatar: string`: Avatar of the player. 
+    - `conn: string`: Connection string of the player. 
+    - `auth: string`: Auth string of the player. 
 
-#### 5.1.1. `id: int`
+  <u>**Return value:**</u> void
+</details>
 
-Id of the player. 0 <= `id` <= 65535
+* <details>
+  <summary><u>fakePlayerLeave(id: int): object</u></summary>
 
-#### 5.1.2. `name: string`
+  Triggers a fake leave room event. The player, although seemingly leaving the room, still watches the room, waiting for a new fake player join event. All parameters except `id` may be different in the new `fakePlayerJoin` call, which allows player's `name`, `flag`, `avatar`, `conn` and `auth` to change without the player entirely leaving the room.
 
-Name of the player. 
+  Returns the player's properties so that you may pass them to `fakePlayerJoin` at a later time to re-insert that player. 
 
-#### 5.1.3. `flag: string`
+  <u>**Parameters:**</u>
 
-Country code of the player. 
+    - `id: int`: Id of the player leaving. `id`=0 will cause desync on clients. (Because there's a special check for this case in original clients.)
 
-#### 5.1.4. `avatar: string`
+  <u>**Return value:**</u> An object that has the following strucure: `{ id: int, name: string, flag: string, avatar: string, conn: string, auth: string }`.
+</details>
 
-Avatar of the player. 
+* <details>
+  <summary><u>fakeSendPlayerInput(input: int, byId: int)</u></summary>
 
-#### 5.1.5. `conn: string`
+  Triggers a fake input(keys) event that apparently originated from the player whose id is `byId`.
 
-Connection string of the player. 
+  <u>**Parameters:**</u>
 
-#### 5.1.6. `auth: string`
+    - `input: int`: New input value of the player. 0<=`input`<=31.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-Auth string of the player. 
+  <u>**Return value:**</u> void
+</details>
 
-### 5.2. <u>`fakePlayerLeave(id: int): object`</u>
+* <details>
+  <summary><u>fakeSendPlayerChat(msg: string, byId: int)</u></summary>
 
-Triggers a fake leave room event. The player, although seemingly leaving the room, still watches the room, waiting for a new fake player join event. All parameters except `id` may be different in the new `fakePlayerJoin` call, which allows player's `name`, `flag`, `avatar`, `conn` and `auth` to change without the player entirely leaving the room.
+  Triggers a fake chat event that apparently originated from the player whose id is `byId`.
 
-Returns the player's properties so that you may pass them to `fakePlayerJoin` at a later time to re-insert that player. 
+  <u>**Parameters:**</u>
 
-<u>**Return value:**</u> An object that has the following strucure: `{ id: int, name: string, flag: string, avatar: string, conn: string, auth: string }`.
+    - `msg: string`: The chat message.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-<u>**Parameters:**</u>
+  <u>**Return value:**</u> void
+</details>
 
-#### 5.2.1. `id: int`
-Id of the player leaving. `id`=0 will cause desync on clients. (Because there's a special check for this case in original clients.)
+* <details>
+  <summary><u>fakeSetPlayerChatIndicator(value: boolean, byId: int)</u></summary>
 
-### 5.3. <u>`fakeSendPlayerInput(input: int, byId: int)`</u>
+  Triggers a fake chat indicator change event that apparently originated from the player whose id is `byId`.
 
-Triggers a fake input(keys) event that apparently originated from the player whose id is `byId`.
+  <u>**Parameters:**</u>
 
-<u>**Return value:**</u> void
+    - `value: boolean`: The new chat indicator status of the player.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-<u>**Parameters:**</u>
+  <u>**Return value:**</u> void
+</details>
 
-#### 5.3.1. `input: int`
+* <details>
+  <summary><u>fakeSetPlayerAvatar(value: string, byId: int)</u></summary>
 
-New input value of the player. 0<=`input`<=31.
+  Triggers a fake avatar change event that apparently originated from the player whose id is `byId`.
 
-#### 5.3.2. `byId: int`
+  <u>**Parameters:**</u>
 
-Id of the player who will look like he/she sent this event.
+    - `value: string`: The new avatar of the player.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-### 5.4. <u>`fakeSendPlayerChat(msg: string, byId: int)`</u>
+  <u>**Return value:**</u> void
+</details>
 
-Triggers a fake chat event that apparently originated from the player whose id is `byId`.
+* <details>
+  <summary><u>fakeSetPlayerAdmin(playerId: int, value: boolean, byId: int)</u></summary>
 
-<u>**Return value:**</u> void
+  Triggers a fake admin status change event for the player whose id is `playerId` that apparently originated from the player whose id is `byId`.
 
-<u>**Parameters:**</u>
+  <u>**Parameters:**</u>
 
-#### 5.4.1. `msg: string`
+    - `playerId: int`: Id of the player who will have his/her admin rights changed.
+    - `value: boolean`: Whether the player is desired to have admin rights or not.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-The chat message.
+  <u>**Return value:**</u> void
+</details>
 
-#### 5.4.2. `byId: int`
+* <details>
+  <summary><u>fakeSetPlayerSync(value: boolean, byId: int)</u></summary>
 
-Id of the player who will look like he/she sent this event.
+  Triggers a fake player sync status change event that apparently originated from the player whose id is `byId`.
 
-### 5.5. <u>`fakeSetPlayerChatIndicator(value: boolean, byId: int)`</u>
+  <u>**Parameters:**</u>
 
-Triggers a fake chat indicator change event that apparently originated from the player whose id is `byId`.
+    - `value: boolean`: The new synchronization status of the player.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-<u>**Return value:**</u> void
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Parameters:**</u>
+* <details>
+  <summary><u>fakeSetStadium(value: Stadium, byId: int)</u></summary>
 
-#### 5.5.1. `value: boolean`
+  Triggers a fake stadium change event that apparently originated from the player whose id is `byId`. The game must be stopped first.
 
-The new chat indicator status of the player.
+  <u>**Parameters:**</u>
 
-#### 5.5.2. `byId: int`
+    - `value: Stadium`: The new stadium of the current room.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-Id of the player who will look like he/she sent this event.
+  <u>**Return value:**</u> void
+</details>
 
-### 5.6. <u>`fakeSetPlayerAvatar(value: string, byId: int)`</u>
+* <details>
+  <summary><u>fakeStartGame(byId: int)</u></summary>
 
-Triggers a fake avatar change event that apparently originated from the player whose id is `byId`.
+  Triggers a fake game start event that apparently originated from the player whose id is `byId`.
 
-<u>**Return value:**</u> void
+  <u>**Parameters:**</u>
 
-<u>**Parameters:**</u>
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-#### 5.6.1. `value: string`
+  <u>**Return value:**</u> void
+</details>
 
-The new avatar of the player.
+* <details>
+  <summary><u>fakeStopGame(byId: int)</u></summary>
 
-#### 5.6.2. `byId: int`
+  Triggers a fake game stop event that apparently originated from the player whose id is `byId`. The game must be started first.
 
-Id of the player who will look like he/she sent this event.
+  <u>**Parameters:**</u>
 
-### 5.7. <u>`fakeSetPlayerAdmin(playerId: int, value: boolean, byId: int)`</u>
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-Triggers a fake admin status change event for the player whose id is `playerId` that apparently originated from the player whose id is `byId`.
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Return value:**</u> void
+* <details>
+  <summary><u>fakeSetGamePaused(value: boolean, byId: int)</u></summary>
 
-<u>**Parameters:**</u>
+  Triggers a fake game pause/resume event that apparently originated from the player whose id is `byId`. The game must be started first.
 
-#### 5.7.1. `playerId: int`
+  <u>**Parameters:**</u>
 
-Id of the player who will have his/her admin rights changed.
+    - `value: boolean`: `value`=`true`: pause, `false`: resume.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-#### 5.7.2. `value: boolean`
+  <u>**Return value:**</u> void
+</details>
 
-Whether the player is desired to have admin rights or not.
+* <details>
+  <summary><u>fakeSetScoreLimit(value: int, byId: int)</u></summary>
 
-#### 5.7.3. `byId: int`
+  Triggers a fake score limit change event that apparently originated from the player whose id is `byId`.
 
-Id of the player who will look like he/she sent this event.
+  <u>**Parameters:**</u>
 
-### 5.8. <u>`fakeSetPlayerSync(value: boolean, byId: int)`</u>
+    - `value: int`: The new score limit of the current room. The game must be stopped first. 0 means unlimited. 0<=`value`<=99.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-Triggers a fake player sync status change event that apparently originated from the player whose id is `byId`.
+  <u>**Return value:**</u> void
+</details>
 
-<u>**Return value:**</u> void
+* <details>
+  <summary><u>fakeSetTimeLimit(value: int, byId: int)</u></summary>
 
-<u>**Parameters:**</u>
+  Triggers a fake time limit change event that apparently originated from the player whose id is `byId`.
 
-#### 5.8.1. `value: boolean`
+  <u>**Parameters:**</u>
 
-The new synchronization status of the player.
+    - `value: int`: The new time limit of the current room. The game must be stopped first. 0 means unlimited. 0<=`value`<=99.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-#### 5.8.2. `byId: int`
+  <u>**Return value:**</u> void
+</details>
 
-Id of the player who will look like he/she sent this event.
+* <details>
+  <summary><u>fakeSetTeamsLock(value: boolean, byId: int)</u></summary>
 
-### 5.9. <u>`fakeSetStadium(value: Stadium, byId: int)`</u>
+  Triggers a fake teams lock change event that apparently originated from the player whose id is `byId`.
 
-Triggers a fake stadium change event that apparently originated from the player whose id is `byId`. The game must be stopped first.
+  <u>**Parameters:**</u>
 
-<u>**Return value:**</u> void
+    - `value: boolean`: The new teams lock value of the current room.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-<u>**Parameters:**</u>
+  <u>**Return value:**</u> void
+</details>
 
-#### 5.9.1. `value: Stadium`
+* <details>
+  <summary><u>fakeAutoTeams(byId: int)</u></summary>
 
-The new stadium of the current room.
+  Triggers a fake auto teams event that apparently originated from the player whose id is `byId`.
 
-#### 5.9.2. `byId: int`
+  <u>**Parameters:**</u>
 
-Id of the player who will look like he/she sent this event.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-### 5.10. <u>`fakeStartGame(byId: int)`</u>
+  <u>**Return value:**</u> void
+</details>
 
-Triggers a fake game start event that apparently originated from the player whose id is `byId`.
+* <details>
+  <summary><u>fakeSetPlayerTeam(playerId: int, teamId: int, byId: int)</u></summary>
 
-<u>**Return value:**</u> void
+  Triggers a fake player team change event for the player whose id is `playerId` that apparently originated from the player whose id is `byId`.
 
-<u>**Parameters:**</u>
+  <u>**Parameters:**</u>
 
-#### 5.10.1. `byId: int`
+    - `playerId: int`: Id of the player whose team is being changed.
+    - `teamId: int`: Id of the desired team of the player. `0`: specetator, `1`: red, `2`: blue.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-Id of the player who will look like he/she sent this event.
+  <u>**Return value:**</u> void
+</details>
 
-### 5.11. <u>`fakeStopGame(byId: int)`</u>
+* <details>
+  <summary><u>fakeSetKickRateLimit(min: int, rate: int, burst: int, byId: int)</u></summary>
 
-Triggers a fake game stop event that apparently originated from the player whose id is `byId`. The game must be started first.
+  Triggers a fake kick rate limit change event that apparently originated from `player(byId)`. 
 
-<u>**Return value:**</u> void
+  <u>**Parameters:**</u>
 
-<u>**Parameters:**</u>
+    - `min: int`: The new `min` part of kick rate limit. `min`>=0.
+    - `rate: int`: The new `rate` part of kick rate limit. `rate`>=0.
+    - `burst: int`: The new `burst` part of kick rate limit. `burst`>=0.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-#### 5.11.1. `byId: int`
+  <u>**Return value:**</u> void
+</details>
 
-Id of the player who will look like he/she sent this event.
+* <details>
+  <summary><u>fakeSetTeamColors(teamId: int, angle: int, colors: int[], byId: int)</u></summary>
 
-### 5.12. <u>`fakeSetGamePaused(value: boolean, byId: int)`</u>
+  Triggers a team color change event for the team whose id is `teamId` that apparently originated from the player whose id is `byId`. 
 
-Triggers a fake game pause/resume event that apparently originated from the player whose id is `byId`. The game must be started first.
+  <u>**Parameters:**</u>
 
-<u>**Return value:**</u> void
+    - `teamId: int`: Id of the team whose colors are desired to change.
+    - `angle: int`: The angle of stripes for the inner colors. Should be between `0` and `180`.
+    - `colors: int[]`: This array can contain minimum 1, maximum 4 integers; where 0 <= each integer <= 16777215. 
+  The first element is the text color and the rest are inner stripe colors.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-<u>**Parameters:**</u>
+  <u>**Return value:**</u> void
+</details>
 
-#### 5.12.1. `value: boolean`
+* <details>
+  <summary><u>fakeKickPlayer(playerId: int, reason: string | null, ban: boolean, byId: int)</u></summary>
 
-`value`=`true`: pause, `false`: resume.
+  Triggers a fake leave/kick/ban event for the player whose id is `playerId` that apparently originated from the player whose id is `byId`.
 
-#### 5.12.2. `byId: int`
+  <u>**Parameters:**</u>
 
-Id of the player who will look like he/she sent this event.
+    - `playerId: int`: Id of the player who will leave the room. (Or get kicked/banned from the room.)
+    - `reason: string | null`: The reason of kick/ban. If `null`, it is interpreted as he/she leaving by himself/herself, and the `ban` value is ignored in that case.
+    - `ban: boolean`: Whether the player is being banned or not.
+    - `byId: int`: Id of the player who will look like he/she sent this event.
 
-### 5.13. <u>`fakeSetScoreLimit(value: int, byId: int)`</u>
-
-Triggers a fake score limit change event that apparently originated from the player whose id is `byId`.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 5.13.1. `value: int`
-
-The new score limit of the current room. The game must be stopped first. 0 means unlimited. 0<=`value`<=99.
-
-#### 5.13.2. `byId: int`
-
-Id of the player who will look like he/she sent this event.
-
-### 5.14. <u>`fakeSetTimeLimit(value: int, byId: int)`</u>
-
-Triggers a fake time limit change event that apparently originated from the player whose id is `byId`.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 5.14.1. `value: int`
-
-The new time limit of the current room. The game must be stopped first. 0 means unlimited. 0<=`value`<=99.
-
-#### 5.14.2. `byId: int`
-
-Id of the player who will look like he/she sent this event.
-
-### 5.15. <u>`fakeSetTeamsLock(value: boolean, byId: int)`</u>
-
-Triggers a fake teams lock change event that apparently originated from the player whose id is `byId`.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 5.15.1. `value: boolean`
-
-The new teams lock value of the current room.
-
-#### 5.15.2. `byId: int`
-
-Id of the player who will look like he/she sent this event.
-
-### 5.16. <u>`fakeAutoTeams(byId: int)`</u>
-
-Triggers a fake auto teams event that apparently originated from the player whose id is `byId`.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 5.16.1. `byId: int`
-
-Id of the player who will look like he/she sent this event.
-
-### 5.17. <u>`fakeSetPlayerTeam(playerId: int, teamId: int, byId: int)`</u>
-
-Triggers a fake player team change event for the player whose id is `playerId` that apparently originated from the player whose id is `byId`.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 5.17.1. `playerId: int`
-
-Id of the player whose team is being changed.
-
-#### 5.17.2. `teamId: int`
-
-Id of the desired team of the player. `0`: specetator, `1`: red, `2`: blue.
-
-#### 5.17.3. `byId: int`
-
-Id of the player who will look like he/she sent this event.
-
-### 5.18. <u>`fakeSetKickRateLimit(min: int, rate: int, burst: int, byId: int)`</u>
-
-Triggers a fake kick rate limit change event that apparently originated from `player(byId)`. 
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 5.18.1. `min: int`
-
-The new `min` part of kick rate limit. `min`>=0.
-
-#### 5.18.2. `rate: int`
-
-The new `rate` part of kick rate limit. `rate`>=0.
-
-#### 5.18.3. `burst: int`
-
-The new `burst` part of kick rate limit. `burst`>=0.
-
-#### 5.18.4. `byId: int`
-
-Id of the player who will look like he/she sent this event.
-
-### 5.19. <u>`fakeSetTeamColors(teamId: int, angle: int, colors: Array<int>, byId: int)`</u>
-
-Triggers a team color change event for the team whose id is `teamId` that apparently originated from the player whose id is `byId`. 
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 5.19.1. `teamId: int`
-
-Id of the team whose colors are desired to change.
-
-#### 5.19.2. `angle: int`
-
-The angle of stripes for the inner colors. Should be between `0` and `180`.
-
-#### 5.19.3. `colors: Array<int>`
-
-This array can contain minimum 1, maximum 4 integers; where 0 <= each integer <= 16777215. 
-The first element is the text color and the rest are inner stripe colors.
-
-#### 5.19.4. `byId: int`
-
-Id of the player who will look like he/she sent this event.
-
-### 5.20. <u>`fakeKickPlayer(playerId: int, reason: string | null, ban: boolean, byId: int)`</u>
-
-Triggers a fake leave/kick/ban event for the player whose id is `playerId` that apparently originated from the player whose id is `byId`.
-
-<u>**Return value:**</u> void
-
-<u>**Parameters:**</u>
-
-#### 5.20.1. `playerId: int`
-
-Id of the player who will leave the room. (Or get kicked/banned from the room.)
-
-#### 5.20.2. `reason: string | null`
-
-The reason of kick/ban. If `null`, it is interpreted as he/she leaving by himself/herself, and the `ban` value is ignored in that case.
-
-#### 5.20.3. `ban: boolean`
-
-Whether the player is being banned or not.
-
-#### 5.20.4. `byId: int`
-
-Id of the player who will look like he/she sent this event.
+  <u>**Return value:**</u> void
+</details>

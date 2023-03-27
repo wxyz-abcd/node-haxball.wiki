@@ -1,884 +1,820 @@
 # Default Event Callbacks
 
-There are 6 types of event callbacks in this API.
+There are currently 6 types of event callbacks in this API.
 
 ## 1. Host-Only Events
 
 These events can only be received by a host room.
 
-### 1.1. `RoomLink(link: string)`
+* <details>
+  <summary><u>RoomLink(link: string): void</u></summary>
 
-The room link was received from Haxball's backend server. Called some time after a room is created successfully. Also called when your room stops sending signal to Haxball's backend server, and starts it again after some time. This can happen if your connection gets interrupted or the room somehow becomes unstable due to bugs.
+  The room link was received from Haxball's backend server. Called some time after a room is created successfully. Also called when your room stops sending signal to Haxball's backend server, and starts it again after some time. This can happen if your connection gets interrupted or the room somehow becomes unstable due to bugs.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `link: string`
+  - `link: string`: The room link that was just received.
 
-  The room link that was just received.
+  <u>**Return value:**</u> void.
+</details>
 
-### 1.2. `BansClear()`
+* <details>
+  <summary><u>BansClear(): void</u></summary>
 
-All bans have been cleared.
+  Called just after all bans have been cleared using `room.clearBans()`.
 
-### 1.3. `RoomRecaptchaModeChange(on: boolean)`
+  <u>**Parameters:**</u> None.
+  <u>**Return value:**</u> void.
+</details>
 
-The room's recaptcha mode was changed.
+* <details>
+  <summary><u>RoomRecaptchaModeChange(on: boolean): void</u></summary>
 
-**Parameters:**
+  Called just after the room's recaptcha mode was changed using `room.setRecaptcha(on)`.
 
-- `on: boolean`
+  <u>**Parameters:**</u>
 
-  The new value; whether to request recaptcha or not while joining the room.
+  - `on: boolean`: The new value; whether to request recaptcha or not while joining the room.
+
+  <u>**Return value:**</u> void.
+</details>
 
 ## 2. Host-Triggered Events
 
 These events can only be triggered by the room's host.
 
-### 2.1. `Announcement(msg: string, color: int, style: int, sound: int)`
+* <details>
+  <summary><u>Announcement(msg: string, color: int, style: int, sound: int): void</u></summary>
 
-An announcement was just made by the room host.
+  An announcement was just made by the room host.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `msg: string`
+  - `msg: string`: The announcement message.
+  - `color: int`: The color of the announcement message. Range: -1 <= `color` < 16777216. 
+    - The color value can be converted into a rgba string via API's `Utils.numberToColor` function.
+    - The special value `-1` means `transparent` color.
+  - `style: int`: The style of the announcement message. Must be one of the following:
+    - 0: use document's default font style.
+    - 1: fontWeight = "bold".
+    - 2: fontStyle = "italic".
+    - 3: fontSize = "12px".
+    - 4: fontWeight = "bold", fontSize = "12px".
+    - 5: fontWeight = "italic", fontSize = "12px".
+  - `sound: int`: The sound of the announcement message. Must be one of the following: 
+    - 0: no sound.
+    - 1: chat sound.
+    - 2: highlight sound.
 
-  The announcement message.
+  <u>**Return value:**</u> void.
+</details>
 
-- `color: int`
+* <details>
+  <summary><u>PlayerHeadlessAvatarChange(id: int, value: string): void</u></summary>
 
-  The color of the announcement message. Range: -1 <= `color` < 16777216. 
-  - The color value can be converted into a rgba string via API's `Utils.numberToColor` function.
-  - The special value `-1` means `transparent` color.
+  A player has just changed his/her headless avatar.
 
-- `style: int`
+  <u>**Parameters:**</u>
 
-  The style of the announcement message. Must be one of the following:
-  - 0: use document's default font style.
-  - 1: fontWeight = "bold".
-  - 2: fontStyle = "italic".
-  - 3: fontSize = "12px".
-  - 4: fontWeight = "bold", fontSize = "12px".
-  - 5: fontWeight = "italic", fontSize = "12px".
+  - `id: int`: Id of the player who triggered this event.
+  - `value: string`: The new headless avatar value.
 
-- `sound: int`
+  <u>**Return value:**</u> void.
+</details>
 
-  The sound of the announcement message. Must be one of the following: 
-  - 0: no sound.
-  - 1: chat sound.
-  - 2: highlight sound.
+* <details>
+  <summary><u>PlayersOrderChange(idList: Array<int>, moveToTop: boolean): void</u></summary>
 
-### 2.2. `PlayerHeadlessAvatarChange(id: int, value: string)`
+  The order of players have just been changed.
 
-A player has just changed his/her headless avatar.
+  <u>**Parameters:**</u>
 
-**Parameters:**
+  - `idList: Array<int>`: The ids of players that were removed from the room's players list, reordered to match the order in `idList` and added back to the room's players list.
+  - `moveToTop: boolean`: Whether to add the players to the top or bottom of the room's players list.
 
-- `id: int`
+  <u>**Return value:**</u> void.
+</details>
 
-  Id of the player who triggered this event.
+* <details>
+  <summary><u>SetDiscProperties(id: int, type: int, data1: Array<number>, data2: Array<int>): void</u></summary>
 
-- `value: string`
+  A disc's properties have just been modified.
 
-  The new headless avatar value.
+  <u>**Parameters:**</u>
 
-### 2.3. `PlayersOrderChange(idList: Array<int>, moveToTop: boolean)`
+  - `id: int`: The id of player or disc whose disc properties have changed.
+  - `type: int`: The type of object. Must be one of the following:
+    - 0: disc.
+    - 1: player.
 
-The order of players have just been changed.
+  - `data1: Array<number>`: Must consist of the following properties of the disc in the same order:
+    `[x, y, xspeed, yspeed, xgravity, ygravity, radius, bCoeff, invMass, damping]`.
 
-**Parameters:**
+  - `data2: Array<int>`: Must consist of the following properties of the disc in the same order: 
+    `[color, cMask, cGroup]`.
 
-- `idList: Array<int>`
+  <u>**Return value:**</u> void.
+</details>
 
-The ids of players that were removed from the room's players list, reordered to match the order in `idList` and added back to the room's players list.
+* <details>
+  <summary><u>PingData(array: Array<int>): void</u></summary>
 
-- `moveToTop: boolean`
+  Ping values for all players have just been updated.
 
-Whether to add the players to the top or bottom of the room's players list.
+  <u>**Parameters:**</u>
 
-### 2.4. `SetDiscProperties(id: int, type: int, data1: Array<number>, data2: Array<int>)`
+  - `array: Array<int>`: The updated list of ping values for each player in the same order as the player list in the current room's RoomState object.
 
-A disc's properties have just been modified.
+  <u>**Return value:**</u> void.
+</details>
 
-**Parameters:**
+* <details>
+  <summary><u>RoomPropertiesChange(props: object): void</u></summary>
 
-- `id: int`
+  The room's properties have just been changed.
 
-  The id of player or disc whose disc properties have changed.
+  <u>**Parameters:**</u>
 
-- `type: int`
+  - `props: object`: The properties that were changed. The current structure of this object is as follows: 
+    ```ts
+    props = {
+      name: string | null,
+      password: string | null,
+      fakePassword: boolean | null,
+      geo: GeoLocation | null,
+      playerCount: int | null,
+      maxPlayerCount: int | null
+    }
+    ```
+    Note that only the changed keys will show up in `props`.
 
-  The type of object. Must be one of the following:
-  - 0: disc.
-  - 1: player.
-
-- `data1: Array<number>`
-  Must consist of the following properties of the disc in the same order:
-  `[x, y, xspeed, yspeed, xgravity, ygravity, radius, bCoeff, invMass, damping]`.
-
-- `data2: Array<int>`
-  Must consist of the following properties of the disc in the same order: 
-  `[color, cMask, cGroup]`.
-
-### 2.5. `PingData(array: Array<int>)`
-
-Ping values for all players have just been updated.
-
-**Parameters:**
-
-- `array: Array<int>`
-
-  The updated list of ping values for each player in the same order as the player list in the current room's RoomState object.
-
-### 2.6. `RoomPropertiesChange(props: object)`
-
-The room's properties have just been changed.
-
-**Parameters:**
-
-- `props: object`
-
-  The properties that were changed. The current structure of this object is as follows: 
-
-  ```ts
-  props = {
-    name: string | null,
-    password: string | null,
-    fakePassword: boolean | null,
-    geo: GeoLocation | null,
-    playerCount: int | null,
-    maxPlayerCount: int | null
-  }
-  ```
-
-  Note that only the changed keys will show up in `props`.
+  <u>**Return value:**</u> void.
+</details>
 
 ## 3. Individually-Triggered Events
 
 ### 3.1. Game Events
 
-#### 3.1.1. `PlayerBallKick(playerId: int)`
+* <details>
+  <summary><u>PlayerBallKick(playerId: int): void</u></summary>
 
-The ball has just been kicked.
+  The ball has just been kicked.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `playerId: int`
+  - `playerId: int`: Id of the player who kicked the ball.
 
-  Id of the player who kicked the ball.
+  <u>**Return value:**</u> void.
+</details>
 
-#### 3.1.2. `TeamGoal(teamId: int)`
+* <details>
+  <summary><u>TeamGoal(teamId: int): void</u></summary>
 
-A goal has just been scored.
+  A goal has just been scored.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `teamId: int`
+  - `teamId: int`: Id of the team who scored the goal.
 
-  Id of the team who scored the goal.
+  <u>**Return value:**</u> void.
+</details>
 
-#### 3.1.3. `GameEnd(winningTeamId: int)`
+* <details>
+  <summary><u>GameEnd(winningTeamId: int): void</u></summary>
 
-The game has just ended.
+  The game has just ended.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `winningTeamId: int`
+  - `winningTeamId: int`: Id of the team who won the game.
 
-  Id of the team who won the game.
+  <u>**Return value:**</u> void.
+</details>
 
-#### 3.1.4. `GameTick()`
+* <details>
+  <summary><u>GameTick(): void</u></summary>
 
-A game tick has just occurred.
+  A game tick has just occurred.
 
-**Note:**
+  **Note:**
 
-This will run a lot of times per second. Be careful not to make too many calculations here, otherwise the game might slow down.
+  This will run a lot of times per second. Be careful not to make too many calculations here, otherwise the game might slow down.
 
-#### 3.1.5. `KickOff()`
+  <u>**Return value:**</u> void.
+</details>
 
-The game has just kicked-off.
+* <details>
+  <summary><u>KickOff(): void</u></summary>
 
-#### 3.1.6. `TimeIsUp()`
+  The game has just kicked-off.
 
-The game has just ended by timeout.
+  <u>**Parameters:**</u> None.
 
-#### 3.1.7. `PositionsReset()`
+  <u>**Return value:**</u> void.
+</details>
 
-The positions have just been reset. This event happens just after a new game has been started or a goal has been scored. The player positions are reset to their corresponding spawn points defined in the current room's Stadium object.
+* <details>
+  <summary><u>TimeIsUp(): void</u></summary>
 
-#### 3.1.8. `LocalFrame(localFrameNo: int)`
+  The game has just ended by timeout.
 
-A new game frame number has just occurred. This is just like a game tick, but with a reference frame no value. In the future, this event might be merged with the GameTick event.
+  <u>**Parameters:**</u> None.
 
-**Parameters:**
+  <u>**Return value:**</u> void.
+</details>
 
-- `localFrameNo: int`
+* <details>
+  <summary><u>PositionsReset(): void</u></summary>
 
-  An independent and always increasing frame number value.
+  The positions have just been reset. This event happens just after a new game has been started or a goal has been scored. The player positions are reset to their corresponding spawn points defined in the current room's Stadium object.
 
-#### 3.1.9. `CollisionDiscVsDisc(discId1: int, discPlayerId1: int, discId2: int, discPlayerId2: int)`
+  <u>**Parameters:**</u> None.
 
-A collision has just happened between two discs.
+  <u>**Return value:**</u> void.
+</details>
 
-**Parameters:**
+* <details>
+  <summary><u>LocalFrame(localFrameNo: int): void</u></summary>
 
-- `discId1: int`
+  A new game frame number has just occurred. This is just like a game tick, but with a reference frame no value. In the future, this event might be merged with the GameTick event.
 
-  Id of the first collided disc.
+  <u>**Parameters:**</u>
 
-- `playerId1: int`
+  - `localFrameNo: int`: An independent and always increasing frame number value.
 
-  The player's id that the first disc belongs to. If the disc is not a player's disc, this value will be null.
+  <u>**Return value:**</u> void.
+</details>
 
-- `discId2: int`
+* <details>
+  <summary><u>CollisionDiscVsDisc(discId1: int, discPlayerId1: int, discId2: int, discPlayerId2: int): void</u></summary>
 
-  Id of the second collided disc.
+  A collision has just happened between two discs.
 
-- `playerId2: int`
+  <u>**Parameters:**</u>
 
-  The player's id that the second disc belongs to. If the disc is not a player's disc, this value will be null.
+  - `discId1: int`: Id of the first collided disc.
+  - `playerId1: int`: The player's id that the first disc belongs to. If the disc is not a player's disc, this value will be null.
+  - `discId2: int`: Id of the second collided disc.
+  - `playerId2: int`: The player's id that the second disc belongs to. If the disc is not a player's disc, this value will be null.
 
-#### 3.1.10. `CollisionDiscVsSegment(discId: int, discPlayerId: int, segmentId: int)`
+  <u>**Return value:**</u> void.
+</details>
 
-A collision has just happened between a disc and a segment.
+* <details>
+  <summary><u>CollisionDiscVsSegment(discId: int, discPlayerId: int, segmentId: int): void</u></summary>
 
-**Parameters:**
+  A collision has just happened between a disc and a segment.
 
-- `discId: int`
+  <u>**Parameters:**</u>
 
-  Id of the collided disc.
+  - `discId: int`: Id of the collided disc.
+  - `discPlayerId: int`: The player's id that the disc belongs to. If the disc is not a player's disc, this value will be null.
+  - `segmentId: int`: Id of the collided segment.
 
-- `discPlayerId: int`
+  <u>**Return value:**</u> void.
+</details>
 
-  The player's id that the disc belongs to. If the disc is not a player's disc, this value will be null.
+* <details>
+  <summary><u>CollisionDiscVsPlane(discId: int, discPlayerId: int, planeId: int): void</u></summary>
 
-- `segmentId: int`
+  A collision has just happened between a disc and a plane.
 
-  Id of the collided segment.
+  <u>**Parameters:**</u>
 
-#### 3.1.11. `CollisionDiscVsPlane(discId: int, discPlayerId: int, planeId: int)`
+  - `discId: int`: Id of the collided disc.
+  - `discPlayerId: int`: The player's id that the disc belongs to. If the disc is not a player's disc, this value will be null.
+  - `planeId: int`: Id of the collided plane.
 
-A collision has just happened between a disc and a plane.
-
-**Parameters:**
-
-- `discId: int`
-
-  Id of the collided disc.
-
-- `discPlayerId: int`
-
-  The player's id that the disc belongs to. If the disc is not a player's disc, this value will be null.
-
-- `planeId: int`
-
-  Id of the collided plane.
+  <u>**Return value:**</u> void.
+</details>
 
 ### 3.2. Local Events
 
-#### 3.2.1. `ExtrapolationChange(value: int)`
 
-The local extrapolation value has just been changed.
+* <details>
+  <summary><u>ExtrapolationChange(value: int): void</u></summary>
 
-**Parameters:**
+  The local extrapolation value has just been changed.
 
-- `value: int`
+  <u>**Parameters:**</u>
 
-  The new extrapolation value in milliseconds. Range: `-200 <= value <= 200`.
+  - `value: int`: The new extrapolation value in milliseconds. Range: `-200 <= value <= 200`.
 
-#### 3.2.2. `HandicapChange(value: int)`
+  <u>**Return value:**</u> void.
+</details>
 
-The local ping handicap value has just been changed.
+* <details>
+  <summary><u>HandicapChange(value: int): void</u></summary>
 
-**Parameters:**
+  The local ping handicap value has just been changed.
 
-- `value: int`
+  <u>**Parameters:**</u>
 
-  The new ping handicap value in milliseconds. Range: `0 <= value <= 300`.
+  - `value: int`: The new ping handicap value in milliseconds. Range: `0 <= value <= 300`.
 
-#### 3.2.3. `RoomRecordingChange(value: true | ArrayBuffer)`
+  <u>**Return value:**</u> void.
+</details>
 
-Room recording has just been started or stopped.
+* <details>
+  <summary><u>RoomRecordingChange(value: true | ArrayBuffer): void</u></summary>
 
-**Parameters:**
+  Room recording has just been started or stopped.
 
-- `value: true | ArrayBuffer`
+  <u>**Parameters:**</u>
 
-  - If `value` is `true`, recording has just been started,
-  - Else, the recording has just stopped and the recorded data is returned in `value` as an `ArrayBuffer`. You might want to write the contents to a version-3 replay file.
+  - `value: true | ArrayBuffer`:
+    - If `true`, recording has just been started,
+    - Else, the recording has just stopped and the recorded data is returned in `value` as an `ArrayBuffer`. You might want to write the contents to a version-3 replay file.
+
+  <u>**Return value:**</u> void.
+</details>
 
 ### 3.3. API Events
 
-#### 3.3.1. `PluginActiveChange(plugin: Plugin)`
+* <details>
+  <summary><u>PluginActiveChange(plugin: Plugin): void</u></summary>
 
-A plugin has just been activated or deactivated.
+  A plugin has just been activated or deactivated.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `plugin: Plugin`
+  - `plugin: Plugin`: The plugin which was activated or deactivated. This property stores the current activation status of the plugin: `plugin.active`.
 
-  The plugin which was activated or deactivated. This property stores the current activation status of the plugin: `plugin.active`.
+  <u>**Return value:**</u> void.
+</details>
 
-#### 3.3.2. `ConfigUpdate(oldRoomConfigObj: RoomConfig, newRoomConfigObj: RoomConfig)`
+* <details>
+  <summary><u>ConfigUpdate(oldRoomConfigObj: RoomConfig, newRoomConfigObj: RoomConfig): void</u></summary>
 
-The room's config object has just been replaced by a new one.
+  The room's config object has just been replaced by a new one.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `oldRoomConfigObj: RoomConfig`
+  - `oldRoomConfigObj: RoomConfig`: The old RoomConfig object.
+  - `newRoomConfigObj: RoomConfig`: The new RoomConfig object.
 
-  The old RoomConfig object.
+  <u>**Return value:**</u> void.
+</details>
 
-- `newRoomConfigObj: RoomConfig`
+* <details>
+  <summary><u>RendererUpdate(oldRendererObj: Renderer, newRendererObj: Renderer): void</u></summary>
 
-  The new RoomConfig object.
+  The room's renderer object has just been replaced by a new one.
 
-#### 3.3.3. `RendererUpdate(oldRendererObj: Renderer, newRendererObj: Renderer)`
+  <u>**Parameters:**</u>
 
-The room's renderer object has just been replaced by a new one.
+  - `oldRendererObj: Renderer`: The old Renderer object.
+  - `newRendererObj: Renderer`: The new Renderer object.
 
-**Parameters:**
+  <u>**Return value:**</u> void.
+</details>
 
-- `oldRendererObj: Renderer`
+* <details>
+  <summary><u>PluginUpdate(oldPluginObj: Plugin, newPluginObj: Plugin): void</u></summary>
 
-  The old Renderer object.
+  An old plugin object has just been replaced by a new one.
 
-- `newRendererObj: Renderer`
+  <u>**Parameters:**</u>
 
-  The new Renderer object.
+  - `oldPluginObj: Plugin`: The old Plugin object.
+  - `newPluginObj: Plugin`: The new Plugin object.
 
-#### 3.3.4. `PluginUpdate(oldPluginObj: Plugin, newPluginObj: Plugin)`
+  <u>**Return value:**</u> void.
+</details>
 
-An old plugin object has just been replaced by a new one.
+* <details>
+  <summary><u>LanguageChange(abbr: string): void</u></summary>
 
-**Parameters:**
+  API's language has just been changed.
 
-- `oldPluginObj: Plugin`
+  <u>**Parameters:**</u>
 
-  The old Plugin object.
+  - `abbr: string`: The new language's abbreviation value.
 
-- `newPluginObj: Plugin`
-
-  The new Plugin object.
-
-#### 3.3.5. `LanguageChange(abbr: string)`
-
-API's language has just been changed.
-
-**Parameters:**
-
-- `abbr: string`
-
-  The new language's abbreviation value.
+  <u>**Return value:**</u> void.
+</details>
 
 ## 4. Common Events
 
-### 4.1. `PlayerSyncChange(playerId: int, value: boolean)`
 
-A player's synchronization status has just changed.
+* <details>
+  <summary><u>PlayerSyncChange(playerId: int, value: boolean): void</u></summary>
 
-**Parameters:**
+  A player's synchronization status has just changed.
 
-- `playerId: int`
+  <u>**Parameters:**</u>
 
-  Id of the player whose synchronization status has changed.
+  - `playerId: int`: Id of the player whose synchronization status has changed.
+  - `value: boolean`: The new synchronization status.
 
-- `value: boolean`
+  <u>**Return value:**</u> void.
+</details>
 
-  The new synchronization status.
+* <details>
+  <summary><u>AutoTeams(playerId1: int, teamId1: int, playerId2: int | null, teamId2: int | null, byId: int): void</u></summary>
 
-### 4.2. `AutoTeams(playerId1: int, teamId1: int, playerId2: int | null, teamId2: int | null, byId: int)`
+  An "auto" event has just been triggered to automatically move at least one, at most two players from spectators to teams.
 
-An "auto" event has just been triggered to automatically move at least one, at most two players from spectators to teams.
+  <u>**Parameters:**</u>
 
-**Parameters:**
+  - `playerId1: int`: Id of the first player affected by this event.
+  - `teamId1: int`: Id of the team which the first player was moved into.
+  - `playerId2: int | null`: Id of the second player affected by this event, or `null` if there was only one spectator when this event was triggered.
+  - `teamId2: int | null`: Id of the team which the second player was moved into, or `null` if there was only one spectator when this event was triggered.
+  - `byId: int`: Id of the player who has triggered the event.
 
-- `playerId1: int`
+  <u>**Return value:**</u> void.
+</details>
 
-  Id of the first player affected by this event.
+* <details>
+  <summary><u>ScoreLimitChange(value: int, byId: int): void</u></summary>
 
-- `teamId1: int`
+  The score limit has just been changed.
 
-  Id of the team which the first player was moved into.
+  <u>**Parameters:**</u>
 
-- `playerId2: int | null`
+  - `value: int`: The new score limit value.
+  - `byId: int`: Id of the player who has triggered this event.
 
-  Id of the second player affected by this event, or `null` if there was only one spectator when this event was triggered.
+  <u>**Return value:**</u> void.
+</details>
 
-- `teamId2: int | null`
+* <details>
+  <summary><u>TimeLimitChange(value: int, byId: int): void</u></summary>
 
-  Id of the team which the second player was moved into, or `null` if there was only one spectator when this event was triggered.
+  The time limit has just been changed.
 
-- `byId: int`
+  <u>**Parameters:**</u>
 
-  Id of the player who has triggered the event.
+  - `value: int`: The new time limit value.
+  - `byId: int`: Id of the player who has triggered this event.
 
-### 4.3. `ScoreLimitChange(value: int, byId: int)`
+  <u>**Return value:**</u> void.
+</details>
 
-The score limit has just been changed.
+* <details>
+  <summary><u>PlayerAdminChange(id: int, isAdmin: boolean, byId: int): void</u></summary>
 
-**Parameters:**
+  A player's admin rights have just been given/taken.
 
-- `value: int`
+  <u>**Parameters:**</u>
 
-   The new score limit value.
+  - `id: int`: Id of the player whose admin rights have been given/taken.
+  - `isAdmin: boolean`: The new admin rights status of the player whose id is `id`.
+  - `byId: int`: Id of the player who has triggered this event.
 
-- `byId: int`
+  <u>**Return value:**</u> void.
+</details>
 
-   Id of the player who has triggered this event.
+* <details>
+  <summary><u>PlayerAvatarChange(id: int, value: string): void</u></summary>
 
-### 4.4. `TimeLimitChange(value: int, byId: int)`
+  A player has just changed his/her avatar.
 
-The time limit has just been changed.
+  <u>**Parameters:**</u>
 
-**Parameters:**
+  - `id: int`: Id of the player who has changed his/her avatar.
+  - `value: string`: The new avatar value.
 
-- `value: int`
+  <u>**Return value:**</u> void.
+</details>
 
-   The new time limit value.
+* <details>
+  <summary><u>PlayerTeamChange(id: int, teamId: int, byId: int): void</u></summary>
 
-- `byId: int`
+  A player has been moved to a different team.
 
-   Id of the player who has triggered this event.
+  <u>**Parameters:**</u>
 
-### 4.5. `PlayerAdminChange(id: int, isAdmin: boolean, byId: int)`
+  - `id: int`: Id of the player who has been moved to a different team.
+  - `teamId: int`: Id of the player's new team.
+  - `byId: int`: Id of the player who has triggered this event.
 
-A player's admin rights have just been given/taken.
+  <u>**Return value:**</u> void.
+</details>
 
-**Parameters:**
+* <details>
+  <summary><u>StadiumChange(stadium: Stadium, byId: int): void</u></summary>
 
-- `id: int`
+  The room's current stadium has just been changed.
 
-   Id of the player whose admin rights have been given/taken.
+  <u>**Parameters:**</u>
 
-- `isAdmin: boolean`
+  - `stadium: Stadium`: The room's new Stadium object.
+  - `byId: int`: Id of the player who has triggered this event.
 
-   The new admin rights status of the player whose id is `id`.
+  <u>**Return value:**</u> void.
+</details>
 
-- `byId: int`
+* <details>
+  <summary><u>TeamsLockChange(value: boolean, byId: int): void</u></summary>
 
-   Id of the player who has triggered this event.
+  The current room's teams have just been locked/unlocked.
 
-### 4.6. `PlayerAvatarChange(id: int, value: string)`
+  <u>**Parameters:**</u>
 
-A player has just changed his/her avatar.
+  - `value: boolean`: The room's new teams lock value.
+  - `byId: int`: Id of the player who has triggered this event.
 
-**Parameters:**
+  <u>**Return value:**</u> void.
+</details>
 
-- `id: int`
+* <details>
+  <summary><u>PlayerObjectCreated(playerObj: Player): void</u></summary>
 
-   Id of the player who has changed his/her avatar.
+  A player object has just been created. This callback can be used to define custom 
 
-- `value: string`
+  <u>**Parameters:**</u>
 
-   The new avatar value.
+  - `playerObj: Player`: The new Player object that has just been created.
 
-### 4.7. `PlayerTeamChange(id: int, teamId: int, byId: int)`
+  <u>**Return value:**</u> void.
+</details>
 
-A player has been moved to a different team.
+* <details>
+  <summary><u>PlayerJoin(playerObj: Player): void</u></summary>
 
-**Parameters:**
+  A player has just joined the room.
 
-- `id: int`
+  <u>**Parameters:**</u>
 
-   Id of the player who has been moved to a different team.
+  - `playerObj: Player`: The Player object that has just been created.
 
-- `teamId: int`
+  <u>**Return value:**</u> void.
+</details>
 
-   Id of the player's new team.
+* <details>
+  <summary><u>GamePauseChange(isPaused: boolean, byId: int): void</u></summary>
 
-- `byId: int`
+  The game has just been paused or resumed.
 
-   Id of the player who has triggered this event.
+  <u>**Parameters:**</u>
 
-### 4.8. `StadiumChange(stadium: Stadium, byId: int)`
+  - `isPaused: boolean`: Whether the game has been paused or not.
+  - `byId: int`: Id of the player who has triggered this event.
 
-The room's current stadium has just been changed.
+  <u>**Return value:**</u> void.
+</details>
 
-**Parameters:**
+* <details>
+  <summary><u>PlayerChat(id: int, message: string): void</u></summary>
 
-- `stadium: Stadium`
+  A chat message has been received.
 
-   The room's new Stadium object.
+  <u>**Parameters:**</u>
 
-- `byId: int`
+  - `id: int`: Id of the player who has sent the chat message.
+  - `message: string`: The chat message.
 
-   Id of the player who has triggered this event.
+  <u>**Return value:**</u> void.
+</details>
 
-### 4.9. `TeamsLockChange(value: boolean, byId: int)`
+* <details>
+  <summary><u>PlayerInputChange(id: int, value: int): void</u></summary>
 
-The current room's teams have just been locked/unlocked.
+  A player's input has just been changed.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `value: boolean`
+  - `id: int`: Id of the player whose input has been changed.
+  - `value: int`: The new input value of the player.
 
-   The room's new teams lock value.
+  <u>**Return value:**</u> void.
+</details>
 
-- `byId: int`
+* <details>
+  <summary><u>PlayerChatIndicatorChange(id: int, value: boolean): void</u></summary>
 
-   Id of the player who has triggered this event.
+  A player has just activated or deactivated his/her chat indicator.
 
-### 4.10. `PlayerObjectCreated(playerObj: Player)`
+  <u>**Parameters:**</u>
 
-A player object has just been created. This callback can be used to define custom 
+  - `id: int`: Id of the player whose chat indicator has been activated/deactivated.
+  - `value: boolean`: Whether the chat indicator has been activated or not.
 
-**Parameters:**
+  <u>**Return value:**</u> void.
+</details>
 
-- `playerObj: Player`
+* <details>
+  <summary><u>PlayerLeave(playerObj: Player, reason: string | null, isBanned: boolean, byId: int): void</u></summary>
 
-   The new Player object that has just been created.
+  A player has just left the room.
 
-### 4.11. `PlayerJoin(playerObj: Player)`
+  <u>**Parameters:**</u>
 
-A player has just joined the room.
+  - `playerObj: Player`: The player who has left the room.
+  - `reason: string | null`: The reason of leaving the room. If `null`, the player has left by himself/herself.
+  - `isBanned: boolean`: Whether the player has been banned or not. If `reason` is `null`, this value is ignored.
+  - `byId: int`: Id of the player who has kicked/banned the player. If `reason` is `null`, this value is ignored.
 
-**Parameters:**
+  <u>**Return value:**</u> void.
+</details>
 
-- `playerObj: Player`
+* <details>
+  <summary><u>TeamColorsChange(teamId: int, value: TeamColors, byId: int): void</u></summary>
 
-   The Player object that has just been created.
+  A player has just left the room.
 
-### 4.12. `GamePauseChange(isPaused: boolean, byId: int)`
+  <u>**Parameters:**</u>
 
-The game has just been paused or resumed.
+  - `teamId: int`: The team whose colors have been changed.
+  - `value: TeamColors`: The new team colors value.
+  - `byId: int`: Id of the player who has changed the team colors.
 
-**Parameters:**
+  <u>**Return value:**</u> void.
+</details>
 
-- `isPaused: boolean`
+* <details>
+  <summary><u>KickRateLimitChange(min: int, rate: int, burst: int, byId: int): void</u></summary>
 
-   Whether the game has been paused or not.
+  The room's kick rate limit has just been changed.
 
-- `byId: int`
+  <u>**Parameters:**</u>
 
-   Id of the player who has triggered this event.
+  - `min: int`: The new `min` part of kick rate limit.
+  - `rate: int`: The new `rate` part of kick rate limit.
+  - `burst: int`: The new `burst` part of kick rate limit.
+  - `byId: int`: Id of the player who has changed the kick rate limit.
 
-### 4.13. `PlayerChat(id: int, message: string)`
+  <u>**Return value:**</u> void.
+</details>
 
-A chat message has been received.
+* <details>
+  <summary><u>GameStart(byId: int): void</u></summary>
 
-**Parameters:**
+  The game has just been started.
 
-- `id: int`
+  <u>**Parameters:**</u>
 
-   Id of the player who has sent the chat message.
+  - `byId: int`: Id of the player who has started the game.
 
-- `message: string`
+  <u>**Return value:**</u> void.
+</details>
 
-   The chat message.
+* <details>
+  <summary><u>GameStop(byId: int): void</u></summary>
 
-### 4.14. `PlayerInputChange(id: int, value: int)`
+  The game has just been stopped.
 
-A player's input has just been changed.
+  <u>**Parameters:**</u>
 
-**Parameters:**
+  - `byId: int`: Id of the player who has stopped the game.
 
-- `id: int`
-
-   Id of the player whose input has been changed.
-
-- `value: int`
-
-   The new input value of the player.
-
-### 4.15. `PlayerChatIndicatorChange(id: int, value: boolean)`
-
-A player has just activated or deactivated his/her chat indicator.
-
-**Parameters:**
-
-- `id: int`
-
-   Id of the player whose chat indicator has been activated/deactivated.
-
-- `value: boolean`
-
-   Whether the chat indicator has been activated or not.
-
-### 4.16. `PlayerLeave(playerObj: Player, reason: string | null, isBanned: boolean, byId: int)`
-
-A player has just left the room.
-
-**Parameters:**
-
-- `playerObj: Player`
-
-   The player who has left the room.
-
-- `reason: string | null`
-
-   The reason of leaving the room. If `null`, the player has left by himself/herself.
-
-- `isBanned: boolean`
-
-   Whether the player has been banned or not. If `reason` is `null`, this value is ignored.
-
-- `byId: int`
-
-   Id of the player who has kicked/banned the player. If `reason` is `null`, this value is ignored.
-
-### 4.17. `TeamColorsChange(teamId: int, value: TeamColors, byId: int)`
-
-A player has just left the room.
-
-**Parameters:**
-
-- `teamId: int`
-
-   The team whose colors have been changed.
-
-- `value: TeamColors`
-
-   The new team colors value.
-
-- `byId: int`
-
-   Id of the player who has changed the team colors.
-
-### 4.18. `KickRateLimitChange(min: int, rate: int, burst: int, byId: int)`
-
-The room's kick rate limit has just been changed.
-
-**Parameters:**
-
-- `min: int`
-
-   The new `min` part of kick rate limit.
-
-- `rate: int`
-
-   The new `rate` part of kick rate limit.
-
-- `burst: int`
-
-   The new `burst` part of kick rate limit.
-
-- `byId: int`
-
-   Id of the player who has changed the kick rate limit.
-
-### 4.19. `GameStart(byId: int)`
-
-The game has just been started.
-
-**Parameters:**
-
-- `byId: int`
-
-   Id of the player who has started the game.
-
-### 4.20. `GameStop(byId: int)`
-
-The game has just been stopped.
-
-**Parameters:**
-
-- `byId: int`
-
-   Id of the player who has stopped the game.
+  <u>**Return value:**</u> void.
+</details>
 
 ## 5. Modifier Callbacks
 
 Beware that these callbacks do not exist in Renderer objects, but they do in all RoomConfig and Plugin objects.
 
-### 5.1. `[modifiedName, modifiedFlag, modifiedAvatar] = modifyPlayerData(playerId: int, name: string, flag: string, avatar: string, conn: string, auth: string)`
+* <details>
+  <summary><u>modifyPlayerData(playerId: int, name: string, flag: string, avatar: string, conn: string, auth: string): [modifiedName: string, modifiedFlag: string, modifiedAvatar: string] | null</u></summary>
 
-If defined, modifies the player's properties just before the player has joined the room.
+  If defined, modifies the player's properties just before the player has joined the room.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `playerId: int`
+  - `playerId: int`: Id of the new player who is about to join the room.
+  - `name: int`: Name of the new player who is about to join the room.
+  - `flag: string`: Country code of the new player who is about to join the room.
+  - `avatar: string`: Avatar of the new player who is about to join the room.
+  - `conn: string`: Connection string of the new player who is about to join the room.
+  - `auth: string`: Auth string of the new player who is about to join the room.
 
-   Id of the new player who is about to join the room.
+  <u>**Return value:**</u>
 
-- `name: int`
+  - `null`: Blocks the player from joining the room.
+  - `[modifiedName: string, modifiedFlag: string, modifiedAvatar: string]`: Modifies the name, flag and avatar values.
 
-   Name of the new player who is about to join the room.
+  <u>**Example:**</u>
 
-- `flag: string`
+  ```js
+  this.modifyPlayerData = function(playerId, name, flag, avatar, conn, auth){
+    if (name=="abc")
+      return null;  // block anyone trying to join the room with name "abc", before he can join the room.
+    return [
+      "[" + playerId + "] " + name, // prefix everyone's name with [playerId]
+      "tr", // set everyone's flag to tr
+      avatar // do not change avatars
+    ];
+  };
+  ```
+</details>
 
-   Country code of the new player who is about to join the room.
+* <details>
+  <summary><u>modifyPlayerPing(playerId: int, ping: int): int</u></summary>
 
-- `avatar: string`
+  If defined, runs for all players except host in a host room. Modifies the `ping` value of the player whose id is `playerId`. 
 
-   Avatar of the new player who is about to join the room.
+  **NOTE:**
 
-- `conn: string`
+  Host player's ping will not change using this callback. In order to change host player's ping, you need to modify `room.hostPing` value directly.
 
-   Connection string of the new player who is about to join the room.
+  <u>**Parameters:**</u>
 
-- `auth: string`
+  - `playerId: int`: Id of the current player.
+  - `ping: int`: Current ping value of the current player.
 
-   Auth string of the new player who is about to join the room.
+  <u>**Return value:**</u> The new ping value of the current player.
 
-**Expected return values:**
+  <u>**Example:**</u>
 
-- `return null`:
+  ```js
+  this.modifyPlayerPing = function(playerId, ping){
+    return 100000 + ping*ping*ping; // set everybody(except host)'s ping to 100000 + its original value cubed.
+  };
+  ```
+</details>
 
-   Blocks the player from joining the room.
+* <details>
+  <summary><u>modifyClientPing(ping: int): int</u></summary>
 
-- `return [modifiedName: string, modifiedFlag: string, modifiedAvatar: string]`: 
+  If defined, runs only for the current player in a client room and modifies its `ping` value.
 
-   Modifies the name, flag and avatar values.
+  <u>**Parameters:**</u>
 
-**Example usage:**
+  - `ping: int`: Current ping value of the current player.
 
-```js
-this.modifyPlayerData = function(playerId, name, flag, avatar, conn, auth){
-  if (name=="abc")
-    return null;  // block anyone trying to join the room with name "abc", before he can join the room.
-  return [
-    "[" + playerId + "] " + name, // prefix everyone's name with [playerId]
-    "tr", // set everyone's flag to tr
-    avatar // do not change avatars
-  ];
-};
-```
+  <u>**Return value:**</u> The new ping value of the current player.
 
-### 5.2. `newPing = modifyPlayerPing(playerId: int, ping: int)`
+  <u>**Example:**</u>
 
-If defined, runs for all players except host in a host room. Modifies the `ping` value of the player whose id is `playerId`. 
+  ```js
+  this.modifyClientPing = function(ping){
+    return 100000 + ping*ping*ping; // set your ping to 100000 + its original value cubed;
+  };
+  ```
+</details>
 
-**NOTE:**
+* <details>
+  <summary><u>modifyFrameNo(frameNo: int): int</u></summary>
 
-Host player's ping will not change using this callback. In order to change host player's ping, you need to modify `room.hostPing` value directly.
+  If defined, expects us to return the physics engine's new current `frameNo` value, which tells the physics engine that it is currently on a different frame than expected, which causes your player to look laggy to your opponents, especially on extrapolated clients.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `playerId: int`
+  - `frameNo: int`: Current frameNo value of the physics engine.
 
-   Id of the current player.
+  <u>**Return value:**</u> The new frameNo value of the physics engine.
 
-- `ping: int`
+  <u>**Example:**</u> (This is also known as the "opMode" cheat)
 
-   Current ping value of the current player.
+  ```js
+  this.modifyFrameNo = function(frameNo){
+    return frameNo - 3; // This tells the physics engine that it is 3 frames behind the actual reference frame.
+  };
+  ```
+</details>
 
-**Expected return values:**
+* <details>
+  <summary><u>onOperationReceived(type: int, msg: object, globalFrameNo: int, clientFrameNo: int): boolean</u></summary>
 
-- `return newPing: int`:
+  If defined, runs for each message received from all clients in a host room.
 
-   Sets the ping of the current player to `newPing`.
+  <u>**Parameters:**</u>
 
-**Example usage:**
+  - `type: int`: Type of the received message. We have to look it up in the global `OperationType` object to understand what type of message it actually is.
+  - `msg: object`: The original message object. We can directly modify all contents of this object here as we wish.
+  - `globalFrameNo: int`: The global frame no that host's physics engine is at, at the time that the message is received.
+  - `clientFrameNo: int`: The frame no that this client's physics engine is at, at the time that the message is received.
 
-```js
-this.modifyPlayerPing = function(playerId, ping){
-  return 100000 + ping*ping*ping; // set everybody(except host)'s ping to 100000 + its original value cubed.
-};
-```
-
-### 5.3. `newPing = modifyClientPing(ping: int)`
-
-If defined, runs only for the current player in a client room and modifies its `ping` value.
-
-**Parameters:**
-
-- `ping: int`
-
-   Current ping value of the current player.
-
-**Expected return values:**
-
-- `return newPing: int`:
-
-   Sets the ping of the current player to `newPing`.
-
-Example usage: 
-
-```js
-this.modifyClientPing = function(ping){
-  return 100000 + ping*ping*ping; // set your ping to 100000 + its original value cubed;
-};
-```
-
-### 5.4. `newFrameNo = modifyFrameNo(frameNo: int)`
-
-If defined, expects us to return the physics engine's new current `frameNo` value, which tells the physics engine that it is currently on a different frame than expected, which causes your player to look laggy to your opponents, especially on extrapolated clients.
-
-**Parameters:**
-
-- `frameNo: int`
-
-   Current frameNo value of the physics engine.
-
-**Expected return values:**
-
-- `return newFrameNo: int`:
-
-   Sets the frameNo of the physics engine to `newFrameNo`.
-
-Example usage: (This is also known as the "opMode" cheat)
-
-```js
-this.modifyFrameNo = function(frameNo){
-  return frameNo - 3; // This tells the physics engine that it is 3 frames behind the actual reference frame.
-};
-```
-
-### 5.5. `acceptEvent = onOperationReceived(type: int, msg: object, globalFrameNo: int, clientFrameNo: int)`
-
-If defined, runs for each message received from all clients in a host room.
-
-**Parameters:**
-
-- `type: int`
-
-   Type of the received message. We have to look it up in the global `OperationType` object to understand what type of message it actually is.
-
-- `msg: object`
-
-   The original message object. We can directly modify all contents of this object here as we wish.
-
-- `globalFrameNo: int`
-
-   The global frame no that host's physics engine is at, at the time that the message is received.
-
-- `clientFrameNo: int`
-
-   The frame no that this client's physics engine is at, at the time that the message is received.
-
-**Expected return values:**
+  <u>**Return value:**</u>
 
   - `true`: accept event.
-
   - `false`: block message from being processed. 
-
   - `throw exception`: break the connection of the sender of this message.
 
-Example usage:
+  <u>**Example:**</u>
 
-```js
-this.onOperationReceived = function(type, msg, globalFrameNo, clientFrameNo, customData){
-  switch (type){
-    case OperationType.KickBanPlayer: { // if someone is leaving or being kicked/banned by someone else
-      var reason = msg.reason; // get the reason. this is null if the player is leaving by himself/herself.
-      if (reason!=null && playerId!=0) // if any player sends a kick/ban event message other than room host
-        return false; // block the event message
-      break;
+  ```js
+  this.onOperationReceived = function(type, msg, globalFrameNo, clientFrameNo, customData){
+    switch (type){
+      case OperationType.KickBanPlayer: { // if someone is leaving or being kicked/banned by someone else
+        var reason = msg.reason; // get the reason. this is null if the player is leaving by himself/herself.
+        if (reason!=null && playerId!=0) // if any player sends a kick/ban event message other than room host
+          return false; // block the event message
+        break;
+      }
     }
-  }
-  return true;
-};
-```
+    return true;
+  };
+  ```
+</details>
 
 ## 6. Custom Events
 
 These events will only work on host or client rooms that are using this API. The other players will still be able to play the game normally unless these events trigger an important physical change. Synchronization issues might arise in such cases, and the solution to these issues is to create your own Haxball website with this API and invite people there.
 
-### 6.1. `CustomEvent(type: int, data: object, byId: int)`
+* <details>
+  <summary><u>CustomEvent(type: int, data: object, byId: int): void</u></summary>
 
-A custom event has just been triggered.
+  A custom event has just been triggered.
 
-**Parameters:**
+  <u>**Parameters:**</u>
 
-- `type: int`
+  - `type: int`: Any integer value to hold the type of the custom event.
+  - `data: object`: Any JSON object to store the properties of the custom event. This object is converted to a string and sent/received by Haxball's original event mechanism.
+  - `byId: int`: Id of the player who has triggered this custom event.
 
-   Any integer value to hold the type of the custom event.
-
-- `data: object`
-
-   Any JSON object to store the properties of the custom event. This object is converted to a string and sent/received by Haxball's original event mechanism.
-
-- `byId: int`
-
-   Id of the player who has triggered this custom event.
+  <u>**Return value:**</u> void.
+</details>

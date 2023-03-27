@@ -4,240 +4,429 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 
 ## 1. Properties
 
-### 1.1. `state: RoomState` 
-
-An object containing all information about the current room state. Note that this object also has all of the functions explained below in section: `sandbox mode functions`. (It only has `copy()` instead of `takeSnapshot()`.)
-
-### 1.2. `gameState: GameState | null`
-
-The original object that holds the game state information. Returns null if game is not active.
-
-### 1.3. `currentPlayerId: int` 
-
-This is a read-only property that always returns 0. It is only added for compatibility with renderers. (And it is only used in the initialization code of renderers.)
+- `state: RoomState`: An object containing all information about the current room state. Note that this object also has all of the functions explained below in section: `sandbox mode functions`. (It only has `copy()` instead of `takeSnapshot()`.)
+- `gameState: GameState | null`: The original object that holds the game state information. Returns null if game is not active.
+- `currentPlayerId: int` : This is a read-only property that always returns 0. It is only added for compatibility with renderers. (And it is only used in the initialization code of renderers.)
 
 ## 2. Functions
 
-### 2.1. `setSimulationSpeed(coefficient: number)`
+* <details>
+  <summary><u>setSimulationSpeed(coefficient: number): void</u></summary>
+  
+  Changes the speed of the simulation. 
 
-Changes the speed of the simulation. 
+  <u>**Parameters:**</u> 
 
-#### 2.1.1. `coefficient: number`
-Must be a real number >=0.
-  - `coefficient` = 0 : stop simulation.
-  - 0 < `coefficient` < 1 : slow-motion simulation.
-  - `coefficient` = 1 : normal speed simulation.
-  - `coefficient` > 1 : fast-motion simulation.
+  - `coefficient: number`: The desired speed coefficient. Must be a real number >=0. Meaning of possible value ranges is as follows:
+    - value = 0 : stop simulation.
+    - 0 < value < 1 : slow-motion simulation.
+    - value = 1 : normal speed simulation.
+    - value > 1 : fast-motion simulation.
 
-### 2.2. `runSteps(count: int)`
+  <u>**Return value:**</u> void.
+</details>
 
-Runs the simulation `count` steps. Simulation should be stopped for this function to work as expected.
+* <details>
+  <summary><u>runSteps(count: int): void</u></summary>
 
-#### 2.2.1. `count: int`
+  Runs the simulation `count` steps. Simulation should be stopped for this function to work as expected.
 
-### 2.3. `takeSnapshot(): RoomStateSnapshot`
+  <u>**Parameters:**</u>
 
-Returns a complete snapshot of the current room state.
+  - `count: int`: Number of steps to run the simulation.
 
-### 2.4. `useSnapshot(newRoomState: RoomStateSnapshot)`
+  <u>**Return value:**</u> void.
+</details>
 
-Sets the current room state reference to `newRoomState`. 
+* <details>
+  <summary><u>takeSnapshot(): RoomState</u></summary>
 
-#### 2.4.1. `newRoomState: RoomStateSnapshot`
+  Returns a complete snapshot of the current room state.
 
-Should be created by `takeSnapshot()` first.
+  <u>**Return value:**</u> void.
+</details>
 
-### 2.5. `playerJoin(id: int, name: string, flag: string, avatar: string, conn: string, auth: string)`
+* <details>
+  <summary><u>useSnapshot(newRoomState: RoomState): void</u></summary>
 
-Adds a new player with properties(`id`, `name`, `flag`, `avatar`, `conn`, `auth`) to the room.
+  Generates a copy of the given RoomState and sets the current room state reference to the generated RoomState. 
 
-#### 2.5.1. `id: int`
-#### 2.5.2. `name: string`
-#### 2.5.3. `flag: string`
-#### 2.5.4. `avatar: string`
-#### 2.5.5. `conn: string`
-#### 2.5.6. `auth: string`
+  <u>**Parameters:**</u>
 
-### 2.6. `playerLeave(playerId: int)`
+  - `newRoomState: RoomState`: The RoomState to use. Should be created by `takeSnapshot()` first.
 
-Removes player(`playerId`) from the room.
+  <u>**Return value:**</u> void.
+</details>
 
-#### 2.6.1. `playerId: int`
+* <details>
+  <summary><u>playerJoin(id: int, name: string, flag: string, avatar: string, conn: string, auth: string): void</u></summary>
 
-### 2.7. `playerInput(input: int, byId: int)`
+  Adds a new player to the room.
 
-Sets the input of player(`byId`) to `input`.
+  <u>**Parameters:**</u>
 
-#### 2.7.1. `input: int`
-#### 2.7.2. `byId: int`
+  - `id: int`: Id of the new player.
+  - `name: string`: Name of the new player.
+  - `flag: string`: Flag of the new player.
+  - `avatar: string`: Avatar of the new player.
+  - `conn: string`: Connection string of the new player.
+  - `auth: string`: Auth of the new player.
 
-### 2.9. `playerChat(msg: string, byId: int)`
+  <u>**Return value:**</u> void.
+</details>
 
-Writes chat message(`msg`) as player(`byId`).
+* <details>
+  <summary><u>playerLeave(playerId: int): void</u></summary>
 
-#### 2.8.1. `msg: string`
-#### 2.8.2. `byId: int`
+  Removes a player from the room.
 
-### 2.9. `setKeyState(state: int)`
+  <u>**Parameters:**</u>
 
-Set current key state to `state`. (added for compatibility with normal rooms.)
+  - `playerId: int`: Id of the player to be removed.
 
-#### 2.9.1. `state: int`
+  <u>**Return value:**</u> void.
+</details>
 
-### 2.10. `setPlayerChatIndicator(value: int, byId: int)`
+* <details>
+  <summary><u>playerInput(input: int, byId: int): void</u></summary>
 
-Sets the chat indicator status of player(`byId`) to `value`.
+  Sets the current key state of a player.
 
-#### 2.10.1. `value: int`
-#### 2.10.2. `byId: int`
+  <u>**Parameters:**</u>
 
-### 2.11. `setPlayerAvatar(value: string, byId: int)`
+  - `input: int`: The desired key state of the player.
+  - `byId: int`: Id of the player whose key state is being set.
 
-Sets the avatar of player(`byId`) to `value`.
+  <u>**Return value:**</u> void.
+</details>
 
-#### 2.11.1. `value: string`
-#### 2.11.2. `byId: int`
+* <details>
+  <summary><u>playerChat(msg: string, byId: int): void</u></summary>
 
-### 2.12. `setCurrentStadium(value: Stadium, byId: int, onError: Function)`
+  Sends a chat message as a player.
 
-Creates and applies a fake event by player(`byId`) to set the current stadium to `stadium`.
+  <u>**Parameters:**</u>
 
-#### 2.12.1. `value: Stadium`
-#### 2.12.2. `byId: int`
-#### 2.12.3. `onError: Function`
+  - `msg: string`: The chat message to be sent.
+  - `byId: int`: Id of the player who sent this message.
 
-### 2.13. `sendAnnouncement(msg: string, color: int=-1, style: int=0, sound: int=1, targetId: int, byId: int)`
+  <u>**Return value:**</u> void.
+</details>
 
-Sends an announcement message(`msg`) to player(`targetId`) with properties(`color`, `style`, `sound`); or sends to everyone if `targetId` is `null`. `byId` must be `0`.
+* <details>
+  <summary><u>setKeyState(state: int): void</u></summary>
 
-#### 2.13.1. `msg: string`
-#### 2.13.2. `color: int=-1`
-#### 2.13.3. `style: int=0`
-#### 2.13.4. `sound: int=1`
-#### 2.13.5. `targetId: int`
-#### 2.13.6. `byId: int`
+  Sets the current player's key state. (added for compatibility with normal rooms.)
 
-### 2.14. `startGame(byId: int)`
+  <u>**Parameters:**</u>
 
-creates and applies a fake event by player(`byId`) to start the game.
+  - `state: int`: The desired key state.
 
-#### 2.14.1. `byId: int`
+  <u>**Return value:**</u> void.
+</details>
 
-### 2.15. `stopGame(byId: int)`
+* <details>
+  <summary><u>setPlayerChatIndicator(value: int, byId: int): void</u></summary>
 
-creates and applies a fake event by player(`byId`) to stop the game.
+  Sets the chat indicator status of a player.
 
-#### 2.15.1. `byId: int`
+  <u>**Parameters:**</u>
 
-### 2.16. `setGamePaused(value: boolean, byId: int)`
+  - `value: int`: The desired chat indicator status.
+  - `byId: int`: Id of the player whose chat indicator status is being set.
 
-creates and applies a fake event by player(`byId`) to set the game's paused state to `value`.
+  <u>**Return value:**</u> void.
+</details>
 
-#### 2.16.1. `value: boolean`
-#### 2.16.2. `byId: int`
+* <details>
+  <summary><u>setPlayerAvatar(value: string, byId: int): void</u></summary>
 
-### 2.17. `setScoreLimit(value: int, byId: int)`
+  Sets the avatar of a player.
 
-creates and applies a fake event by player(`byId`) to set the game's score limit to `value`.
+  <u>**Parameters:**</u>
 
-#### 2.17.1. `value: int`
-#### 2.17.2. `byId: int`
+  - `value: string`: The desired avatar value.
+  - `byId: int`: Id of the player whose avatar is being set.
 
-### 2.18. `setTimeLimit(value: int, byId: int)`
+  <u>**Return value:**</u> void.
+</details>
 
-creates and applies a fake event by player(`byId`) to set the game's time limit to `value`.
+* <details>
+  <summary><u>setCurrentStadium(value: Stadium, byId: int, onError: Function): void</u></summary>
 
-#### 2.18.1. `value: int`
-#### 2.18.2. `byId: int`
+  Sets the current stadium using a fake identity.
 
-### 2.19. `setTeamsLock(value: int, byId: int)`
+  <u>**Parameters:**</u>
 
-creates and applies a fake event by player(`byId`) to set the game's teams lock state to `value`.
+  - `value: Stadium`: The desired stadium value.
+  - `byId: int`: The fake id of the player who changed this stadium.
+  - `onError: Function`: An error callback.
 
-#### 2.19.1. `value: int`
-#### 2.19.2. `byId: int`
+  <u>**Return value:**</u> void.
+</details>
 
-### 2.20. `autoTeams(byId: int)`
+* <details>
+  <summary><u>sendAnnouncement(msg: string, color: int=-1, style: int=0, sound: int=1, targetId: int | null, byId: int=0): void</u></summary>
 
-creates and applies a fake event by player(`byId`) to remove last 2 players from spectators and add them to teams.
+  Sends an announcement message to a player.
 
-#### 2.20.1. `byId: int`
+  <u>**Parameters:**</u>
 
-### 2.21. `setPlayerTeam(playerId: int, teamId: int, byId: int)`
+  - `msg: string`: Contents of the announcement message.
+  - `color: int=-1`: Color of the announcement message.
+  - `style: int=0`: Style of the announcement message.
+  - `sound: int=1`: Sound of the announcement message.
+  - `targetId: int | null`: Id of the player who will receive this announcement.
+    - If this value is `null`, the announcement is sent to everyone.
+  - `byId: int`: This value must always be 0.
 
-creates and applies a fake event by player(`byId`) to set player(`playerId`)'s team to team(`teamId`).
+  <u>**Return value:**</u> void.
+</details>
 
-#### 2.21.1. `playerId: int`
-#### 2.21.2. `teamId: int`
-#### 2.21.3. `byId: int`
+* <details>
+  <summary><u>startGame(byId: int): void</u></summary>
 
-### 2.22. `setKickRateLimit(min: int, rate: int, burst: int, byId: int)`
+  Starts the game using a fake identity.
 
-creates and applies a fake event by player(`byId`) to set the room's kick rate limit.
+  <u>**Parameters:**</u>
 
-#### 2.22.1. `min: int`
-#### 2.22.2. `rate: int`
-#### 2.22.3. `burst: int`
-#### 2.22.4. `byId: int`
+  - `byId: int`: Id of the player who started the game.
 
-### 2.23. `setTeamColors(teamId: int, angle: int, colors: Array<int>, byId: int)`
+  <u>**Return value:**</u> void.
+</details>
 
-creates and applies a fake event by player(`byId`) to set the team colors for team(`teamId`). `teamId`: `1`(red) | `2`(blue), `angle`: `integer`, `colors`: maximum 4 parseable(hex-rgb) color parameters.
+* <details>
+  <summary><u>stopGame(byId: int): void</u></summary>
 
-#### 2.23.1. `teamId: int`
-#### 2.23.2. `angle: int`
-#### 2.23.3. `colors: Array<int>`
-#### 2.23.4. `byId: int`
+  Stops the game using a fake identity.
 
-### 2.24. `setPlayerAdmin(playerId: int, value: boolean, byId: int)`
+  <u>**Parameters:**</u>
 
-creates and applies a fake event by player(`byId`) to set player(`playerId`)'s admin status to `isAdmin`.
+  - `byId: int`: Id of the player who stopped the game.
 
-#### 2.24.1. `playerId: int`
-#### 2.24.2. `value: boolean`
-#### 2.24.3. `byId: int`
+  <u>**Return value:**</u> void.
+</details>
 
-### 2.25. `kickPlayer(playerId: int, reason: string, ban: boolean, byId: int)`
+* <details>
+  <summary><u>setGamePaused(value: boolean, byId: int): void</u></summary>
 
-creates and applies a fake event by player(`byId`) to kick/ban a player(`playerId`) with reason(`reason`).
+  Pauses/resumes the game using a fake identity.
 
-`
-#### 2.25.1. `playerId: int`
-#### 2.25.2. `reason: string`
-#### 2.25.3. `ban: boolean`
-#### 2.25.4. `byId: int`
+  <u>**Parameters:**</u>
 
-### 2.26. `setPlayerSync(value: boolean, byId: int)`
+  - `value: boolean`: The desired pausedness value of the game.
+    - `true`: Pauses the game, if it is not already paused.
+    - `false`: Resumes the game, if it is not already resumed.
+  - `byId: int`: Id of the player who paused/resumed the game.
 
-set the sync of player(`byId`) to `value`.
+  <u>**Return value:**</u> void.
+</details>
 
-#### 2.26.1. `value: boolean`
-#### 2.26.2. `byId: int`
+* <details>
+  <summary><u>setScoreLimit(value: int, byId: int): void</u></summary>
 
-### 2.27. `sendPingData(valueFunc: Array<int>, byId: int)`
+  Sets the game's score limit using a fake identity.
 
-creates and applies a fake event by player(`byId`) to change all ping values with `valueFunc`. `byId` must be `0`.
+  <u>**Parameters:**</u>
 
-#### 2.27.1. `valueFunc: Array<int>`
-#### 2.27.2. `byId: int`
+  - `value: int`: The desired score limit of the game.
+  - `byId: int`: Id of the player who set the game's score limit.
 
-### 2.28. `setDiscProperties(discId: int, type: int, data: Array, byId: int)`
+  <u>**Return value:**</u> void.
+</details>
 
-creates and applies a fake event by player(`byId`) to set disc(`discId`) properties to `data`. `byId` must be `0`.
+* <details>
+  <summary><u>setTimeLimit(value: int, byId: int): void</u></summary>
 
-#### 2.28.1. `discId: int`
-#### 2.28.2. `type: int`
-#### 2.28.3. `data: Array`
-#### 2.28.4. `byId: int`
+  Sets the game's time limit using a fake identity.
 
-### 2.29. `sendCustomEvent(type: int, data: object, byId: int)`
+  <u>**Parameters:**</u>
 
-creates and applies a fake custom event with properties(`type`, `data`) by player(`byId`).
+  - `value: int`: The desired time limit of the game.
+  - `byId: int`: Id of the player who set the game's time limit.
 
-#### 2.29.1. `type: int`
-#### 2.29.2. `data: object`
-#### 2.29.3. `byId: int`
+  <u>**Return value:**</u> void.
+</details>
 
-### 2.30. `destroy()`
+* <details>
+  <summary><u>setTeamsLock(value: int, byId: int): void</u></summary>
 
-Frees the resources that are used by this object.
+  Locks/unlocks the teams using a fake identity.
+
+  <u>**Parameters:**</u>
+
+  - `value: int`: The desired teams lock value of the game.
+  - `byId: int`: Id of the player who set the game's teams lock value.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>autoTeams(byId: int): void</u></summary>
+
+  Removes the last 2 players from spectators and adds them to opposite teams in order using a fake identity.
+
+  <u>**Parameters:**</u>
+
+  - `byId: int`: Id of the player who changed the teams of these players.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>setPlayerTeam(playerId: int, teamId: int, byId: int): void</u></summary>
+
+  Moves a player to a team using a fake identity.
+
+  <u>**Parameters:**</u>
+
+  - `playerId: int`: Id of the player whose team is desired to be changed.
+  - `teamId: int`: Id of the desired team.
+  - `byId: int`: Id of the player who changed the team of this player.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>setKickRateLimit(min: int, rate: int, burst: int, byId: int): void</u></summary>
+
+  Sets the room's kick rate limit using a fake identity.
+
+  <u>**Parameters:**</u>
+
+  - `min: int`: The desired min value of kick rate limit.
+  - `rate: int`: The desired rate value of kick rate limit.
+  - `burst: int`: The desired burst value of kick rate limit.
+  - `byId: int`: Id of the player who set the kick rate limit of the room.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>setTeamColors(teamId: int, angle: int, colors: int[], byId: int): void</u></summary>
+
+  Sets the colors of a team using a fake identity.
+
+  <u>**Parameters:**</u>
+
+  - `teamId: int`: Id of the team whose colors are desired to be changed.
+    - `1`: red.
+    - `2`: blue.
+  - `angle: int`: The angle of stripes. (in degrees)
+  - `colors: int[]`: Minimum 2, maximum 4 parseable(hex-rgb) color strings.
+  - `byId: int`: Id of the player who set the colors of the team.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>setPlayerAdmin(playerId: int, value: boolean, byId: int): void</u></summary>
+
+  Gives/takes away the admin status of a player using a fake identity.
+
+  <u>**Parameters:**</u>
+
+  - `playerId: int`: Id of the player whose admin status is being set.
+  - `value: boolean`: The desired admin status of the player.
+    - `true`: Give admin rights to the player.
+    - `false`: Take away admin rights from the player.
+  - `byId: int`: Id of the player who set the admin status of the player.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>kickPlayer(playerId: int, reason: string | null, ban: boolean, byId: int): void</u></summary>
+
+  Kicks/bans a player using a fake identity.
+
+  <u>**Parameters:**</u>
+
+  - `playerId: int`: Id of the desired player to be kicked/banned.
+  - `reason: string | null`: Reason of kicking/banning.
+    - If `null`, this event is interpreted as the player leaving by himself/herself.
+  - `ban: boolean`: Whether this is a banning event or not.
+  - `byId: int`: Id of the player who kicked/banned the player.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>setPlayerSync(value: boolean, byId: int): void</u></summary>
+
+  Set the synchronization status of a player.
+
+  <u>**Parameters:**</u>
+
+  - `value: boolean`: The desired synchronization status.
+  - `byId: int`: Id of the player whose synchronization status is being set.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>sendPingData(valueFunc: int[], byId: int): void</u></summary>
+
+  Sets the ping values of all players.
+
+  <u>**Parameters:**</u>
+
+  - `valueFunc: int[]`: The desired ping values for all players.
+  - `byId: int`: This value must always be 0.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>setDiscProperties(discId: int, type: int, data: object, byId: int): void</u></summary>
+
+  Sets the properties of a disc.
+
+  <u>**Parameters:**</u>
+
+  - `discId: int`: Id of the object whose properties are desired to be set.
+  - `type: int`: The type of this operation.
+    - `0`: discId is actually the id of a disc.
+    - `1`: discId is actually the id of a player.
+  - `properties: object`: The desired properties to set. This will not change the omitted keys of the disc. `properties` has the following structure:
+    - `x: number | null`: The desired x coordinate of the disc.
+    - `y: number | null`: The desired y coordinate of the disc.
+    - `xspeed: number | null`: The desired x component of the speed of the disc.
+    - `yspeed: number | null`: The desired y component of the speed of the disc.
+    - `xgravity: number | null`: The desired x component of the gravity of the disc.
+    - `ygravity: number | null`: The desired y component of the gravity of the disc.
+    - `radius: number | null`: The desired radius of the disc.
+    - `bCoeff: number | null`: The desired bouncing coefficient of the disc.
+    - `invMass: number | null`: The desired inverse mass of the disc.
+    - `damping: number | null`: The desired damping of the disc.
+    - `color: int | null`: The desired color of the disc.
+    - `cMask: int | null`: The desired collision mask of the disc.
+    - `cGroup: int | null`: The desired collision group of the disc.
+  - `byId: int`: This value must always be 0.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>sendCustomEvent(type: int, data: object, byId: int): void</u></summary>
+
+  Triggers a fake custom event using a fake identity.
+
+  <u>**Parameters:**</u>
+
+  - `type: int`: The type of the custom event.
+  - `data: object`: The data of the custom event.
+  - `byId: int`: Id of the player who triggered this custom event.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>destroy(): void</u></summary>
+
+  Frees the resources that are used by this object.
+
+  <u>**Parameters:**</u> None.
+
+  <u>**Return value:**</u> void.
+</details>

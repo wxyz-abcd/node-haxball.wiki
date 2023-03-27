@@ -1,65 +1,248 @@
-## Query
+# Query
 
-This object only has static functions designed to query map features. 
+This object only has static functions designed to query map features. Currently, the game should be active while using these functions. 
 
-#### Common Properties of all functions:
+* <details>
+  <summary><u>getVertexIndexAtMapCoord(roomState: RoomState, point: Point, threshold: number): int</u></summary>
 
-- Currently, the physics engine should be active while using these functions. They will (probably) not work while the game is stopped.
+  Finds the index of the first Vertex that is near enough to any given point.
 
-- The `roomState` object must come from inside a Room object. You can get it via either `room.state` (normal state) or `room.stateExt` (extrapolated state).
+  <u>**Parameters:**</u>
 
-- The `mapCoordinate` should be an object that has x, y coordinate values as keys. The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
 
-- The `threshold` value is a distance value. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  <u>**Return value:**</u> Index of the found Vertex, or `-1` if it is not found.
+</details>
 
-### `getVertexIndexAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): int`
+* <details>
+  <summary><u>getVertexAtMapCoord(roomState: RoomState, point: Point, threshold: number): Vertex</u></summary>
 
-Finds and returns the index of the first vertex that has a distance to `mapCoordinate` lower than `threshold`, or `-1` if it is not found.
+  Finds the first Vertex that is near enough to any given point.
 
-### `getVertexAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): Vertex`
+  <u>**Parameters:**</u>
 
-Finds the first vertex that has a distance to `mapCoordinate` lower than `threshold`, or `undefined` if it is not found.
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
 
-### `getSegmentIndexAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): int`
+  <u>**Return value:**</u> The found Vertex, or `undefined` if it is not found.
+</details>
 
-Finds the index of the first segment that has a distance to `mapCoordinate` lower than `threshold`, or `-1` if it is not found.
+* <details>
+  <summary><u>getSegmentIndexAtMapCoord(roomState: RoomState, point: Point, threshold: number): int</u></summary>
 
-### `getSegmentAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): Segment`
+  Finds the index of the first Segment that is near enough to any given point.
 
-Finds the first segment that has a distance to `mapCoordinate` lower than `threshold`, or `undefined` if it is not found.
+  <u>**Parameters:**</u>
 
-### `getGoalIndexAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): int`
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
 
-Finds the index of the first goal that has a distance to `mapCoordinate` lower than `threshold`, or `-1` if it is not found.
+  <u>**Return value:**</u> Index of the found Segment, or `-1` if it is not found.
+</details>
 
-### `getGoalAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): Goal`
+* <details>
+  <summary><u>getSegmentAtMapCoord(roomState: RoomState, point: Point, threshold: number): Segment</u></summary>
 
-Finds the first goal that has a distance to `mapCoordinate` lower than `threshold`, or `undefined` if it is not found.
+  Finds the first Segment that is near enough to any given point.
 
-### `getPlaneIndexAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): int`
+  <u>**Parameters:**</u>
 
-Finds the index of the first plane that has a distance to `mapCoordinate` lower than `threshold`, or `-1` if it is not found.
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
 
-### `getPlaneAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): Plane`
+  <u>**Return value:**</u> The found Segment, or `-1` if it is not found.
+</details>
 
-Finds the first plane that has a distance to `mapCoordinate` lower than `threshold`, or `undefined` if it is not found.
+* <details>
+  <summary><u>getGoalIndexAtMapCoord(roomState: RoomState, point: Point, threshold: number): int</u></summary>
 
-### `getJointIndexAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): int`
+  Finds the first Goal that is near enough to any given point.
 
-Finds the index of the first joint that has a distance to `mapCoordinate` lower than `threshold`, or `-1` if it is not found.
+  <u>**Parameters:**</u>
 
-### `getJointAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): Joint`
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
 
-Finds the first joint that has a distance to `mapCoordinate` lower than `threshold`, or `undefined` if it is not found.
+  <u>**Return value:**</u> The found Goal, or `undefined` if it is not found.
+</details>
 
-### `getDiscIndexAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}): int`
+* <details>
+  <summary><u>getGoalAtMapCoord(roomState: RoomState, point: Point, threshold: number): Goal</u></summary>
 
-Finds the index of the first disc that includes `mapCoordinate`, or `-1` if it is not found.
+  Finds the first Goal that is near enough to any given point.
 
-### `getDiscAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}): Disc`
+  <u>**Parameters:**</u>
 
-Finds the first disc that includes `mapCoordinate`, or `undefined` if it is not found.
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
 
-### `getSpawnPointIndexAtMapCoord(roomState: RoomState, mapCoordinate: {x: number, y: number}, threshold: number): [spawnPointIndex: int, teamId: int]`
+  <u>**Return value:**</u> The found Goal, or `undefined` if it is not found.
+</details>
 
-Finds the index of the first spawn point that has a distance to `mapCoordinate` lower than `threshold`. Returns `[spawnPointIndex, teamId]`, or `[-1, -1]` if it is not found. `teamId`: \[`1`: red team, `2`: blue team.\]
+* <details>
+  <summary><u>getPlaneIndexAtMapCoord(roomState: RoomState, point: Point, threshold: number): int</u></summary>
+
+  Finds the first Plane that is near enough to any given point.
+
+  <u>**Parameters:**</u>
+
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+
+  <u>**Return value:**</u> The found Plane, or `undefined` if it is not found.
+</details>
+
+* <details>
+  <summary><u>getPlaneAtMapCoord(roomState: RoomState, point: Point, threshold: number): Plane</u></summary>
+
+  Finds the first Plane that is near enough to any given point.
+
+  <u>**Parameters:**</u>
+
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+
+  <u>**Return value:**</u> The found Plane, or `undefined` if it is not found.
+</details>
+
+* <details>
+  <summary><u>getJointIndexAtMapCoord(roomState: RoomState, point: Point, threshold: number): int</u></summary>
+
+  Finds the first Joint that is near enough to any given point.
+
+  <u>**Parameters:**</u>
+
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+
+  <u>**Return value:**</u> The found Joint, or `undefined` if it is not found.
+</details>
+
+* <details>
+  <summary><u>getJointAtMapCoord(roomState: RoomState, point: Point, threshold: number): Joint</u></summary>
+
+  Finds the first Joint that is near enough to any given point.
+
+  <u>**Parameters:**</u>
+
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+
+  <u>**Return value:**</u> The found Joint, or `undefined` if it is not found.
+</details>
+
+* <details>
+  <summary><u>getDiscIndexAtMapCoord(roomState: RoomState, point: Point): int</u></summary>
+
+  Finds the index of the first Disc that includes any given point.
+
+  <u>**Parameters:**</u>
+
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+
+  <u>**Return value:**</u> Index of the found Disc, or `-1` if it is not found.
+</details>
+
+* <details>
+  <summary><u>getDiscAtMapCoord(roomState: RoomState, point: Point): Disc</u></summary>
+
+  Finds the first Disc that includes any given point.
+
+  <u>**Parameters:**</u>
+
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+
+  <u>**Return value:**</u> The found Disc, or `undefined` if it is not found.
+</details>
+
+* <details>
+  <summary><u>getSpawnPointIndexAtMapCoord(roomState: RoomState, point: Point, threshold: number): [spawnPointIndex: int, teamId: int]</u></summary>
+
+  Finds the first spawn point that is near enough to any given point.
+
+  <u>**Parameters:**</u>
+
+  - `roomState: RoomState`: The state object to be queried. This object must come from inside a Room object. There are two ways of obtaining it:
+    - Normal room state: `room.state`.
+    - Extrapolated room state: `room.stateExt`.
+  - `point: Point`: The point's coordinates. This is an object that should have the following keys:
+    - `x: number`: The x coordinate.
+    - `y: number`: The y coordinate.
+    The coordinates should be converted into Haxball's coordinate system before being used here. You can use `transformPixelCoordToMapCoord(x, y)` and `transformMapCoordToPixelCoord(x, y)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+  - `threshold: number`: The maximum allowed distance to the point. The unit is not in pixels, but in Haxball's units. You can use `transformPixelDistanceToMapDistance(distance)` and `transformMapDistanceToPixelDistance(distance)` functions defined in both DefaultRenderer and SandboxRenderer for transformations between Haxball's and browser's coordinate systems.
+
+  <u>**Return value:**</u> The found spawn point's index and team id, or `[-1, -1]` if it is not found.
+</details>

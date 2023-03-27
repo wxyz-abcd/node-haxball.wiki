@@ -12,7 +12,7 @@ const ConnectionState = {
 };
 ```
 
-You can get the corresponding text value for the current language using the following code:
+You can get the corresponding text value of a connection state for the current language using the following code:
 
 ```js
 function getLanguageValue(state){

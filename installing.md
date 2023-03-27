@@ -49,7 +49,7 @@ const abcHaxballAPI = require("node-haxball");
 
 ### Usage on browser
 
-- Currently, there are 2 methods to use our library inside a browser to interact with the original Haxball backend.
+- Currently, there are 2 methods to use our library inside a browser to interact with the original Haxball backend:
 
   - With proxy setting:
 

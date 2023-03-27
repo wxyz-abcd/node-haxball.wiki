@@ -4,7 +4,7 @@ Our library constructor takes two object parameters:
 Library.constructor(object: WindowLike, config: LibConfig)
 ```
 
-## The first parameter: `object` 
+## The first parameter: `object: WindowLike` 
 
 This parameter is added only for customizations inside some custom environments like NW.js, or special cases. You should usually pass `window` directly here. It requires the following data structure:
 
@@ -37,7 +37,7 @@ type WindowLike = {
   var bindedSetTimeout = window.setTimeout.bind(window);
   ```
 
-## The second parameter: `config`
+## The second parameter: `config: LibConfig`
 
 This parameter defines the main configuration for the library. It requires the following data structure:
 
