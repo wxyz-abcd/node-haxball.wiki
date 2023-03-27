@@ -93,7 +93,7 @@ These functions are used to create/join a room or room-like object.
 ## 3. Functions
 
 * <details>
-  <summary><u>leave()</u></summary>
+  <summary><u>leave(): void</u></summary>
 
   Sets the room's `properties`.  Only room host can use this function.
 
@@ -103,7 +103,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setProperties(properties: object)</u></summary>
+  <summary><u>setProperties(properties: object): void</u></summary>
 
   <u>**Parameters:**</u>
   
@@ -119,7 +119,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setRecaptcha(on: boolean)</u></summary>
+  <summary><u>setRecaptcha(on: boolean): void</u></summary>
 
   Enables or disables recaptcha-solving to join this room. host-only.
 
@@ -131,7 +131,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setKickRateLimit(min: int, rate: int, burst: int)</u></summary>
+  <summary><u>setKickRateLimit(min: int, rate: int, burst: int): void</u></summary>
 
   Sets the kick rate limit of the current room. admins-only.
 
@@ -145,31 +145,31 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setHandicap(handicap: int)</u></summary>
+  <summary><u>setHandicap(handicap: int): void</u></summary>
 
-  Sets the current player's `handicap` value in msecs.
+  Sets the current player's `handicap` value.
 
   <u>**Parameters:**</u>
 
-  - `handicap: int`: The desired handicap value. `0` <= `handicap` <= `300`.
+  - `handicap: int`: The desired handicap value in msecs. `0` <= `handicap` <= `300`.
 
   <u>**Return value:**</u> void
 </details>
 
 * <details>
-  <summary><u>setExtrapolation(extrapolation: int)</u></summary>
+  <summary><u>setExtrapolation(extrapolation: int): void</u></summary>
 
-  Sets the current player's `extrapolation` value in msecs.
+  Sets the current player's `extrapolation` value.
 
   <u>**Parameters:**</u>
 
-  - `extrapolation: int`: The desired extrapolation value. -`200` <= `extrapolation` <= `200`.
+  - `extrapolation: int`: The desired extrapolation value in msecs. -`200` <= `extrapolation` <= `200`.
 
   <u>**Return value:**</u> void
 </details>
 
 * <details>
-  <summary><u>clearBans()</u></summary>
+  <summary><u>clearBans(): void</u></summary>
 
   Clears all bans. host-only.
 
@@ -179,7 +179,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setAvatar(avatar: string)</u></summary>
+  <summary><u>setAvatar(avatar: string): void</u></summary>
 
   Sets the current player's client `avatar` value.
 
@@ -191,7 +191,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setPlayerAvatar(id: int, value: string, headless: boolean)</u></summary>
+  <summary><u>setPlayerAvatar(id: int, value: string, headless: boolean): void</u></summary>
 
   Sets the avatar to `value` for the player whose id is `id`. host-only.
 
@@ -205,7 +205,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setChatIndicatorActive(active: boolean)</u></summary>
+  <summary><u>setChatIndicatorActive(active: boolean): void</u></summary>
 
   Sets the current player's chat indicator status.
 
@@ -217,7 +217,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setTeamColors(teamId: int, angle: int, ...colors: string)</u></summary>
+  <summary><u>setTeamColors(teamId: int, angle: int, ...colors: string): void</u></summary>
 
   Sets the team colors for the team whose id is `teamId`. admins-only.
 
@@ -231,7 +231,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setUnlimitedPlayerCount(on: boolean)</u></summary>
+  <summary><u>setUnlimitedPlayerCount(on: boolean): void</u></summary>
 
   When a player joins the room, the engine is first checking whether the current player count>=room's maximum player count value. This function enables or disables this check. host-only.
 
@@ -243,7 +243,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setFakePassword(fakePwd: boolean | null)</u></summary>
+  <summary><u>setFakePassword(fakePwd: boolean | null): void</u></summary>
 
   Fakes Haxball's backend by directly modifying the password-protectedness of the room. host-only.
 
@@ -255,7 +255,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>sendChat(msg: string, targetId: int | null)</u></summary>
+  <summary><u>sendChat(msg: string, targetId: int | null): void</u></summary>
 
   Sends a chat message.
 
@@ -268,7 +268,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>sendAnnouncement(msg: string, targetId: int | null, color: int, style: int, sound: int)</u></summary>
+  <summary><u>sendAnnouncement(msg: string, targetId: int | null, color: int, style: int, sound: int): void</u></summary>
 
   Sends an announcement message. host-only.
 
@@ -295,7 +295,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setDiscProperties(discId: int, properties: object)</u></summary>
+  <summary><u>setDiscProperties(discId: int, properties: object): void</u></summary>
 
   Sets the properties of a disc. host-only.
 
@@ -321,7 +321,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setPlayerDiscProperties(playerId: int, properties: object)</u></summary>
+  <summary><u>setPlayerDiscProperties(playerId: int, properties: object): void</u></summary>
 
   Sets the desired disc properties of any player. host-only.
 
@@ -347,7 +347,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>reorderPlayers(playerIdList: int[], moveToTop: boolean)</u></summary>
+  <summary><u>reorderPlayers(playerIdList: int[], moveToTop: boolean): void</u></summary>
 
   Removes all of the players whose ids exist in the array `playerIdList`, and adds them back in the given order to the top or bottom of the player list depending on the `moveToTop` value. host-only.
 
@@ -360,7 +360,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>sendCustomEvent(type: int, data: object)</u></summary>
+  <summary><u>sendCustomEvent(type: int, data: object): void</u></summary>
 
   Creates a `CustomEvent` event message with given `type` and `data` properties and sends it. The values `type` and `data` completely depend on your custom event's order and logic. Note that the message can only be received by the users of this modified client.
 
@@ -373,17 +373,17 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>getKeyState()</u></summary>
+  <summary><u>getKeyState(): int</u></summary>
 
   Returns the current player's key state value.
 
   <u>**Parameters:**</u> None
 
-  <u>**Return value:**</u> void
+  <u>**Return value:**</u> An integer between `0` and `31` inclusive.
 </details>
 
 * <details>
-  <summary><u>setKeyState(state: int)</u></summary>
+  <summary><u>setKeyState(state: int): void</u></summary>
 
   Sets the current player's key state value.
 
@@ -395,7 +395,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>startGame()</u></summary>
+  <summary><u>startGame(): void</u></summary>
 
   Starts the game. admin-only.
 
@@ -405,7 +405,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>stopGame()</u></summary>
+  <summary><u>stopGame(): void</u></summary>
 
   Stops the game. admin-only.
 
@@ -415,7 +415,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>pauseGame()</u></summary>
+  <summary><u>pauseGame(): void</u></summary>
 
   Pauses or resumes the game. admin-only.
 
@@ -425,19 +425,19 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>isGamePaused()</u></summary>
+  <summary><u>isGamePaused(): boolean</u></summary>
 
   Returns `true` if game is paused.
 
   <u>**Parameters:**</u> None
 
-  <u>**Return value:**</u> void
+  <u>**Return value:**</u> boolean
 </details>
 
 * <details>
-  <summary><u>autoTeams()</u></summary>
+  <summary><u>autoTeams(): void</u></summary>
 
-  Removes the last two players from spectators and adds them to consecutive teams. The first is always added to red, the second is always blue, etc. If there is only one player, it is added to a random team. admin-only.
+  Removes the last two players from spectators and adds them to consecutive teams. The first is always added to red, the second is always blue. If there is only one player, it is added to a random team. admin-only.
 
   <u>**Parameters:**</u> None
 
@@ -445,7 +445,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>lockTeams()</u></summary>
+  <summary><u>lockTeams(): void</u></summary>
 
   Locks or unlocks the ability for non-admin players to change teams while the game is not active. admin-only.
 
@@ -455,7 +455,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>resetTeams()</u></summary>
+  <summary><u>resetTeams(): void</u></summary>
 
   Moves every player to spectators. admin-only.
 
@@ -465,7 +465,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>randTeams()</u></summary>
+  <summary><u>randTeams(): void</u></summary>
 
   Removes the last two players from spectators and adds them to consecutive teams. The first is added to a random team, the second is added to the rival of the first team, etc. If there is only one player, it is added to a random team. admin-only.
 
@@ -475,7 +475,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>resetTeam(teamId: int)</u></summary>
+  <summary><u>resetTeam(teamId: int): void</u></summary>
 
   Moves every player in a team to spectators. admin-only.
 
@@ -487,7 +487,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setSync(value: boolean)</u></summary>
+  <summary><u>setSync(value: boolean): void</u></summary>
 
   Sets the synchronization status of the current player.
 
@@ -499,20 +499,20 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setCurrentStadium(stadium: Stadium, onError: Function)</u></summary>
+  <summary><u>setCurrentStadium(stadium: Stadium, onError: Function): void</u></summary>
 
   Sets the current stadium to `stadium`. The game must be stopped first. admin-only.
 
   <u>**Parameters:**</u>
 
   - `stadium: Stadium`: The desired stadium to be set as the room's current stadium.
-  - `onError: Function`: This function is called if an error occurs.
+  - `onError: Function`: The function to be called if an error occurs.
 
   <u>**Return value:**</u> void
 </details>
 
 * <details>
-  <summary><u>setTimeLimit(value: int)</u></summary>
+  <summary><u>setTimeLimit(value: int): void</u></summary>
 
   Sets the time limit of the room. The game must be stopped first. admin-only.
 
@@ -524,7 +524,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setScoreLimit(value: int)</u></summary>
+  <summary><u>setScoreLimit(value: int): void</u></summary>
 
   Sets the score limit of the room. The game must be stopped first. admin-only.
 
@@ -536,10 +536,10 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>changeTeam(teamId: int)</u></summary>
+  <summary><u>changeTeam(teamId: int): void</u></summary>
 
   Moves the current player to the team whose id is `teamId`. 
-  This operation is blocked if the current player is not admin and (the game is active or teams are locked).
+  This operation is blocked by default if the current player is not admin and (the game is active or teams are locked).
 
   <u>**Parameters:**</u>
 
@@ -549,7 +549,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setPlayerTeam(playerId: int, teamId: int)</u></summary>
+  <summary><u>setPlayerTeam(playerId: int, teamId: int): void</u></summary>
 
   Moves a player to a different team. admin-only.
 
@@ -562,7 +562,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setPlayerAdmin(playerId: int, isAdmin: boolean)</u></summary>
+  <summary><u>setPlayerAdmin(playerId: int, isAdmin: boolean): void</u></summary>
 
   Give/take away admin rights to/from a player. admin-only.
 
@@ -575,7 +575,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>kickPlayer(playerId: int, reason: string | null, isBanning: boolean)</u></summary>
+  <summary><u>kickPlayer(playerId: int, reason: string | null, isBanning: boolean): void</u></summary>
 
   Kicks or bans a player.
 
@@ -671,7 +671,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setPluginActive(name: string, active: boolean)</u></summary>
+  <summary><u>setPluginActive(name: string, active: boolean): void</u></summary>
 
   Activate or deactivate the plugin whose name is `name`.
 
@@ -714,7 +714,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setConfig(roomConfig: RoomConfig)</u></summary>
+  <summary><u>setConfig(roomConfig: RoomConfig): void</u></summary>
 
   Sets the `RoomConfig` object that contains all the main callbacks of this room.
 
@@ -726,7 +726,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>mixConfig(roomConfig: RoomConfig)</u></summary>
+  <summary><u>mixConfig(roomConfig: RoomConfig): void</u></summary>
 
   Adds all callbacks in `roomConfig` into the room's current RoomConfig object. If there is a callback with the same name, a new callback is created that calls both of them. (The current callback is called first.)
 
@@ -738,7 +738,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>updatePlugin(pluginIndex: int, newPluginObj: Plugin)</u></summary>
+  <summary><u>updatePlugin(pluginIndex: int, newPluginObj: Plugin): void</u></summary>
 
   Replaces the `Plugin` at the specified `pluginIndex` with the `newPluginObj` plugin. The old plugin is deactivated and finalized and the new plugin is initialized. If the old plugin was active before, the new plugin is also activated. The names of the plugins must be the same.
 
@@ -751,7 +751,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setRenderer(renderer: Renderer)</u></summary>
+  <summary><u>setRenderer(renderer: Renderer): void</u></summary>
 
   Sets the `Renderer` object that will render the game. If exists, the old renderer is finalized and the new renderer is initialized.
 
@@ -767,7 +767,7 @@ These functions are used to create/join a room or room-like object.
 These functions are not supported by the original Haxball client. You would need to create `CustomEvent`s to use them within a synchronized(network) environment. For now, the game must NOT be stopped for these functions to work.
 
 * <details>
-  <summary><u>takeSnapshot(): RoomStateSnapshot</u></summary>
+  <summary><u>takeSnapshot(): RoomState</u></summary>
 
   Returns a snapshot of the current game state. you can load this object directly into sandbox using its `useSnapshot(roomState)` function. Note that the values stored here are the currently active values, not the static and stored ones.
 </details>
@@ -777,7 +777,7 @@ These functions are not supported by the original Haxball client. You would need
 
   Returns all current game objects in hbs/json format. Note that the values written here are the currently active values, not the static and stored ones.
 
-  <u>**Return value:**</u> a json object.
+  <u>**Return value:**</u> A json object.
 </details>
 
 * <details>
@@ -794,7 +794,7 @@ These functions are not supported by the original Haxball client. You would need
       - `cMask: string[] | null`: The collision mask of the new vertex.
       - `cGroup: string[] | null`: The collision group of the new vertex.
 
-  <u>**Return value:**</u> an original Vertex object.
+  <u>**Return value:**</u> A Vertex object.
 </details>
 
 * <details>
@@ -838,7 +838,7 @@ These functions are not supported by the original Haxball client. You would need
       - `cMask: string[] | null`: Collision mask of the new segment.
       - `cGroup: string[] | null`: Collision group of the new segment.
 
-  <u>**Return value:**</u> An original Segment object.
+  <u>**Return value:**</u> A Segment object.
 </details>
 
 * <details>
@@ -853,7 +853,7 @@ These functions are not supported by the original Haxball client. You would need
       - `p1: [x: number, y: number]`: The ending point of the new goal object.
       - `team: "red" | "blue"`: The team of the new goal object.
 
-  <u>**Return value:**</u> An original Goal object.
+  <u>**Return value:**</u> A Goal object.
 </details>
 
 * <details>
@@ -870,7 +870,7 @@ These functions are not supported by the original Haxball client. You would need
       - `cMask: string[] | null`: The collision mask of the new plane.
       - `cGroup: string[] | null`: The collision group of the new plane.
 
-  <u>**Return value:**</u> An original Plane object.
+  <u>**Return value:**</u> A Plane object.
 </details>
 
 * <details>
@@ -892,7 +892,7 @@ These functions are not supported by the original Haxball client. You would need
       - `cMask: string[] | null`: The collision mask of the new disc.
       - `cGroup: string[] | null`: The collision group of the new disc.
 
-  <u>**Return value:**</u> An original Disc object.
+  <u>**Return value:**</u> A Disc object.
 </details>
 
 * <details>
@@ -909,7 +909,7 @@ These functions are not supported by the original Haxball client. You would need
       - `strength: "rigid" | number | null`: The strengh of the new joint.
       - `length: number | [min: number, max: number] | null`: The length of the new joint.
 
-  <u>**Return value:**</u> An original Joint object.
+  <u>**Return value:**</u> A Joint object.
 </details>
 
 * <details>
@@ -926,11 +926,11 @@ These functions are not supported by the original Haxball client. You would need
       - `strength: "rigid" | number | null`: The strength of the new joint.
       - `length: number | [min: number, max: number] | null`: The length of the new joint.
 
-  <u>**Return value:**</u> An original Joint object.
+  <u>**Return value:**</u> A Joint object.
 </details>
 
 * <details>
-  <summary><u>addVertex(data: object)</u></summary>
+  <summary><u>addVertex(data: object): void</u></summary>
 
   Creates a vertex object and adds it to the current stadium.
 
@@ -947,7 +947,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>addSegment(data: object)</u></summary>
+  <summary><u>addSegment(data: object): void</u></summary>
 
   Creates a segment object using vertex indices and adds it to the current stadium. The vertices must exist at the given indices in the `vertices` array of the current room.
 
@@ -969,7 +969,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>addGoal(data: object)</u></summary>
+  <summary><u>addGoal(data: object): void</u></summary>
 
   Creates a goal object and adds it to the current stadium.
 
@@ -984,7 +984,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>addPlane(data: object)</u></summary></summary>
+  <summary><u>addPlane(data: object): void</u></summary></summary>
 
   Creates a plane object and adds it to the current stadium.
 
@@ -1001,7 +1001,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>addDisc(data: object)</u></summary>
+  <summary><u>addDisc(data: object): void</u></summary>
 
   Creates a disc object and adds it to the current stadium.
 
@@ -1023,7 +1023,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>addJoint(data: object)</u></summary>
+  <summary><u>addJoint(data: object): void</u></summary>
 
   Creates a joint object and adds it to the current stadium.
 
@@ -1040,7 +1040,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>addSpawnPoint(data: object)</u></summary>
+  <summary><u>addSpawnPoint(data: object): void</u></summary>
 
   Adds a spawn point with given coordinate to the given team in the current stadium.
 
@@ -1055,7 +1055,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>addPlayer(data: object)</u></summary>
+  <summary><u>addPlayer(data: object): void</u></summary>
 
   Adds a player with given properties to the current stadium.
 
@@ -1105,7 +1105,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updateVertex(idx: int, data: object)</u></summary>
+  <summary><u>updateVertex(idx: int, data: object): void</u></summary>
 
   Updates the `idx`th vertex's only the given values.
 
@@ -1123,7 +1123,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updateSegment(idx: int, data: object)</u></summary>
+  <summary><u>updateSegment(idx: int, data: object): void</u></summary>
 
   Updates the `idx`th segment's only the given values.
 
@@ -1146,7 +1146,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updateGoal(idx: int, data: object)</u></summary>
+  <summary><u>updateGoal(idx: int, data: object): void</u></summary>
 
   Updates the `idx`th goal's only the given values.
 
@@ -1162,7 +1162,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updatePlane(idx: int, data: object)</u></summary>
+  <summary><u>updatePlane(idx: int, data: object): void</u></summary>
 
   Updates the `idx`th plane's only the given values.
 
@@ -1180,7 +1180,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updateDisc(idx: int, data: object)</u></summary>
+  <summary><u>updateDisc(idx: int, data: object): void</u></summary>
 
   Updates the `idx`th disc's only the given values.
 
@@ -1203,7 +1203,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updateDiscObj(discObj: Disc, data: object)</u></summary>
+  <summary><u>updateDiscObj(discObj: Disc, data: object): void</u></summary>
 
   Updates the given disc object(`discObj`)'s only the given values.
 
@@ -1226,7 +1226,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updateJoint(idx: int, data: object)</u></summary>
+  <summary><u>updateJoint(idx: int, data: object): void</u></summary>
 
   <u>**Parameters:**</u>
 
@@ -1244,7 +1244,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updateSpawnPoint(idx: int, team: "red" | "blue", data: object)</u></summary>
+  <summary><u>updateSpawnPoint(idx: int, team: "red" | "blue", data: object): void</u></summary>
 
   Updates the `idx`th spawn point in team(`team`) using only the given values.
 
@@ -1261,7 +1261,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updatePlayer(playerId: int, data: object)</u></summary>
+  <summary><u>updatePlayer(playerId: int, data: object): void</u></summary>
 
   Updates the player(`playerId`)'s only the given values.
 
@@ -1287,7 +1287,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>removeVertex(idx: int)</u></summary>
+  <summary><u>removeVertex(idx: int): void</u></summary>
 
   Removes a vertex from the current room.
 
@@ -1299,7 +1299,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>removeSegment(idx: int)</u></summary>
+  <summary><u>removeSegment(idx: int): void</u></summary>
 
   Removes a segment from the current room.
 
@@ -1311,7 +1311,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>removeGoal(idx: int)</u></summary>
+  <summary><u>removeGoal(idx: int): void</u></summary>
 
   Removes a goal from the current room.
 
@@ -1323,7 +1323,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>removePlane(idx: int)</u></summary>
+  <summary><u>removePlane(idx: int): void</u></summary>
 
   Removes a plane from the current room.
 
@@ -1335,7 +1335,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>removeDisc(idx: int)</u></summary>
+  <summary><u>removeDisc(idx: int): void</u></summary>
 
   Removes a disc from the current room.
 
@@ -1347,7 +1347,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>removeJoint(idx: int)</u></summary>
+  <summary><u>removeJoint(idx: int): void</u></summary>
 
   Removes a joint from the current room.
 
@@ -1359,7 +1359,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>removeSpawnPoint(idx: int, team: string)</u></summary>
+  <summary><u>removeSpawnPoint(idx: int, team: string): void</u></summary>
 
   Removes a spawn point from the current room.
 
@@ -1372,7 +1372,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>removePlayer(playerId: int)</u></summary>
+  <summary><u>removePlayer(playerId: int): void</u></summary>
 
   Removes a player from the current room.
 
@@ -1384,7 +1384,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updateStadiumPlayerPhysics(data: object)</u></summary>
+  <summary><u>updateStadiumPlayerPhysics(data: object): void</u></summary>
 
   Updates the current stadium's only the given player physics values.
 
@@ -1407,7 +1407,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updateStadiumBg(data: object)</u></summary>
+  <summary><u>updateStadiumBg(data: object): void</u></summary>
 
   Updates the current stadium's only the given background values.
 
@@ -1426,7 +1426,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>updateStadiumGeneral(data: object)</u></summary>
+  <summary><u>updateStadiumGeneral(data: object): void</u></summary>
 
   Updates the current stadium's only the given general values.
 
@@ -1449,7 +1449,7 @@ These functions are not supported by the original Haxball client. You would need
 These functions are intended to be used in host mode to create/control in-memory bot players that will run much more efficiently than standard networking bot players. They also work for normal player objects, and can be used to create some events belonging to a player that did not originate from that player. Most of these fake events also trigger an `onOperationReceived` call before being sent to clients.
 
 * <details>
-  <summary><u>fakePlayerJoin(id: int, name: string, flag: string, avatar: string, conn: string, auth: string)</u></summary>
+  <summary><u>fakePlayerJoin(id: int, name: string, flag: string, avatar: string, conn: string, auth: string): void</u></summary>
 
   Triggers a fake join room event; which in turn creates a new in-memory player object. If there was a player before with this id, old resources are automatically reassigned to this new player object, and that player will wake up.
 
@@ -1480,7 +1480,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSendPlayerInput(input: int, byId: int)</u></summary>
+  <summary><u>fakeSendPlayerInput(input: int, byId: int): void</u></summary>
 
   Triggers a fake input(keys) event that apparently originated from the player whose id is `byId`.
 
@@ -1493,7 +1493,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSendPlayerChat(msg: string, byId: int)</u></summary>
+  <summary><u>fakeSendPlayerChat(msg: string, byId: int): void</u></summary>
 
   Triggers a fake chat event that apparently originated from the player whose id is `byId`.
 
@@ -1506,7 +1506,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetPlayerChatIndicator(value: boolean, byId: int)</u></summary>
+  <summary><u>fakeSetPlayerChatIndicator(value: boolean, byId: int): void</u></summary>
 
   Triggers a fake chat indicator change event that apparently originated from the player whose id is `byId`.
 
@@ -1519,7 +1519,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetPlayerAvatar(value: string, byId: int)</u></summary>
+  <summary><u>fakeSetPlayerAvatar(value: string, byId: int): void</u></summary>
 
   Triggers a fake avatar change event that apparently originated from the player whose id is `byId`.
 
@@ -1532,7 +1532,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetPlayerAdmin(playerId: int, value: boolean, byId: int)</u></summary>
+  <summary><u>fakeSetPlayerAdmin(playerId: int, value: boolean, byId: int): void</u></summary>
 
   Triggers a fake admin status change event for the player whose id is `playerId` that apparently originated from the player whose id is `byId`.
 
@@ -1546,7 +1546,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetPlayerSync(value: boolean, byId: int)</u></summary>
+  <summary><u>fakeSetPlayerSync(value: boolean, byId: int): void</u></summary>
 
   Triggers a fake player sync status change event that apparently originated from the player whose id is `byId`.
 
@@ -1559,7 +1559,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetStadium(value: Stadium, byId: int)</u></summary>
+  <summary><u>fakeSetStadium(value: Stadium, byId: int): void</u></summary>
 
   Triggers a fake stadium change event that apparently originated from the player whose id is `byId`. The game must be stopped first.
 
@@ -1572,7 +1572,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeStartGame(byId: int)</u></summary>
+  <summary><u>fakeStartGame(byId: int): void</u></summary>
 
   Triggers a fake game start event that apparently originated from the player whose id is `byId`.
 
@@ -1584,7 +1584,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeStopGame(byId: int)</u></summary>
+  <summary><u>fakeStopGame(byId: int): void</u></summary>
 
   Triggers a fake game stop event that apparently originated from the player whose id is `byId`. The game must be started first.
 
@@ -1596,7 +1596,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetGamePaused(value: boolean, byId: int)</u></summary>
+  <summary><u>fakeSetGamePaused(value: boolean, byId: int): void</u></summary>
 
   Triggers a fake game pause/resume event that apparently originated from the player whose id is `byId`. The game must be started first.
 
@@ -1609,7 +1609,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetScoreLimit(value: int, byId: int)</u></summary>
+  <summary><u>fakeSetScoreLimit(value: int, byId: int): void</u></summary>
 
   Triggers a fake score limit change event that apparently originated from the player whose id is `byId`.
 
@@ -1622,7 +1622,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetTimeLimit(value: int, byId: int)</u></summary>
+  <summary><u>fakeSetTimeLimit(value: int, byId: int): void</u></summary>
 
   Triggers a fake time limit change event that apparently originated from the player whose id is `byId`.
 
@@ -1635,7 +1635,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetTeamsLock(value: boolean, byId: int)</u></summary>
+  <summary><u>fakeSetTeamsLock(value: boolean, byId: int): void</u></summary>
 
   Triggers a fake teams lock change event that apparently originated from the player whose id is `byId`.
 
@@ -1648,7 +1648,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeAutoTeams(byId: int)</u></summary>
+  <summary><u>fakeAutoTeams(byId: int): void</u></summary>
 
   Triggers a fake auto teams event that apparently originated from the player whose id is `byId`.
 
@@ -1660,7 +1660,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetPlayerTeam(playerId: int, teamId: int, byId: int)</u></summary>
+  <summary><u>fakeSetPlayerTeam(playerId: int, teamId: int, byId: int): void</u></summary>
 
   Triggers a fake player team change event for the player whose id is `playerId` that apparently originated from the player whose id is `byId`.
 
@@ -1674,7 +1674,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetKickRateLimit(min: int, rate: int, burst: int, byId: int)</u></summary>
+  <summary><u>fakeSetKickRateLimit(min: int, rate: int, burst: int, byId: int): void</u></summary>
 
   Triggers a fake kick rate limit change event that apparently originated from `player(byId)`. 
 
@@ -1689,7 +1689,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeSetTeamColors(teamId: int, angle: int, colors: int[], byId: int)</u></summary>
+  <summary><u>fakeSetTeamColors(teamId: int, angle: int, colors: int[], byId: int): void</u></summary>
 
   Triggers a team color change event for the team whose id is `teamId` that apparently originated from the player whose id is `byId`. 
 
@@ -1705,7 +1705,7 @@ These functions are intended to be used in host mode to create/control in-memory
 </details>
 
 * <details>
-  <summary><u>fakeKickPlayer(playerId: int, reason: string | null, ban: boolean, byId: int)</u></summary>
+  <summary><u>fakeKickPlayer(playerId: int, reason: string | null, ban: boolean, byId: int): void</u></summary>
 
   Triggers a fake leave/kick/ban event for the player whose id is `playerId` that apparently originated from the player whose id is `byId`.
 
