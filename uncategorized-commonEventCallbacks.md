@@ -83,20 +83,20 @@ These events can only be triggered by the room's host.
 </details>
 
 * <details>
-  <summary><u>PlayersOrderChange(idList: Array<int>, moveToTop: boolean): void</u></summary>
+  <summary><u>PlayersOrderChange(idList: int[], moveToTop: boolean): void</u></summary>
 
   The order of players have just been changed.
 
   <u>**Parameters:**</u>
 
-  - `idList: Array<int>`: The ids of players that were removed from the room's players list, reordered to match the order in `idList` and added back to the room's players list.
+  - `idList: int[]`: The ids of players that were removed from the room's players list, reordered to match the order in `idList` and added back to the room's players list.
   - `moveToTop: boolean`: Whether to add the players to the top or bottom of the room's players list.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>SetDiscProperties(id: int, type: int, data1: Array<number>, data2: Array<int>): void</u></summary>
+  <summary><u>SetDiscProperties(id: int, type: int, data1: number[], data2: int[]): void</u></summary>
 
   A disc's properties have just been modified.
 
@@ -107,23 +107,23 @@ These events can only be triggered by the room's host.
     - 0: disc.
     - 1: player.
 
-  - `data1: Array<number>`: Must consist of the following properties of the disc in the same order:
+  - `data1: number[]`: Must consist of the following properties of the disc in the same order:
     `[x, y, xspeed, yspeed, xgravity, ygravity, radius, bCoeff, invMass, damping]`.
 
-  - `data2: Array<int>`: Must consist of the following properties of the disc in the same order: 
+  - `data2: int[]`: Must consist of the following properties of the disc in the same order: 
     `[color, cMask, cGroup]`.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>PingData(array: Array<int>): void</u></summary>
+  <summary><u>PingData(array: int[]): void</u></summary>
 
   Ping values for all players have just been updated.
 
   <u>**Parameters:**</u>
 
-  - `array: Array<int>`: The updated list of ping values for each player in the same order as the player list in the current room's RoomState object.
+  - `array: int[]`: The updated list of ping values for each player in the same order as the player list in the current room's RoomState object.
 
   <u>**Return value:**</u> void.
 </details>

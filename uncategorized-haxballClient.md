@@ -14,7 +14,7 @@ The keys for this object can be grouped in three categories:
 
 - `renderer: Renderer | null`: The `Renderer` object that will render the game. The object should be derived from the provided `Renderer` class. Default value is `null`. Look at <a href="https://github.com/wxyz-abcd/node-haxball/tree/main/examples/renderers">examples/renderers</a> folder for example RoomConfigs to use here, or <a href="https://github.com/wxyz-abcd/node-haxball/blob/main/src/rendererTemplate.js">src/rendererTemplate.js</a> for a template Renderer that contains all callbacks. ([[documentation|classes/renderer]])
 
-- `plugins: Array<Plugin>`: An array of `Plugin` objects to be used. the objects should be derived from the provided `Plugin` class. Default value is `[]`. Look at <a href="https://github.com/wxyz-abcd/node-haxball/tree/main/examples/plugins">examples/plugins</a> folder for example Plugins to use here, or <a href="https://github.com/wxyz-abcd/node-haxball/blob/main/src/rendererTemplate.js">src/pluginTemplate.js</a> for a template Plugin that contains all callbacks. ([[documentation|classes/plugin]])
+- `plugins: Plugin[]`: An array of `Plugin` objects to be used. the objects should be derived from the provided `Plugin` class. Default value is `[]`. Look at <a href="https://github.com/wxyz-abcd/node-haxball/tree/main/examples/plugins">examples/plugins</a> folder for example Plugins to use here, or <a href="https://github.com/wxyz-abcd/node-haxball/blob/main/src/rendererTemplate.js">src/pluginTemplate.js</a> for a template Plugin that contains all callbacks. ([[documentation|classes/plugin]])
 
 - `version: int`: Haxball's version number. Other clients cannot join this room if their version number is different than this number. Default value is `9`.
 
