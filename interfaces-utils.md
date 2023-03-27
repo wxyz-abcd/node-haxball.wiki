@@ -5,7 +5,7 @@ This object consists of several helper utility functions for developers.
 ## 1. Functions
 
 * <details>
-  <summary><u>`generateAuth(): Promise([authKey: string, authObj: Auth])</u></summary>
+  <summary><u>generateAuth(): Promise([authKey: string, authObj: Auth])</u></summary>
 
   Generates a new `player_auth_key` along with its companion auth object(`auhObj`) to be used as parameters to the function `Room.join`. We should store the auth key and use it later if we want to be recognized in Haxball rooms. Any internal error will result in a _rejected_ promise.
 
@@ -244,9 +244,9 @@ This object consists of several helper utility functions for developers.
 
   Returns the default stadium array.
 
-  <u>**Parameters:**</u>
+  <u>**Parameters:**</u> None.
 
-  <u>**Return value:**</u> void.
+  <u>**Return value:**</u> All of the default stadiums as an array.
 </details>
 
 * <details>

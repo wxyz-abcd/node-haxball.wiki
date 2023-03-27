@@ -130,7 +130,7 @@ The API can work with the following callback functions inside a `Renderer` objec
 * <details>
   <summary><u>render(extrapolatedRoomState: RoomState)</u></summary>
 
-  This callback should always be defined, since this function holds the main purpose of the Renderer class. All rendering logic is supposed to reside inside this function. The default renderer code renders the given `extrapolatedRoomState` parameter using an outer canvas's Context2D object. The callback is used internally by the game engine with the `window.requestAnimationFrame` callback.
+  This callback should always be defined, since this function holds the main purpose of the Renderer class. All rendering logic is supposed to reside inside this function. The default renderer code renders the given `extrapolatedRoomState` parameter using an outer canvas's Context2D object. The callback is used internally by the game engine inside `window.requestAnimationFrame` callback.
 
   <u>**Parameters:**</u> None
 
@@ -156,5 +156,5 @@ The API can work with the following callback functions inside a `Renderer` objec
   }
   ```
 
-  You can see the complete list of common callbacks [[here|commonEventCallbacks]].
+  You can see the complete list of common callbacks [[here|uncategorized/commonEventCallbacks]].
 </details>

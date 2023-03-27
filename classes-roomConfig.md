@@ -163,5 +163,5 @@ The API can work with the following callback functions inside a `RoomConfig` obj
       }
       ```
 
-  You can see the complete list of common callbacks [[here|commonEventCallbacks]].
+  You can see the complete list of common callbacks [[here|uncategorized/commonEventCallbacks]].
 </details>

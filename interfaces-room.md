@@ -18,16 +18,16 @@ These functions are used to create/join a room or room-like object.
     - `password: string | null`: A password string to protect the room, or `null` for no password.
     - `token: string`: In order to create a room, we have to solve a recaptcha challenge and write the resulting token into this key. The recaptcha token can be originally obtained from `https://www.haxball.com/headlesstoken`. However, this url will be different while using a custom backend server.
     - `noPlayer: boolean`: Determines whether a player object will be created for the room host or not.
-    - `geo: GeoLocation`: The geolocation value of the room about to be created. [[(documentation)|geoLocation]]
+    - `geo: GeoLocation`: The geolocation value of the room about to be created. [[(documentation)|structs/geoLocation]]
     - `playerCount: int | null`: If set to an `int`, fixes the current player count to this specific value.
     - `maxPlayerCount: int`: The maximum allowed player count in the room.
     - `unlimitedPlayerCount: boolean`: If set to `true`, bypasses the player count checks, resulting in unlimited maximum player count. However, the default backend will not show the room in the room list if the player count > `30`.
     - `fakePassword: boolean | null`: If set to `true` or `false`, the room will set its password-protected status to your value. Passing `null` disables this behaviour.
     - `showInRoomList: boolean`: Whether to show this room in the room list or not.
     - `onError: Function(error: HBError, playerId: int)`: Called when a exception is thrown by one of the client connections. playerId is the id of the player that caused the exception. The player's connection will be closed just after this callback is executed.
-  - `commonParams: HaxballClient`: A custom `HaxballClient`-like object. [[(documentation)|haxballClient]]
+  - `commonParams: HaxballClient`: A custom `HaxballClient`-like object. [[(documentation)|uncategorized/haxballClient]]
 
-  <u>**Return value:**</u> A custom `HaxballClient` object. [[(documentation)|haxballClient]]
+  <u>**Return value:**</u> A custom `HaxballClient` object. [[(documentation)|uncategorized/haxballClient]]
 </details>
 
 * <details>
@@ -42,9 +42,9 @@ These functions are used to create/join a room or room-like object.
     - `password: string | null`: A password value to join the room if the room is password-protected.
     - `token: string | null`: If the room is recaptcha-protected, you have to use a client token. Currently there is not any other clean way of generating this token for Haxball's original backend except using the NW.js token generator project, so you might want to look at it.
     - `authObj: AuthObj`: An auth object that has to be initialized by `Utils.generateAuth()` or `Utils.authFromKey()` before being used here.
-  - `commonParams: object`: A custom `HaxballClient`-like object. [[(documentation)|haxballClient]]
+  - `commonParams: object`: A custom `HaxballClient`-like object. [[(documentation)|uncategorized/haxballClient]]
 
-  <u>**Return value:**</u> A custom `HaxballClient` object. [[documentation|haxballClient]]
+  <u>**Return value:**</u> A custom `HaxballClient` object. [[(documentation)|uncategorized/haxballClient]]
 </details>
 
 * <details>
@@ -54,20 +54,20 @@ These functions are used to create/join a room or room-like object.
 
   <u>**Parameters:**</u>
   
-  - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `3.1`, `4` and `6` of our event callbacks [[documentation|commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
+  - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `3.1`, `4` and `6` of our event callbacks [[documentation|uncategorized/commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
   - `options: object`: An object that might have the following keys:
     - `controlledPlayerId: int | null`: Id of the player to be controlled.
     - `requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null`: Override function for `requestAnimationFrame`. (`null` = use library's default `requestAnimationFrame`.)
     - `cancelAnimationFrame: ((handle: number)=>void) | null`: Override function for `cancelAnimationFrame`. (`null` = use library's default `cancelAnimationFrame`.)
     - `fps_limit: int | null`: Any positive number that will be used as the fps limit. (`null` = no limit)
 
-  <u>**Return value:**</u> An instance of the SandboxRoom structure [[(documentation)|sandboxRoom]].
+  <u>**Return value:**</u> An instance of the SandboxRoom structure [[(documentation)|uncategorized/sandboxRoom]].
 </details>
 
 ## 2. Properties
 
 - `isHost: boolean`: `true` for a host room, `false` for a client room.
-- `client: HaxballClient`: A reference to a HaxballClient[[(documentation)|haxballClient]] object. This object is used internally. 
+- `client: HaxballClient`: A reference to a HaxballClient[[(documentation)|uncategorized/haxballClient]] object. This object is used internally. 
 - `currentPlayerId: int`: Current player's id.
 - `currentPlayer: Player`: The original current player object.
 - `state: RoomState`: The original object that holds the whole room state.
@@ -110,7 +110,7 @@ These functions are used to create/join a room or room-like object.
   - `properties: object`: An object that might have the following keys: (You might omit any key if you don't want to change its value.)
     - `name: string | null`: The desired name of the current room.
     - `password: string | null`: The desired password of the current room, or `null` to clear the password.
-    - `geo: GeoLocation | null`: The desired geolocation of the current room. [[(documentation)|geoLocation]]
+    - `geo: GeoLocation | null`: The desired geolocation of the current room. [[(documentation)|structs/geoLocation]]
     - `playerCount: int | null`: An integer value to fix the player count of the current room to that number, or `null` to return to normal behaviour. Original Haxball backend has the current restriction about this value: `0` <= `playerCount` <= `30`. If the room does not satisfy this, it is not shown in the room list.
     - `maxPlayerCount: int | null`: The maximum player count value of the current room. Original Haxball backend has the current restriction about this value: `0` <= `maxPlayerCount` <= `30`. If the room does not satisfy this, it is not shown in the room list.
     - `fakePassword: boolean | null`: If set to `true` or `false`, the room will set its password-protected status to your value. Passing `null` disables this behaviour.

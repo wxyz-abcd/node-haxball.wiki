@@ -9,7 +9,7 @@ This is the structure that stores storage values.
 - `fps_limit: int`: If `1`, fps limit is set to 30, otherwise no limit is set.  Default value is `1`.
 - `player_name: string`: Name of the player. Default value is `"abc"`.
 - `avatar: string`: Avatar of the player. Default value is `null`.
-- `geo: GeoLocation`: Geolocation of the player. ([[documentation|geoLocation]]). Default value is `{ lat: 40, lon: 40, flag: "tr" }`.
+- `geo: GeoLocation`: Geolocation of the player. ([[documentation|structs/geoLocation]]). Default value is `{ lat: 40, lon: 40, flag: "tr" }`.
 
 ## 2. Callbacks
 

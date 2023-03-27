@@ -1,6 +1,6 @@
 # Replay
 
-This object currently consists of only one function about replay data. You can also look at `examples/api_structure/replayReader.js` for all supported callbacks and example usage.
+This object currently consists of only one function about replay data. You can also look at <a href="https://github.com/wxyz-abcd/node-haxball/blob/main/examples/api_structure/replayReader.js">examples/api_structure/replayReader.js</a> for all supported callbacks and example usage.
 
 * <details>
   <summary><u>read(data: Uint8Array, callbacks: object, options?: object): ReplayReader</u></summary>
@@ -10,7 +10,7 @@ This object currently consists of only one function about replay data. You can a
   <u>**Parameters:**</u>
 
   - `data`: Must be an Uint8Array containing the binary contents of a .hbr file. (Currently, only version 3 is supported.)
-  - `callbacks`: An object that may have all callbacks defined in sections `2`, `3.1` and `4` of our event callbacks [[documentation|commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
+  - `callbacks`: An object that may have all callbacks defined in sections `2`, `3.1` and `4` of our event callbacks [[documentation|uncategorized/commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
   - `options`: An object that may contain the following keys:
     - `requestAnimationFrame`: Override function for `requestAnimationFrame`. (`null` = use library's default `requestAnimationFrame`.)
     - `cancelAnimationFrame`: Override function for `cancelAnimationFrame`. (`null` = use library's default `cancelAnimationFrame`.)
@@ -18,7 +18,7 @@ This object currently consists of only one function about replay data. You can a
 
   <u>**Caution:**</u> Any internal error will be thrown and should be caught using a try-catch block.
 
-  <u>**Return value:**</u> An instance of the [[(ReplayReader)|replayReader]] structure.
+  <u>**Return value:**</u> An instance of the [[(ReplayReader)|uncategorized/replayReader]] structure.
 
   <u>**Example:**</u>
   ```js
