@@ -78,7 +78,7 @@ Let's say that we are working in browser environment and we need our plugins to 
     };
     ```
 
-  - By directly modifying the built-in RoomConfig inside a Room object:
+  - By directly modifying the built-in RoomConfig inside a Room object: (We do not need to add all 3 callbacks.)
 
     ```js
     room.onBeforeWheel = function(event){
