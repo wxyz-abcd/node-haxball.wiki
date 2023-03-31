@@ -115,7 +115,9 @@ The API can work with the following callback functions inside a `RoomConfig` obj
 
   If defined, called while creating or joining a room, or during a call to `Room.setConfig`. You should write all custom initialization logic inside this callback function.
 
-  <u>**Parameters:**</u> None
+  <u>**Parameters:**</u>
+  
+  - `room: Room`: The current room instance. Store this object to access its functions from the callbacks later.
 
   <u>**Return value:**</u> void
 </details>

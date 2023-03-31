@@ -200,13 +200,13 @@ This object consists of several helper utility functions for developers.
 * <details>
   <summary><u>getGeo(): Promise(GeoLocation)</u></summary>
 
-  Connects to Haxball's backend server, retrieves your locatin based on IP address using backend's geolocation API and returns it. The object is mostly to be used as parameter to the function `Room.join`.
+  Connects to Haxball's backend server, retrieves your location based on IP address using backend's geolocation API and returns it.
 
   - Might throw errors.
 
-  <u>**Parameters:**</u>
+  <u>**Parameters:**</u> None.
 
-  <u>**Return value:**</u> void.
+  <u>**Return value:**</u> A promise that returns a GeoLocation object that has your location data retrieved from the backend server.
 
   <u>**Example:**</u>
 

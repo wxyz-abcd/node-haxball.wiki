@@ -1,6 +1,6 @@
 ### VariableType
 
-While writing a plugin/renderer/roomConfig, one might want to define variables whose values can be altered from outside the class. This object defines the type of variable that is defined inside the class. If you have a GUI to alter these values in real-time, you will have to implement the necessary GUI components to be able to edit these data types. Definition below:
+While writing an addon, one might want to define variables whose values can be altered from outside the class. This object defines the type of variable that is defined inside the class. If you have a GUI to alter these values in real-time, you will have to implement the necessary GUI components to be able to edit these data types. Definition below:
 
 ```js
 const VariableType = {

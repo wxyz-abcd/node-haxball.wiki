@@ -1,6 +1,6 @@
 # Renderer
 
-This class defines a Plugin object to be used inside a Haxball room. A Plugin is a piece of code that can be activated/deactivated and, when activated, enchances the current capabilities of the software or does some specific/extra tasks while still being capable of the software's original functionalities.
+This class defines a Renderer object to be used inside a Haxball room. A Renderer is a piece of code that generates graphical representations for some objects in memory.
 
 ## 1. `Renderer.prototype`
 
@@ -112,9 +112,11 @@ The API can work with the following callback functions inside a `Renderer` objec
 
   If defined, called while creating or joining a room, or during a call to `Room.setRenderer`. You should write all custom initialization logic inside this callback function.
 
-  <u>**Parameters:**</u> None
+  <u>**Parameters:**</u>
+  
+    - `room: Room`: The current room instance. Store this object to access its functions from the callbacks later.
 
-  <u>**Return value:**</u> void
+  <u>**Return value:**</u> void.
 </details>
 
 * <details>
@@ -124,7 +126,7 @@ The API can work with the following callback functions inside a `Renderer` objec
 
   <u>**Parameters:**</u> None
 
-  <u>**Return value:**</u> void
+  <u>**Return value:**</u> void.
 </details>
 
 * <details>
@@ -132,9 +134,11 @@ The API can work with the following callback functions inside a `Renderer` objec
 
   This callback should always be defined, since this function holds the main purpose of the Renderer class. All rendering logic is supposed to reside inside this function. The default renderer code renders the given `extrapolatedRoomState` parameter using an outer canvas's Context2D object. The callback is used internally by the game engine inside `window.requestAnimationFrame` callback.
 
-  <u>**Parameters:**</u> None
+  <u>**Parameters:**</u>
+  
+  - `extrapolatedRoomState: RoomState`: The extrapolated state of the room that is about to be rendered.
 
-  <u>**Return value:**</u> void
+  <u>**Return value:**</u> void.
 </details>
 
 * <details>

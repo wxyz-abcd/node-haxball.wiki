@@ -8,15 +8,15 @@ All properties and methods about global language handling reside in this object.
 
 - `current: string`: This is the abbreviation of the current language. Defaults to `'GB'`. It is possible to change the language of the whole API by changing this value directly; throws error if the language does not exist.
 
-- `currentData: object`: (read-only) Returns all name mappings for the current language, namely `errorsTextMap`, `connectionStateTextMap` and `rendererTextMap` that are already described in section 2.1.
+- `currentData: object`: (read-only) Contains all name mappings for the current language, namely `errorsTextMap`, `connectionStateTextMap` and `rendererTextMap` that are already described in section 2.1.
 
-- `indices: object`: (read-only) Returns the global name-to-integer mappings that shortly describe the language string. This object has the following keys:
+- `indices: object`: (read-only) Contains the global name-to-integer mappings that shortly describe the language string. This object has the following keys:
 
-  - `ErrorCodes`: Name-to-integer mapping that shortly describes the error codes used in `HBError` class. Note that this is the same object as `Errors.ErrorCodes`.
+  - `ErrorCodes: object`: Name-to-integer mapping that shortly describes the error codes used in `HBError` class. Note that this is the same object as `Errors.ErrorCodes`.
 
-  - `ConnectionState`: Name-to-integer mapping that shortly describes the connection states encountered while joining a room. Note that this is the same object as the API's global `ConnectionState` object.
+  - `ConnectionState: object`: Name-to-integer mapping that shortly describes the connection states encountered while joining a room. Note that this is the same object as the API's global `ConnectionState` object.
 
-  - `RendererTextIndices`: Name-to-integer mapping that shortly describes the default renderer's language text indices used inside the current default renderers.
+  - `RendererTextIndices: object`: Name-to-integer mapping that shortly describes the default renderer's language text indices used inside the current default renderers.
 
 ## 2. Functions
 

@@ -1,6 +1,6 @@
 ## OperationType
 
-This is the most important constant object in our API. It binds event (operation) names to numbers that are obtained during Haxball's event mechanism, to let us understand what kind of message is received from the client. By nature, these include only those events that can be sent by a client and received by a host. Here is its current definition:
+This object binds event (operation) names to numbers that are obtained during Haxball's event mechanism, to let us understand what kind of message is received from the client. By nature, these include only those events that can be sent by a client and received by a host. Here is its current definition:
 
 ```js
 const OperationType = {

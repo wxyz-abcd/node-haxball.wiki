@@ -46,7 +46,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>Announcement(msg: string, color: int, style: int, sound: int): void</u></summary>
 
-  An announcement was just made by the room host.
+  Called just after an announcement was made by the room host.
 
   <u>**Parameters:**</u>
 
@@ -72,7 +72,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerHeadlessAvatarChange(id: int, value: string): void</u></summary>
 
-  A player has just changed his/her headless avatar.
+  Called just after a player has changed his/her headless avatar.
 
   <u>**Parameters:**</u>
 
@@ -85,7 +85,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayersOrderChange(idList: int[], moveToTop: boolean): void</u></summary>
 
-  The order of players have just been changed.
+  Called just after the order of players have been changed.
 
   <u>**Parameters:**</u>
 
@@ -98,7 +98,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>SetDiscProperties(id: int, type: int, data1: number[], data2: int[]): void</u></summary>
 
-  A disc's properties have just been modified.
+  Called just after a disc's properties have been modified.
 
   <u>**Parameters:**</u>
 
@@ -106,12 +106,8 @@ These events can only be triggered by the room's host.
   - `type: int`: The type of object. Must be one of the following:
     - 0: disc.
     - 1: player.
-
-  - `data1: number[]`: Must consist of the following properties of the disc in the same order:
-    `[x, y, xspeed, yspeed, xgravity, ygravity, radius, bCoeff, invMass, damping]`.
-
-  - `data2: int[]`: Must consist of the following properties of the disc in the same order: 
-    `[color, cMask, cGroup]`.
+  - `data1: number[]`: Must consist of the following properties of the disc in the same order: `[x, y, xspeed, yspeed, xgravity, ygravity, radius, bCoeff, invMass, damping]`.
+  - `data2: int[]`: Must consist of the following properties of the disc in the same order: `[color, cMask, cGroup]`.
 
   <u>**Return value:**</u> void.
 </details>
@@ -119,7 +115,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PingData(array: int[]): void</u></summary>
 
-  Ping values for all players have just been updated.
+  Called just after the ping values for all players have been updated.
 
   <u>**Parameters:**</u>
 
@@ -131,7 +127,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>RoomPropertiesChange(props: object): void</u></summary>
 
-  The room's properties have just been changed.
+  Called just after the room's properties have been changed.
 
   <u>**Parameters:**</u>
 
@@ -158,7 +154,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerBallKick(playerId: int): void</u></summary>
 
-  The ball has just been kicked.
+  Called just after the ball has been kicked.
 
   <u>**Parameters:**</u>
 
@@ -170,7 +166,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>TeamGoal(teamId: int): void</u></summary>
 
-  A goal has just been scored.
+  Called just after a goal has been scored.
 
   <u>**Parameters:**</u>
 
@@ -182,7 +178,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>GameEnd(winningTeamId: int): void</u></summary>
 
-  The game has just ended.
+  Called just after the game has ended.
 
   <u>**Parameters:**</u>
 
@@ -194,7 +190,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>GameTick(): void</u></summary>
 
-  A game tick has just occurred.
+  Called just after a game tick has occurred.
 
   **Note:**
 
@@ -206,7 +202,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>KickOff(): void</u></summary>
 
-  The game has just kicked-off.
+  Called just after a kick off event has occurred.
 
   <u>**Parameters:**</u> None.
 
@@ -216,7 +212,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>TimeIsUp(): void</u></summary>
 
-  The game has just ended by timeout.
+  Called just after the game has ended by timeout.
 
   <u>**Parameters:**</u> None.
 
@@ -226,7 +222,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PositionsReset(): void</u></summary>
 
-  The positions have just been reset. This event happens just after a new game has been started or a goal has been scored. The player positions are reset to their corresponding spawn points defined in the current room's Stadium object.
+  Called just after the player positions have been reset. This event happens just after a new game has been started or a goal has been scored. The player positions are reset to their corresponding spawn points defined in the current room's Stadium object.
 
   <u>**Parameters:**</u> None.
 
@@ -236,7 +232,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>LocalFrame(localFrameNo: int): void</u></summary>
 
-  A new game frame number has just occurred. This is just like a game tick, but with a reference frame no value. In the future, this event might be merged with the GameTick event.
+  Called just after a new game frame has finished. This is just like a game tick, but with a reference frame no value. In the future, this event might be merged with the GameTick event.
 
   <u>**Parameters:**</u>
 
@@ -248,7 +244,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>CollisionDiscVsDisc(discId1: int, discPlayerId1: int, discId2: int, discPlayerId2: int): void</u></summary>
 
-  A collision has just happened between two discs.
+  Called just after a collision has happened between two discs.
 
   <u>**Parameters:**</u>
 
@@ -263,7 +259,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>CollisionDiscVsSegment(discId: int, discPlayerId: int, segmentId: int): void</u></summary>
 
-  A collision has just happened between a disc and a segment.
+  Called just after a collision has happened between a disc and a segment.
 
   <u>**Parameters:**</u>
 
@@ -277,7 +273,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>CollisionDiscVsPlane(discId: int, discPlayerId: int, planeId: int): void</u></summary>
 
-  A collision has just happened between a disc and a plane.
+  Called just after a collision has happened between a disc and a plane.
 
   <u>**Parameters:**</u>
 
@@ -294,7 +290,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>ExtrapolationChange(value: int): void</u></summary>
 
-  The local extrapolation value has just been changed.
+  Called just after the local extrapolation value has been changed.
 
   <u>**Parameters:**</u>
 
@@ -306,7 +302,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>HandicapChange(value: int): void</u></summary>
 
-  The local ping handicap value has just been changed.
+  Called just after the local ping handicap value has been changed.
 
   <u>**Parameters:**</u>
 
@@ -318,7 +314,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>RoomRecordingChange(value: true | ArrayBuffer): void</u></summary>
 
-  Room recording has just been started or stopped.
+  Called just after room recording has been started or stopped.
 
   <u>**Parameters:**</u>
 
@@ -334,7 +330,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PluginActiveChange(plugin: Plugin): void</u></summary>
 
-  A plugin has just been activated or deactivated.
+  Called just after a plugin has been activated or deactivated.
 
   <u>**Parameters:**</u>
 
@@ -346,7 +342,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>ConfigUpdate(oldRoomConfigObj: RoomConfig, newRoomConfigObj: RoomConfig): void</u></summary>
 
-  The room's config object has just been replaced by a new one.
+  Called just after the room's config object has been replaced by a new one.
 
   <u>**Parameters:**</u>
 
@@ -359,7 +355,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>RendererUpdate(oldRendererObj: Renderer, newRendererObj: Renderer): void</u></summary>
 
-  The room's renderer object has just been replaced by a new one.
+  Called just after the room's renderer object has been replaced by a new one.
 
   <u>**Parameters:**</u>
 
@@ -372,7 +368,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PluginUpdate(oldPluginObj: Plugin, newPluginObj: Plugin): void</u></summary>
 
-  An old plugin object has just been replaced by a new one.
+  Called just after an old plugin object has been replaced by a new one.
 
   <u>**Parameters:**</u>
 
@@ -385,7 +381,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>LanguageChange(abbr: string): void</u></summary>
 
-  API's language has just been changed.
+  Called just after the API's language has been changed.
 
   <u>**Parameters:**</u>
 
@@ -400,7 +396,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerSyncChange(playerId: int, value: boolean): void</u></summary>
 
-  A player's synchronization status has just changed.
+  Called just after a player's synchronization status has changed.
 
   <u>**Parameters:**</u>
 
@@ -413,7 +409,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>AutoTeams(playerId1: int, teamId1: int, playerId2: int | null, teamId2: int | null, byId: int): void</u></summary>
 
-  An "auto" event has just been triggered to automatically move at least one, at most two players from spectators to teams.
+  Called just after an "auto" event has been triggered to automatically move at least one, at most two players from spectators to teams.
 
   <u>**Parameters:**</u>
 
@@ -429,7 +425,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>ScoreLimitChange(value: int, byId: int): void</u></summary>
 
-  The score limit has just been changed.
+  Called just after the score limit has been changed.
 
   <u>**Parameters:**</u>
 
@@ -442,7 +438,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>TimeLimitChange(value: int, byId: int): void</u></summary>
 
-  The time limit has just been changed.
+  Called just after the time limit has been changed.
 
   <u>**Parameters:**</u>
 
@@ -455,7 +451,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerAdminChange(id: int, isAdmin: boolean, byId: int): void</u></summary>
 
-  A player's admin rights have just been given/taken.
+  Called just after a player's admin rights have been given/taken.
 
   <u>**Parameters:**</u>
 
@@ -469,7 +465,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerAvatarChange(id: int, value: string): void</u></summary>
 
-  A player has just changed his/her avatar.
+  Called just after a player has changed his/her avatar.
 
   <u>**Parameters:**</u>
 
@@ -482,7 +478,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerTeamChange(id: int, teamId: int, byId: int): void</u></summary>
 
-  A player has been moved to a different team.
+  Called just after a player has been moved to a different team.
 
   <u>**Parameters:**</u>
 
@@ -496,7 +492,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>StadiumChange(stadium: Stadium, byId: int): void</u></summary>
 
-  The room's current stadium has just been changed.
+  Called just after the room's current stadium has been changed.
 
   <u>**Parameters:**</u>
 
@@ -509,7 +505,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>TeamsLockChange(value: boolean, byId: int): void</u></summary>
 
-  The current room's teams have just been locked/unlocked.
+  Called just after the room's teams have been locked/unlocked.
 
   <u>**Parameters:**</u>
 
@@ -522,7 +518,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerObjectCreated(playerObj: Player): void</u></summary>
 
-  A player object has just been created. This callback can be used to define custom 
+  Called just after a player object has been created. This callback can be used to define custom properties inside all player objects.
 
   <u>**Parameters:**</u>
 
@@ -534,11 +530,11 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerJoin(playerObj: Player): void</u></summary>
 
-  A player has just joined the room.
+  Called just after a player has joined the room.
 
   <u>**Parameters:**</u>
 
-  - `playerObj: Player`: The Player object that has just been created.
+  - `playerObj: Player`: The data representation of the player that has just joined the room.
 
   <u>**Return value:**</u> void.
 </details>
@@ -546,7 +542,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>GamePauseChange(isPaused: boolean, byId: int): void</u></summary>
 
-  The game has just been paused or resumed.
+  Called just after the game has been paused or resumed.
 
   <u>**Parameters:**</u>
 
@@ -559,7 +555,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerChat(id: int, message: string): void</u></summary>
 
-  A chat message has been received.
+  Called just after a chat message has been received.
 
   <u>**Parameters:**</u>
 
@@ -572,7 +568,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerInputChange(id: int, value: int): void</u></summary>
 
-  A player's input has just been changed.
+  Called just after a player's input has been changed.
 
   <u>**Parameters:**</u>
 
@@ -585,7 +581,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerChatIndicatorChange(id: int, value: boolean): void</u></summary>
 
-  A player has just activated or deactivated his/her chat indicator.
+  Called just after a player has activated or deactivated his/her chat indicator. This happens when a player focuses/loses focus on the chat input component in the website.
 
   <u>**Parameters:**</u>
 
@@ -598,7 +594,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>PlayerLeave(playerObj: Player, reason: string | null, isBanned: boolean, byId: int): void</u></summary>
 
-  A player has just left the room.
+  Called just after a player has left the room.
 
   <u>**Parameters:**</u>
 
@@ -613,7 +609,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>TeamColorsChange(teamId: int, value: TeamColors, byId: int): void</u></summary>
 
-  A player has just left the room.
+  Called just after a team's colors have been changed.
 
   <u>**Parameters:**</u>
 
@@ -627,7 +623,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>KickRateLimitChange(min: int, rate: int, burst: int, byId: int): void</u></summary>
 
-  The room's kick rate limit has just been changed.
+  Called just after the room's kick rate limit has been changed.
 
   <u>**Parameters:**</u>
 
@@ -642,7 +638,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>GameStart(byId: int): void</u></summary>
 
-  The game has just been started.
+  Called just after the game has been started.
 
   <u>**Parameters:**</u>
 
@@ -654,7 +650,7 @@ These events can only be triggered by the room's host.
 * <details>
   <summary><u>GameStop(byId: int): void</u></summary>
 
-  The game has just been stopped.
+  Called just after the game has been stopped.
 
   <u>**Parameters:**</u>
 
@@ -670,7 +666,7 @@ Beware that these callbacks do not exist in Renderer objects, but they do in all
 * <details>
   <summary><u>modifyPlayerData(playerId: int, name: string, flag: string, avatar: string, conn: string, auth: string): [modifiedName: string, modifiedFlag: string, modifiedAvatar: string] | null</u></summary>
 
-  If defined, modifies the player's properties just before the player has joined the room.
+  Called just before the player has joined the room. Using this callback, you may block all players or modify all players' name, flag and avatar properties just before they join the room.
 
   <u>**Parameters:**</u>
 
@@ -769,7 +765,7 @@ Beware that these callbacks do not exist in Renderer objects, but they do in all
 * <details>
   <summary><u>onOperationReceived(type: int, msg: object, globalFrameNo: int, clientFrameNo: int): boolean</u></summary>
 
-  If defined, runs for each message received from all clients in a host room.
+  If defined, runs for each message received from all clients in a host room, before they are processed and sent to all clients. This is the most important callback inside a host room; all permission logic should reside here. You are also allowed to modify the contents of all messages here.
 
   <u>**Parameters:**</u>
 
@@ -808,7 +804,7 @@ These events will only work on host or client rooms that are using this API. The
 * <details>
   <summary><u>CustomEvent(type: int, data: object, byId: int): void</u></summary>
 
-  A custom event has just been triggered.
+  Called just after a custom event has been triggered.
 
   <u>**Parameters:**</u>
 

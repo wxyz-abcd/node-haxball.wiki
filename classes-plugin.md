@@ -133,7 +133,9 @@ The API can work with the following callback functions inside a `Plugin` object.
 
   If defined, called while creating or joining a room, or during a call to `Room.updatePlugin`. You should write all custom initialization logic inside this callback function.
 
-  <u>**Parameters:**</u> None
+  <u>**Parameters:**</u>
+  
+  - `room: Room`: The current room instance. Store this object to access its functions from the callbacks later.
 
   <u>**Return value:**</u> void
 </details>

@@ -49,13 +49,11 @@ const CollisionFlags = {
 
 ### Short description for each flag:
 
-`none`: Empty flag. You do not need this.
+`ball`: If defined, the object will accept collisions with other "ball"s.
 
-`ball`: If defined, the object will accept collisions with balls.
+`red`, `blue`: If defined, the object will accept collisions with other "red"s/"blue"s.
 
-`red`, `blue`: If defined, the object will accept collisions with reds/blues.
-
-`redKO`, `blueKO`: If defined, the object will accept collisions with reds/blues only until the kick off event happens. 
+`redKO`, `blueKO`: If defined, the object will accept collisions with other "red"s/"blue"s only until the kick off event happens. 
 
 `wall`: If defined, the object will act as a wall.
 

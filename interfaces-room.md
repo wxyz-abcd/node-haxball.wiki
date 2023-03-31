@@ -41,7 +41,7 @@ These functions are used to create/join a room or room-like object.
     - `id: string`: The id of the room to join. For example, if the room link is `https://www.haxball.com/play?c=31IBNI3w4F0`, the id of this room is `31IBNI3w4F0`.
     - `password: string | null`: A password value to join the room if the room is password-protected.
     - `token: string | null`: If the room is recaptcha-protected, you have to use a client token. Currently there is not any other clean way of generating this token for Haxball's original backend except using the NW.js token generator project, so you might want to look at it.
-    - `authObj: AuthObj`: An auth object that has to be initialized by `Utils.generateAuth()` or `Utils.authFromKey()` before being used here.
+    - `authObj: Auth`: An auth object that has to be initialized by `Utils.generateAuth()` or `Utils.authFromKey()` before being used here.
   - `commonParams: object`: A custom `HaxballClient`-like object. [[(documentation)|uncategorized/haxballClient]]
 
   <u>**Return value:**</u> A custom `HaxballClient` object. [[(documentation)|uncategorized/haxballClient]]
@@ -57,8 +57,8 @@ These functions are used to create/join a room or room-like object.
   - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `3.1`, `4` and `6` of our event callbacks [[documentation|uncategorized/commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
   - `options: object`: An object that might have the following keys:
     - `controlledPlayerId: int | null`: Id of the player to be controlled.
-    - `requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null`: Override function for `requestAnimationFrame`. (`null` = use library's default `requestAnimationFrame`.)
-    - `cancelAnimationFrame: ((handle: number)=>void) | null`: Override function for `cancelAnimationFrame`. (`null` = use library's default `cancelAnimationFrame`.)
+    - `requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null`: Override function for `requestAnimationFrame`. Omit to use library's default `requestAnimationFrame`.
+    - `cancelAnimationFrame: ((handle: number)=>void) | null`: Override function for `cancelAnimationFrame`. Omit to use library's default `cancelAnimationFrame`.
     - `fps_limit: int | null`: Any positive number that will be used as the fps limit. (`null` = no limit)
 
   <u>**Return value:**</u> An instance of the SandboxRoom structure [[(documentation)|uncategorized/sandboxRoom]].
@@ -67,25 +67,25 @@ These functions are used to create/join a room or room-like object.
 ## 2. Properties
 
 - `isHost: boolean`: `true` for a host room, `false` for a client room.
-- `client: HaxballClient`: A reference to a HaxballClient[[(documentation)|uncategorized/haxballClient]] object. This object is used internally. 
+- `client: HaxballClient`: A reference to a HaxballClient[[(documentation)|uncategorized/haxballClient]] object that was created and returned from the call to `Room.join` or `Room.create`. This object is used internally. 
 - `currentPlayerId: int`: Current player's id.
-- `currentPlayer: Player`: The original current player object.
-- `state: RoomState`: The original object that holds the whole room state.
-- `stateExt: RoomState | null`: The original object that holds the whole extrapolated room state. Returns null if no extrapolated data is available yet.
-- `gameState: GameState | null`: The original object that holds the game state information. Returns null if game is not active.
-- `gameStateExt: GameState | null`: The original object that holds the extrapolated game state information. Returns null if game is not active or no extrapolated data is available yet.
-- `sdp: string`: Current room's sdp value. (only for client rooms)
+- `currentPlayer: Player`: The current Player object.
+- `state: RoomState`: The object that holds the whole room state.
+- `stateExt: RoomState | null`: The object that holds the whole extrapolated room state. Returns null if no extrapolated data is available yet.
+- `gameState: GameState | null`: The object that holds the game state information. Returns null if game is not active.
+- `gameStateExt: GameState | null`: The object that holds the extrapolated game state information. Returns null if game is not active or no extrapolated data is available yet.
+- `sdp: string`: Session description value of the room's WebRTC connection. (only for client rooms)
 - `kickTimeout: int`: Time between releasing and re-pressing the kick key. `kickTimeout` <= `0` means that this feature is disabled. (in milliseconds, defaults to `-1`)
-- `renderer: Renderer`: Room's current renderer object. Might be null.
+- `renderer: Renderer`: The current renderer object. Might be null.
 - `plugins: Plugin[]`: Array of all available plugins. This is used internally to restore the order of plugins while a plugin is being activated/deactivated.
 - `activePlugins: Plugin[]`: Array of currently active plugins. This is used internally for callbacks.
 - `pluginsMap: object`: All available plugins mapped as `pluginsMap[plugin.name] = plugin`, for meaningful communication between plugins/renderers/roomConfigs inside our custom Plugin/Renderer/RoomConfig codes.
-- `name: string`: Current name of the room. read-only.
-- `link: string`: Current url of the room. read-only.
+- `name: string`: The name of the room. read-only.
+- `link: string`: The url of the room. read-only.
 - `timeLimit: int`: The game's current time limit. read-only.
 - `scoreLimit: int`: The game's current score limit. read-only.
-- `stadium: Stadium`: Current stadium object of the room. read-only.
-- `players: Player[]`: Current list of players in the room. read-only.
+- `stadium: Stadium`: The stadium object of the room. read-only.
+- `players: Player[]`: The list of players in the room. read-only.
 - `redScore: int | null`: Red team's current score. `null` if game is not active. read-only.
 - `blueScore: int | null`: Blue team's current score. `null` if game is not active. read-only.
 - `timeElapsed: int | null`: Elapsed time in current game. `null` if game is not active. read-only.
@@ -95,7 +95,7 @@ These functions are used to create/join a room or room-like object.
 * <details>
   <summary><u>leave(): void</u></summary>
 
-  Sets the room's `properties`.  Only room host can use this function.
+  Leaves the current room. Also releases the resources used by this object.
 
   <u>**Parameters:**</u> None.
 
@@ -104,6 +104,8 @@ These functions are used to create/join a room or room-like object.
 
 * <details>
   <summary><u>setProperties(properties: object): void</u></summary>
+
+  Sets the room's `properties`.  Only room host can use this function.
 
   <u>**Parameters:**</u>
   
@@ -125,7 +127,7 @@ These functions are used to create/join a room or room-like object.
 
   <u>**Parameters:**</u>
   
-  - `on: boolean`: Whether we want to activate recaptcha or not.
+  - `on: boolean`: The desired activation status of room's recaptcha mode.
 
   <u>**Return value:**</u> void.
 </details>
@@ -457,7 +459,7 @@ These functions are used to create/join a room or room-like object.
 * <details>
   <summary><u>resetTeams(): void</u></summary>
 
-  Moves every player to spectators. admin-only.
+  Moves every player to the spectators team. admin-only.
 
   <u>**Parameters:**</u> None
 
@@ -467,7 +469,7 @@ These functions are used to create/join a room or room-like object.
 * <details>
   <summary><u>randTeams(): void</u></summary>
 
-  Removes the last two players from spectators and adds them to consecutive teams. The first is added to a random team, the second is added to the rival of the first team, etc. If there is only one player, it is added to a random team. admin-only.
+  Removes the last two players from the spectators team and adds them to consecutive teams. The first is added to a random team, the second is added to the rival of the first team, etc. If there is only one player, it is added to a random team. admin-only.
 
   <u>**Parameters:**</u> None
 
@@ -477,11 +479,11 @@ These functions are used to create/join a room or room-like object.
 * <details>
   <summary><u>resetTeam(teamId: int): void</u></summary>
 
-  Moves every player in a team to spectators. admin-only.
+  Moves every player in a team to the spectators team. admin-only.
 
   <u>**Parameters:**</u>
 
-  - `teamId: int`: Id of the team whose whose players will be moved to spectator.
+  - `teamId: int`: Id of the team whose whose players will be moved to the spectators team.
 
   <u>**Return value:**</u> void
 </details>
@@ -583,7 +585,7 @@ These functions are used to create/join a room or room-like object.
 
   - `playerId: int`: Id of the player who is being kicked/banned.
   - `reason: string`: The kick/ban reason. If `null`, it is interpreted as he/she leaving by himself/herself, and the `ban` value is ignored in that case.
-  - `isBanning: boolean`: if `true`, the player is being banned; otherwise, the player is being kicked.
+  - `isBanning: boolean`: If `true`, the player is being banned; otherwise, the player is being kicked.
 
   <u>**Return value:**</u> void
 </details>
@@ -700,7 +702,7 @@ These functions are used to create/join a room or room-like object.
 
   <u>**Parameters:**</u> None
 
-  <u>**Return value:**</u> `UInt8Array` data if succeeded, `null` otherwise.
+  <u>**Return value:**</u> The recorded `UInt8Array` replay data if succeeded, `null` otherwise.
 </details>
 
 * <details>
@@ -720,7 +722,7 @@ These functions are used to create/join a room or room-like object.
 
   <u>**Parameters:**</u>
 
-  - `roomConfig: RoomConfig`: 
+  - `roomConfig: RoomConfig`: The new `RoomConfig` instance to be replaced with the room's current one.
   
   <u>**Return value:**</u> void
 </details>
@@ -732,7 +734,7 @@ These functions are used to create/join a room or room-like object.
 
   <u>**Parameters:**</u>
 
-  - `roomConfig: RoomConfig`: The RoomConfig object to be mixed with the current room's RoomConfig object.
+  - `roomConfig: RoomConfig`: The `RoomConfig` object to be mixed with the current room's RoomConfig object.
 
   <u>**Return value:**</u> void
 </details>
@@ -769,7 +771,11 @@ These functions are not supported by the original Haxball client. You would need
 * <details>
   <summary><u>takeSnapshot(): RoomState</u></summary>
 
-  Returns a snapshot of the current game state. you can load this object directly into sandbox using its `useSnapshot(roomState)` function. Note that the values stored here are the currently active values, not the static and stored ones.
+  Returns a snapshot of the current room state. You can load this object directly into sandbox using its `useSnapshot(roomState)` function. Note that the values stored here are the currently active values, not the static and stored ones.
+
+  <u>**Parameters:**</u> None.
+  
+  <u>**Return value:**</u> The snapshot copy of the current room's state.
 </details>
 
 * <details>
@@ -777,7 +783,9 @@ These functions are not supported by the original Haxball client. You would need
 
   Returns all current game objects in hbs/json format. Note that the values written here are the currently active values, not the static and stored ones.
 
-  <u>**Return value:**</u> A json object.
+  <u>**Parameters:**</u> None.
+  
+  <u>**Return value:**</u> A json object that represents all objects in the current stadium.
 </details>
 
 * <details>
@@ -1093,7 +1101,7 @@ These functions are not supported by the original Haxball client. You would need
 </details>
 
 * <details>
-  <summary><u>findVertexIndicesOfSegment(idx: int): int[]</u></summary>
+  <summary><u>findVertexIndicesOfSegment(idx: int): int[] | null</u></summary>
 
   Returns the indices of vertices that form a segment. 
 
@@ -1101,7 +1109,7 @@ These functions are not supported by the original Haxball client. You would need
 
     - `idx: int`: The index of the segment that contain the vertices whose indices we are trying to find.
 
-  <u>**Return value:**</u> An array in this format: `[index1: int, index2: int]`. `index1` and `index2` are the indices of the 1st and 2nd vertices of the queried segment.
+  <u>**Return value:**</u> An array in this format: `[index1: int, index2: int]`. `index1` and `index2` are the indices of the 1st and 2nd vertices of the queried segment. Returns `null` if the segment does not exist.
 </details>
 
 * <details>
@@ -1209,7 +1217,7 @@ These functions are not supported by the original Haxball client. You would need
 
   <u>**Parameters:**</u>
 
-    - `idx: int`: Index of the disc that is desired to be updated.
+    - `discObj: Disc`: The disc that is desired to be updated.
     - `data: object`: An object with the following structure:
       - `pos: [x: number, y: number] | null`: The new position of the disc.
       - `speed: [x: number, y: number] | null`: The new speed of the disc.
@@ -1697,8 +1705,7 @@ These functions are intended to be used in host mode to create/control in-memory
 
     - `teamId: int`: Id of the team whose colors are desired to change.
     - `angle: int`: The angle of stripes for the inner colors. Should be between `0` and `180`.
-    - `colors: int[]`: This array can contain minimum 1, maximum 4 integers; where 0 <= each integer <= 16777215. 
-  The first element is the text color and the rest are inner stripe colors.
+    - `colors: int[]`: This array can contain minimum 1, maximum 4 integers; where 0 <= each integer <= 16777215. The first element is the text color and the rest are inner stripe colors.
     - `byId: int`: Id of the player who will look like he/she sent this event.
 
   <u>**Return value:**</u> void

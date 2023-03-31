@@ -41,9 +41,9 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 * <details>
   <summary><u>takeSnapshot(): RoomState</u></summary>
 
-  Returns a complete snapshot of the current room state.
+  Returns a snapshot of the current room state. You can load this object directly into sandbox using its `useSnapshot(roomState)` function. Note that the values stored here are the currently active values, not the static and stored ones.
 
-  <u>**Return value:**</u> void.
+  <u>**Return value:**</u> The snapshot copy of the current RoomState object.
 </details>
 
 * <details>
@@ -415,7 +415,7 @@ This is not an instance of a class, but a custom object generated on the fly, wi
   <u>**Parameters:**</u>
 
   - `type: int`: The type of the custom event.
-  - `data: object`: The data of the custom event.
+  - `data: object`: The data of the custom event. (Any JSON object)
   - `byId: int`: Id of the player who triggered this custom event.
 
   <u>**Return value:**</u> void.

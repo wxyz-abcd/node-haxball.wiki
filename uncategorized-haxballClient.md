@@ -12,7 +12,7 @@ The keys for this object can be grouped in three categories:
 
 - `config: RoomConfig | null`: The `RoomConfig` object that contains all the main callbacks of this room. Default value is `null`. Note that the api will generate an empty config if you do not provide one. Look at <a href="https://github.com/wxyz-abcd/node-haxball/tree/main/examples/roomConfigs/method2">examples/roomConfigs/method2</a> folder for example RoomConfigs to use here, or <a href="https://github.com/wxyz-abcd/node-haxball/blob/main/src/roomConfigTemplate_method2.js">src/roomConfigTemplate_method2.js</a> for a template RoomConfig that contains all callbacks. ([[documentation|classes/roomConfig]])
 
-- `renderer: Renderer | null`: The `Renderer` object that will render the game. The object should be derived from the provided `Renderer` class. Default value is `null`. Look at <a href="https://github.com/wxyz-abcd/node-haxball/tree/main/examples/renderers">examples/renderers</a> folder for example RoomConfigs to use here, or <a href="https://github.com/wxyz-abcd/node-haxball/blob/main/src/rendererTemplate.js">src/rendererTemplate.js</a> for a template Renderer that contains all callbacks. ([[documentation|classes/renderer]])
+- `renderer: Renderer | null`: The `Renderer` object that will render the game. The object should be derived from the provided `Renderer` class. Default value is `null`. Look at <a href="https://github.com/wxyz-abcd/node-haxball/tree/main/examples/renderers">examples/renderers</a> folder for example Renderers to use here, or <a href="https://github.com/wxyz-abcd/node-haxball/blob/main/src/rendererTemplate.js">src/rendererTemplate.js</a> for a template Renderer that contains all callbacks. ([[documentation|classes/renderer]])
 
 - `plugins: Plugin[]`: An array of `Plugin` objects to be used. the objects should be derived from the provided `Plugin` class. Default value is `[]`. Look at <a href="https://github.com/wxyz-abcd/node-haxball/tree/main/examples/plugins">examples/plugins</a> folder for example Plugins to use here, or <a href="https://github.com/wxyz-abcd/node-haxball/blob/main/src/rendererTemplate.js">src/pluginTemplate.js</a> for a template Plugin that contains all callbacks. ([[documentation|classes/plugin]])
 
@@ -20,7 +20,7 @@ The keys for this object can be grouped in three categories:
 
 - `kickTimeout: int`: When we kick the ball, it causes us to release kick button by default. This API changes it so that it causes a timeout that makes us automatically press kick button again. We may assign a negative value to disable this feature. Default value is `-1`.
 
-- `room: Room`: This value is `null` until joinRoom or createRoom operation is successful. After that, a pointer to the created/joined room object is auto-assigned to this variable. Do not modify this value. ([[documentation|interfaces/room]])
+- `room: Room`: Do not modify this value. This value is `null` until joinRoom or createRoom operation is successful. After that, a pointer to the created/joined room object is auto-assigned to this variable. ([[documentation|interfaces/room]])
 
 ## 2. Callbacks
 
