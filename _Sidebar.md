@@ -32,6 +32,7 @@
     <details open>
       <summary>Classes</summary>
 
+      * [[Library|classes/library]]
       * [[RoomConfig|classes/roomConfig]]
       * [[Plugin|classes/plugin]]
       * [[Renderer|classes/renderer]]
