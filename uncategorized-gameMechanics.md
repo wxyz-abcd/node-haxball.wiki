@@ -48,6 +48,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    event((event message))
     ae[Apply event to current game state]
     rcobe{RoomConfig.onBeforeEvent}
     break[Break player's connection to host]
@@ -59,11 +60,12 @@ flowchart TD
     rcoe[RoomConfig.onEvent]
     roe[Renderer.onEvent]
     rcoae[RoomConfig.onAfterEvent]
-    ae-->rcobe
+    event-->rcobe
     rcobe-->|false| discard
     rcobe-->|throw exception| break
     rcobe-->|anything else=customData| accept
-    accept-->poe
+    accept-->ae
+    ae-->poe
     poe-->rcoe
     rcoe-->roe
     roe-->rcoae

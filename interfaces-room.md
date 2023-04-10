@@ -76,10 +76,13 @@ These functions are used to create/join a room or room-like object.
 - `gameStateExt: GameState | null`: The object that holds the extrapolated game state information. Returns null if game is not active or no extrapolated data is available yet.
 - `sdp: string`: Session description value of the room's WebRTC connection. (only for client rooms)
 - `kickTimeout: int`: Time between releasing and re-pressing the kick key. `kickTimeout` <= `0` means that this feature is disabled. (in milliseconds, defaults to `-1`)
-- `renderer: Renderer`: The current renderer object. Might be null.
+- `config: RoomConfig`: The current roomConfig object.
+- `renderer: Renderer | null`: The current renderer object. Might be null.
 - `plugins: Plugin[]`: Array of all available plugins. This is used internally to restore the order of plugins while a plugin is being activated/deactivated.
 - `activePlugins: Plugin[]`: Array of currently active plugins. This is used internally for callbacks.
-- `pluginsMap: object`: All available plugins mapped as `pluginsMap[plugin.name] = plugin`, for meaningful communication between plugins/renderers/roomConfigs inside our custom Plugin/Renderer/RoomConfig codes.
+- `pluginsMap: object`: All available plugins mapped as `pluginsMap[plugin.name] = plugin`, for meaningful communication between addons inside our custom addon codes.
+- `libraries: Library[]`: Array of all available libraries.
+- `librariesMap: object`: All available libraries mapped as `librariesMap[library.name] = library`, for meaningful communication between addons inside our custom addon codes.
 - `name: string`: The name of the room. read-only.
 - `link: string`: The url of the room. read-only.
 - `timeLimit: int`: The game's current time limit. read-only.
@@ -762,6 +765,19 @@ These functions are used to create/join a room or room-like object.
   - `renderer: Renderer`: The new Renderer object that will replace the old one.
 
   <u>**Return value:**</u> void
+
+* <details>
+  <summary><u>updateLibrary(libraryIndex: int, newLibraryObj: Library): void</u></summary>
+
+  Replaces the `Library` at the specified `libraryIndex` with the `newLibraryObj` library. The old library is finalized and the new library is initialized. The names of the libraries must be the same.
+
+  <u>**Parameters:**</u>
+
+  - `libraryIndex: int`: The index of the library that is about to be replaced with the new Library object.
+  - `newLibraryObj: Library`: The new Library object that will replace the old one.
+
+  <u>**Return value:**</u> void
+</details>
 </details>
 
 ## 4. Sandbox Mode Functions

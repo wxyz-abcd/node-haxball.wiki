@@ -33,7 +33,7 @@ Welcome to the documentation for node-haxball, the most powerful API to interact
       - Load stadium bug.
     - Language support.
     - Error codes.
-    - Ability to update renderer/plugin/roomConfigs on the fly.
+    - Ability to update addons on the fly.
     - Ability to use custom backend server and/or proxy server.
     - Lots of example plugins:
       - controlOtherPlayers.

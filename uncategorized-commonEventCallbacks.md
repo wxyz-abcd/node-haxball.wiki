@@ -230,18 +230,6 @@ These events can only be triggered by the room's host.
 </details>
 
 * <details>
-  <summary><u>LocalFrame(localFrameNo: int): void</u></summary>
-
-  Called just after a new game frame has finished. This is just like a game tick, but with a reference frame no value. In the future, this event might be merged with the GameTick event.
-
-  <u>**Parameters:**</u>
-
-  - `localFrameNo: int`: An independent and always increasing frame number value.
-
-  <u>**Return value:**</u> void.
-</details>
-
-* <details>
   <summary><u>CollisionDiscVsDisc(discId1: int, discPlayerId1: int, discId2: int, discPlayerId2: int): void</u></summary>
 
   Called just after a collision has happened between two discs.
@@ -374,6 +362,19 @@ These events can only be triggered by the room's host.
 
   - `oldPluginObj: Plugin`: The old Plugin object.
   - `newPluginObj: Plugin`: The new Plugin object.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>LibraryUpdate(oldLibraryObj: Library, newLibraryObj: Library): void</u></summary>
+
+  Called just after an old library object has been replaced by a new one.
+
+  <u>**Parameters:**</u>
+
+  - `oldLibraryObj: Library`: The old Library object.
+  - `newLibraryObj: Library`: The new Library object.
 
   <u>**Return value:**</u> void.
 </details>

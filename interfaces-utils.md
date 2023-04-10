@@ -198,6 +198,29 @@ This object consists of several helper utility functions for developers.
 </details>
 
 * <details>
+  <summary><u>reverseKeyState(state: int): object</u></summary>
+
+  Returns the explanation of the given key state.
+
+  <u>**Parameters:**</u>
+
+  - `state: int`: An integer in the range \[0, 31\].
+  
+  <u>**Return value:**</u> 
+
+  An object that has the following keys:
+    - `dirX: int`: X direction. One of \[`-1`:left, `0`:still, `1`:right\].
+    - `dirY: int`: Y direction. One of \[`-1`:up, `0`:still, `1`:down\].
+    - `kick: boolean`: State of the kick button.
+
+  <u>**Example:**</u>
+
+  ```js
+  console.log(Utils.reverseKeyState(3));
+  ```
+</details>
+
+* <details>
   <summary><u>getGeo(): Promise(GeoLocation)</u></summary>
 
   Connects to Haxball's backend server, retrieves your location based on IP address using backend's geolocation API and returns it.

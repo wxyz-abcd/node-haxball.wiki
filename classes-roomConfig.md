@@ -39,7 +39,11 @@ Defines these functions that has to exist in every RoomConfig:
   <summary><u>RoomConfig.prototype.defineVariable(variableObj: object): object</u></summary>
   
   This function defines a variable inside the RoomConfig object that can be changed from outside. The default behavior of this function is as follows:
-
+  ```js
+  function defineVariable(x){
+    return x?.value;
+  };
+  ```
   If we want to make use of the metadata that we sent into this function; we can override this function, but have to be careful to always `return variableObj?.value;` in the end.
 
   <u>**Parameters:**</u>
