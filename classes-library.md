@@ -34,53 +34,47 @@ Defines these functions that has to exist in every Library:
 </details>
 
 * <details>
-  <summary><u>Library.prototype.defineVariable(variableObj: object): object</u></summary>
+  <summary><u>Library.prototype.defineVariable(variableObj: Variable): void</u></summary>
   
-  This function defines a variable inside the Library object that can be changed from outside. The default behavior of this function is as follows:
-  ```js
-  function defineVariable(x){
-    return x?.value;
-  };
-  ```
-  If we want to make use of the metadata that we sent into this function; we can override this function, but have to be careful to always `return variableObj?.value;` in the end.
-
+  This function defines a variable inside the Addon object that can be changed 
+  from outside. If we want to make use of the metadata that we sent into this 
+  function, we can override this function. Only name and value fields are used
+  by the default implementation. The implementation also depends on the API's
+  global `config.noVariableValueChangeEvent` variable.
+   
   <u>**Parameters:**</u>
 
-  - `variableObj: object`: An object that holds some metadata values along with the variable's value. This object might depend on what you want to do with this API. The examples in the GitHub repo are intended to be shown in a web application GUI that can be accessed by anyone. Therefore, the following structure is used for this object:
-    - `name: string`: Name of the variable that will be displayed on the GUI.
-    - `type: int`: Type of this variable. 
-    - `value: object`: The default/initial value of this variable.
-    - `description: string`: A detailed description of this variable.
-    - `range: object`: The possible range of this variable's value. Should only be applied to numbers(literally) and maybe strings(for min and max length of the string).
-      - `min: number`: The minimum value for this variable.
-      - `max: number`: The maximum value for this variable.
-      - `step: number`: The step increment/decrement for this variable. (for easy increment/decrement via a spinbox)
+  - `variableObj: Variable`: An object that might hold some metadata values along with the variable's 
+  name and value. This object might depend on what you want to do with this API. The examples 
+  in the GitHub repo are intended to be shown in a web application GUI that can be accessed by 
+  anyone. Therefore, the following structure is used for this object:
+    - `name: string`: Name of the variable.
+    - `value: any`: The default/initial value of this variable.
+    - `type: VariableType`: Type of this variable. (omittable)
+    - `description: string`: A detailed description of this variable. (omittable)
+    - `range: object`: The possible range of this variable's value. Should only be applied to numbers(literally) and maybe strings(for min and max length of the string). (omittable)
+      - `min: number`: The minimum value for this variable. (omittable)
+      - `max: number`: The maximum value for this variable. (omittable)
+      - `step: number`: The step increment/decrement for this variable. (for easy increment/decrement via a spinbox) (omittable)
 
   <u>**Return value:**</u> The initial value of this variable.
 
-  <u>**Default definition (in node.js):**</u>
-  ```js
-  RoomConfig.prototype.defineVariable = function(variableObj){
-    return variableObj?.value;
-  };
-  ```
-
   <u>**Example (default) definition (in a complex website):**</u>
   ```js
-  RoomConfig.prototype.defineMetadata = function(metadata){
+  Library.prototype.defineMetadata = function(metadata){
     //...do other stuff...
-    this.variables = {}; // define an object that will hold all variable details inside all RoomConfigs.
+    this.variables = {}; // define an object that will hold all variable details inside all Libraries.
   };
-  RoomConfig.prototype.defineVariable = function(variable){
+  var originalDefineVariable = Library.prototype.defineVariable;
+  Library.prototype.defineVariable = function(variable){
     //...do other stuff...
-    this.variables[variable.name] = { // store all variable details inside all RoomConfigs, so that you can show them later in your GUI application if you want to.
+    originalDefineVariable(variable);
+    this.variables[variable.name] = { // store all variable details inside all Libraries, so that you can show them later in your GUI application if you want to.
       type: variable.type, 
-      value: variable.value,
       range: variable.range, 
       description: variable.description
     };
     //...do other stuff...
-    return variable.value; // Do not forget to return this value.
   };
   ```
 </details>
@@ -109,18 +103,20 @@ function TestLibrary(API){
 }
 ```
 
-## 3. Callbacks
+## 3. Properties
+
+- `room: Room`: The Room object that this Library is attached to.
+
+## 4. Callbacks
 
 The API can work with the following callback functions inside a `Library` object.
 
 * <details>
-  <summary><u>initialize(room: Room): void</u></summary>
+  <summary><u>initialize(): void</u></summary>
 
   If defined, called while creating or joining a room, or during a call to `Room.updateLibrary`. You should write all custom initialization logic inside this callback function.
 
-  <u>**Parameters:**</u>
-  
-  - `room: Room`: The current room instance. Store this object to access its functions from the callbacks later.
+  <u>**Parameters:**</u> None
 
   <u>**Return value:**</u> void
 </details>

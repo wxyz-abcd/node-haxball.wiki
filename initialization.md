@@ -54,7 +54,8 @@ type LibConfig = {
     HttpUrl: string = 'https://www.haxball.com/rs/'
   },
   fixNames: boolean = true,
-  version: number = 9
+  version: number = 9,
+  noVariableValueChangeEvent: boolean = false
 }
 ```
 
@@ -67,3 +68,5 @@ type LibConfig = {
 - `fixNames` determines whether to add some extra properties that helps us to understand the purposes of certain important variables.
 
 - `version` is Haxball's expected version number. Beware that if you change this, you might not be able to join Haxball rooms due to version mismatch, and other people might not join your rooms with the same reason. This is designed for complete custom Haxball websites to which you can invite lots of people, and nobody else can join the created room from normal clients.
+
+- `noVariableValueChangeEvent`; if `true`, disables the mechanism that enables variable value change event which in turn improves performance while reaching a variable's value that was defined by any `Addon.defineVariable` function. (Variable will have a directly accessable, actual value; instead of a property that points to the actual variable.)

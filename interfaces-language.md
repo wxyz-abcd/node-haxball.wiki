@@ -2,7 +2,7 @@
 
 All properties and methods about global language handling reside in this object. 
 
-(Look inside <a href="https://github.com/wxyz-abcd/node-haxball/blob/main/src/defaultLanguage.js">src/defaultLanguage.js</a> for the default language function and example usage.)
+(Look inside <a href="https://github.com/wxyz-abcd/node-haxball/blob/main/examples/languages/englishLanguage.js">examples/languages/englishLanguage.js</a> for the default language function and example usage.)
 
 ## 1. Properties
 

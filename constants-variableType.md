@@ -4,18 +4,19 @@ While writing an addon, one might want to define variables whose values can be a
 
 ```js
 const VariableType = {
-  Boolean: 0,
-  Integer: 1,
-  Number: 2,
-  String: 3,
-  Color: 4,
-  CollisionFlags: 5,
-  Coordinate: 6,
-  Team: 7,
-  TeamWihSpec: 8,
-  BgType: 9,
-  CameraFollow: 10,
-  KickOffReset: 11,
-  Flag: 12
+  Void: 0,
+  Boolean: 1,
+  Integer: 2,
+  Number: 3,
+  String: 4,
+  Color: 5,
+  CollisionFlags: 6,
+  Coordinate: 7,
+  Team: 8,
+  TeamWihSpec: 9,
+  BgType: 10,
+  CameraFollow: 11,
+  KickOffReset: 12,
+  Flag: 13
 };
 ```

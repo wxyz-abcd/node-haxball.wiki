@@ -721,7 +721,7 @@ These functions are used to create/join a room or room-like object.
 * <details>
   <summary><u>setConfig(roomConfig: RoomConfig): void</u></summary>
 
-  Sets the `RoomConfig` object that contains all the main callbacks of this room.
+  Sets the `RoomConfig` object that contains all the main callbacks of this room. The old roomConfig is finalized and the new roomConfig is initialized.
 
   <u>**Parameters:**</u>
 

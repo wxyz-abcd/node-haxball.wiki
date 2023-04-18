@@ -391,8 +391,22 @@ These events can only be triggered by the room's host.
   <u>**Return value:**</u> void.
 </details>
 
-## 4. Common Events
+* <details>
+  <summary><u>onVariableValueChange(addonObject: Addon, variableName: string, oldValue: any, newValue: any): void</u></summary>
 
+  Called just after the value of a variable has been changed.
+
+  <u>**Parameters:**</u>
+
+  - `addonObject: Addon`: The Addon object that the variable belongs to.
+  - `variableName: string`: The name of the variable whose value has been changeed.
+  - `oldValue: any`: The old value of the variable.
+  - `newValue: any`: The new value of the variable.
+
+  <u>**Return value:**</u> void.
+</details>
+
+## 4. Common Events
 
 * <details>
   <summary><u>PlayerSyncChange(playerId: int, value: boolean): void</u></summary>
