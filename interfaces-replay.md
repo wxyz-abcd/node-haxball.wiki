@@ -18,7 +18,7 @@ This object consists of functions related to replay files.
 
   <u>**Caution:**</u> Any internal error will be thrown and should be caught using a try-catch block.
 
-  <u>**Return value:**</u> An instance of the [[(ReplayReader)|uncategorized/replayReader]] structure.
+  <u>**Return value:**</u> An instance of the [[ReplayReader|uncategorized/replayReader]] structure.
 
   <u>**Example:**</u>
   ```js
@@ -53,7 +53,7 @@ This object consists of functions related to replay files.
 
   <u>**Caution:**</u> Any internal error will be thrown and should be caught using a try-catch block.
 
-  <u>**Return value:**</u> An instance of the [[(ReplayData)|uncategorized/replayData]] structure.
+  <u>**Return value:**</u> An instance of the [[ReplayData|uncategorized/replayData]] structure.
 
   <u>**Example:**</u>
   ```js
@@ -75,7 +75,7 @@ This object consists of functions related to replay files.
 
   <u>**Parameters:**</u>
 
-  - `data`: Must be an instance of the [[(ReplayData)|uncategorized/replayData]] structure.
+  - `data`: Must be an instance of the [[ReplayData|uncategorized/replayData]] structure.
 
   <u>**Caution:**</u> Any internal error will be thrown and should be caught using a try-catch block.
 
@@ -94,5 +94,5 @@ This object consists of functions related to replay files.
   ```
 
 * <details>
-  <summary><u>[[(ReplayData)|uncategorized/replayData]]</u></summary>
+  <summary><u>[[ReplayData|uncategorized/replayData]]</u></summary>
 </details>
