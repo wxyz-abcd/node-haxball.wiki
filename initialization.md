@@ -53,6 +53,7 @@ type LibConfig = {
     WebSocketUrl: string = 'wss://p2p.haxball.com/',
     HttpUrl: string = 'https://www.haxball.com/rs/'
   },
+  proxyAgent: ProxyAgentLike = null,
   fixNames: boolean = true,
   version: number = 9,
   noVariableValueChangeEvent: boolean = false
@@ -64,6 +65,8 @@ type LibConfig = {
 - `proxy` object defines the properties of a proxy server. You can change the default endpoints to fit your own proxy server here. 
   - WebSocket libraries inside browsers do not allow origin change for security reasons, so we need a proxy server to change the websocket request's origin for us. In custom environments like NW.js where origin change is allowed, we do not need to use a proxy server. In such cases, `WebSocketChangeOriginAllowed` can be `true`.
   - `WebSocketUrl` and `HttpUrl` both should always end with a trailing `/`. They are appended `host` or `client` at the end while being used.
+
+- `proxyAgent` is any http(s)/socks5 proxy agent that you can use with this api. Does not work in browsers. Applies to the websocket connections while using `Room.create` and `Room.join` if these functions are not called with their own `proxyAgent` parameters.
 
 - `fixNames` determines whether to add some extra properties that helps us to understand the purposes of certain important variables.
 

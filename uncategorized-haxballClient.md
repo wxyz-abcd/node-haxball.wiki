@@ -20,6 +20,8 @@ The keys for this object can be grouped in three categories:
 
 - `kickTimeout: int`: When we kick the ball, it causes us to release kick button by default. This API changes it so that it causes a timeout that makes us automatically press kick button again. We may assign a negative value to disable this feature. Default value is `-1`.
 
+- `proxyAgent`: Any http(s)/socks5 proxy agent that may be applied to the websocket connections. Does not work in browsers. Default value is `null`.
+
 - `room: Room`: Do not modify this value. This value is `null` until joinRoom or createRoom operation is successful. After that, a pointer to the created/joined room object is auto-assigned to this variable. ([[documentation|interfaces/room]])
 
 ## 2. Callbacks

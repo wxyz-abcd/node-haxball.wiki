@@ -19,8 +19,8 @@ const abcHaxballAPI = require("node-haxball");
 - We have to import these libraries in the given order:
 
   ```html
-  <script src="https://www.haxball.com/PFj3geCw/__cache_static__/g/vendor/json5.min.js"></script>
-  <script src="https://www.haxball.com/PFj3geCw/__cache_static__/g/vendor/pako.min.js"></script>
+  <script src="https://www.haxball.com/PwfmUfRI/__cache_static__/g/vendor/json5.min.js"></script>
+  <script src="https://www.haxball.com/PwfmUfRI/__cache_static__/g/vendor/pako-jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/wxyz-abcd/node-haxball@latest/src/api.js"></script>
   ```
 
@@ -41,8 +41,8 @@ const abcHaxballAPI = require("node-haxball");
   ```js
   const API = abcHaxballAPI(null, {
     proxy: {
-      WebSocketUrl: "wss://abc-haxball-proxy.up.railway.app/",
-      HttpUrl: "https://abc-haxball-proxy.up.railway.app/rs/"
+      WebSocketUrl: "wss://surf-emerald-armadillo.glitch.me/",
+      HttpUrl: "https://surf-emerald-armadillo.glitch.me/rs/"
     }
   });
   ```
@@ -56,8 +56,8 @@ const abcHaxballAPI = require("node-haxball");
     ```js
     const API = abcHaxballAPI(window, {
       proxy: {
-        WebSocketUrl: "wss://abc-haxball-proxy.up.railway.app/",
-        HttpUrl: "https://abc-haxball-proxy.up.railway.app/rs/"
+        WebSocketUrl: "wss://surf-emerald-armadillo.glitch.me/",
+        HttpUrl: "https://surf-emerald-armadillo.glitch.me/rs/"
       }
     });
     ```
@@ -69,7 +69,7 @@ const abcHaxballAPI = require("node-haxball");
     ```
 
 - NOTES: 
-  - Our <a href="https://abc-haxball-proxy.up.railway.app">proxy server</a> expires at the end of each month and does not work until around 10th of the next month.
+  - Our <a href="https://surf-emerald-armadillo.glitch.me">proxy server</a> goes to sleep mode if no request is made for about 5 minutes.
   - We also have an always-open <a href="https://abc-haxball-proxy.infinityfreeapp.com/?no_proxy_server=true">alternate url</a> but it does not have a proxy server, so you have to use the extension if you want to work with it.
   - The proxy server is in fact intended to be used publicly by everyone mostly for rapid bot development purposes, but it has the following limitations: (Because we are using the IP address of proxy server while we are using it as an actual proxy server.)
     - Once its IP address gets banned from a room, nobody can join to that room again using this proxy server. 
