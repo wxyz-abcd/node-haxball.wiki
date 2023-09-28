@@ -63,13 +63,14 @@ The keys for this object can be grouped in three categories:
 </details>
 
 * <details>
-  <summary><u>onConnectionStateChange(state: ConnectionState): void</u></summary>
+  <summary><u>onConnectionStateChange(state: ConnectionState, sdp: string|undefined): void</u></summary>
 
   Triggered when the connection's state changed.
 
   <u>**Parameters:**</u>
 
   - `state: ConnectionState`: The new connection state. ([[documentation|constants/connectionState]])
+  - `sdp: string|undefined`: The session description value for webrtc connection. (only exists if `state` is `ConnectingToPeer` or `AwaitingState`.)
 
   <u>**Return value:**</u> void.
 </details>
