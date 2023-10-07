@@ -41,6 +41,26 @@ This is a special structure that is returned from the function `Replay.read`.
 </details>
 
 * <details>
+  <summary><u>getCurrentFrameNo(): number</u></summary>
+  
+  Returns the current frame number.
+
+  <u>**Parameters:**</u> None.
+
+  <u>**Return value:**</u> The current frame number.
+</details>
+
+* <details>
+  <summary><u>setCurrentFrameNo(destinationFrameNo: number): void</u></summary>
+  
+  Plays the replay until the `destinationFrameNo` or end of replay is reached. Note that it may take some time to reach the destination frame number(especially if you are trying to rewind time), because the game state data is generated on the fly and not stored in memory. (It would probably use huge amounts of RAM.)
+
+  <u>**Parameters:**</u> The desired frame number.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
   <summary><u>getSpeed(): number</u></summary>
   
   Returns the current speed coefficient of this replay reader object.
@@ -81,7 +101,7 @@ This is a special structure that is returned from the function `Replay.read`.
 * <details>
   <summary><u>onDestinationTimeReached(): void</u></summary>
   
-  Called when the destination time has been reached, which only happens some time after a call to `setTime(destinationTime)`.
+  Called when the destination time or frame number has been reached, which only happens some time after a call to `setTime(destinationTime)` or `setCurrentFrameNo(destinationFrameNo)`.
 
   <u>**Parameters:**</u> None.
 

@@ -39,6 +39,18 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 </details>
 
 * <details>
+  <summary><u>executeEvent(eventMsg: HaxballEvent): void</u></summary>
+
+  Applies an event to the current room state. For example; the event object may come from a `ReplayData` structure, or from a `onOperationReceived(type, msg, globalFrameNo, clientFrameNo, customData)` callback.
+
+  <u>**Parameters:**</u>
+
+  - `eventMsg: HaxballEvent`: The event message to apply.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
   <summary><u>takeSnapshot(): RoomState</u></summary>
 
   Returns a snapshot of the current room state. You can load this object directly into sandbox using its `useSnapshot(roomState)` function. Note that the values stored here are the currently active values, not the static and stored ones.

@@ -69,6 +69,63 @@ This object consists of functions related to replay files.
 </details>
 
 * <details>
+  <summary><u>trim(replayData: ReplayData, params?: { beginFrameNo?: int, endFrameNo?: int }): void</u></summary>
+
+  Trims the given `ReplayData` between given frame numbers `beginFrameNo` and `endFrameNo`, both of which can be omitted and are 
+  inclusive. If omitted, `beginFrameNo` defaults to `0` and `endFrameNo` defaults to `replayData.totalFrames-1`
+
+  <u>**Parameters:**</u>
+
+  - `replayData`: The ReplayData structure that needs to be trimmed.
+  - `params`: An optional object that may contain `beginFrameNo` and `endFrameNo` integer keys.
+
+  <u>**Return value:**</u> void.
+
+  <u>**Example:**</u>
+  ```js
+  try{
+    var replayData = Replay.readAll(data);
+    Replay.trim(replayData, {beginFrameNo: 1000, endFrameNo: 5000});
+    // Now the replayData only contains the frames between 1000 and 5000.
+    // ...
+    // Do something with the replay data.
+  }
+  catch(error){ // this is of type HBError
+    console.log(error.toString()); // you have to use .toString() to convert it into a readable string
+  }
+  ```
+</details>
+
+* <details>
+  <summary><u>trimAsync(replayData: ReplayData, params?: { beginFrameNo?: int, endFrameNo?: int }): Promise(void)</u></summary>
+
+  Trims the given `ReplayData` between given frame numbers `beginFrameNo` and `endFrameNo`, both of which can be omitted and are 
+  inclusive. If omitted, `beginFrameNo` defaults to `0` and `endFrameNo` defaults to `replayData.totalFrames-1`.
+
+  <u>**Parameters:**</u>
+
+  - `replayData`: The ReplayData structure that needs to be trimmed.
+  - `params`: An optional object that may contain `beginFrameNo` and `endFrameNo` integer keys.
+
+  <u>**Return value:**</u> A Promise that is resolved when the trimming job is finished.
+
+  <u>**Example:**</u>
+  ```js
+  try{
+    var replayData = Replay.readAll(data);
+    Replay.trimAsync(replayData, {beginFrameNo: 1000, endFrameNo: 5000}).then(()=>{
+      // Now the replayData only contains the frames between 1000 and 5000.
+      // ...
+      // Do something with the replay data.
+    });
+  }
+  catch(error){ // this is of type HBError
+    console.log(error.toString()); // you have to use .toString() to convert it into a readable string
+  }
+  ```
+</details>
+
+* <details>
   <summary><u>writeAll(data: ReplayData): Uint8Array</u></summary>
 
   Writes the contents of a `ReplayData` structure into a new `Uint8Array` and returns it.
