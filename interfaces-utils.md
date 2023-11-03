@@ -221,6 +221,27 @@ This object consists of several helper utility functions for developers.
 </details>
 
 * <details>
+  <summary><u>runAfterGameTick(state: int): object</u></summary>
+
+  Runs a `callback` function after `ticks` game ticks.
+
+  <u>**Parameters:**</u>
+
+  - `callback: Function<void>`: The function to run.
+  - `ticks: int`: Number of ticks to wait before running the callback function. Defaults to `1`.
+  
+  <u>**Return value:**</u> void.
+
+  <u>**Example:**</u>
+
+  ```js
+  Utils.runAfterGameTick(()=>{
+    console.log("This code will run after 3 game ticks.");
+  }, 3);
+  ```
+</details>
+
+* <details>
   <summary><u>getGeo(): Promise(GeoLocation)</u></summary>
 
   Connects to Haxball's backend server, retrieves your location based on IP address using backend's geolocation API and returns it.

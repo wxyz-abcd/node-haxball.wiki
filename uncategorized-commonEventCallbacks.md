@@ -543,6 +543,30 @@ These events can only be triggered by the room's host.
 </details>
 
 * <details>
+  <summary><u>onPlayerDiscCreated(playerObj: Player): void</u></summary>
+
+  Called just after a disc object has been assigned to a player object.
+
+  <u>**Parameters:**</u>
+
+  - `playerObj: Player`: The new Player object that has just been assigned a disc object.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>onPlayerDiscDestroyed(playerObj: Player): void</u></summary>
+
+  Called just after a disc object has been removed from a player object.
+
+  <u>**Parameters:**</u>
+
+  - `playerObj: Player`: The Player object whose disc object has just been removed.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
   <summary><u>PlayerJoin(playerObj: Player): void</u></summary>
 
   Called just after a player has joined the room.
