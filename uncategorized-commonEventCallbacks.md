@@ -28,6 +28,18 @@ These events can only be received by a host room.
 </details>
 
 * <details>
+  <summary><u>BanClear(id: int): void</u></summary>
+
+  Called just after the ban of a player has been cleared using `room.clearBan(id)`.
+
+  <u>**Parameters:**</u>
+
+  - `id: int`: Id of the player whose ban has just been cleared.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
   <summary><u>RoomRecaptchaModeChange(on: boolean): void</u></summary>
 
   Called just after the room's recaptcha mode was changed using `room.setRecaptcha(on)`.
@@ -392,7 +404,7 @@ These events can only be triggered by the room's host.
 </details>
 
 * <details>
-  <summary><u>onVariableValueChange(addonObject: Addon, variableName: string, oldValue: any, newValue: any): void</u></summary>
+  <summary><u>VariableValueChange(addonObject: Addon, variableName: string, oldValue: any, newValue: any): void</u></summary>
 
   Called just after the value of a variable has been changed.
 

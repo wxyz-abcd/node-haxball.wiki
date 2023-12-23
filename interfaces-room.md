@@ -92,6 +92,9 @@ These functions are used to create/join a room or room-like object.
 - `redScore: int | null`: Red team's current score. `null` if game is not active. read-only.
 - `blueScore: int | null`: Blue team's current score. `null` if game is not active. read-only.
 - `timeElapsed: int | null`: Elapsed time in current game. `null` if game is not active. read-only.
+- `currentFrameNo: int`: The current frame number of the room. read-only.
+- `banList: ({ id: uint16, name: string, auth: string, conn: string, ips: string[] })[]`: the current list of banned players. read-only. host-only.
+
 
 ## 3. Functions
 
@@ -177,6 +180,41 @@ These functions are used to create/join a room or room-like object.
   <summary><u>clearBans(): void</u></summary>
 
   Clears all bans. host-only.
+
+  <u>**Parameters:**</u> None
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>clearBan(id: int): void</u></summary>
+
+  Clears the ban of a player. host-only.
+
+  <u>**Parameters:**</u>
+  
+  - `id: int`: Id of the player whose ban will be cleared.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>executeEvent(event: HaxballEvent, byId: int): void</u></summary>
+
+  Executes any event inside this room. host-only.
+
+  <u>**Parameters:**</u>
+
+  - `event: HaxballEvent`: The event to be executed.
+  - `byId: int`: Id of the player of whom this event will be executed by.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>clearEvents(): void</u></summary>
+
+  Clears the event queue. Can be useful when the game engine is stuck.
 
   <u>**Parameters:**</u> None
 

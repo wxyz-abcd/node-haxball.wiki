@@ -24,6 +24,7 @@
       * [[Utils|interfaces/utils]]
       * [[Room|interfaces/room]]
       * [[Replay|interfaces/replay]]
+      * [[EventFactory|interfaces/eventFactory]]
       * [[Query|interfaces/query]]
       * [[Language|interfaces/language]]
       * [[Errors|interfaces/errors]]

@@ -13,10 +13,13 @@ const VariableType = {
   CollisionFlags: 6,
   Coordinate: 7,
   Team: 8,
-  TeamWihSpec: 9,
+  TeamWithSpec: 9,
   BgType: 10,
   CameraFollow: 11,
   KickOffReset: 12,
-  Flag: 13
+  Flag: 13,
+  File: 14,
+  PlayerId: 15,
+  Keys: 16
 };
 ```

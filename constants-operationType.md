@@ -28,6 +28,7 @@ const OperationType = {
   SetDiscProperties: 21,
   JoinRoom: 22,
   ReorderPlayers: 23,
-  CustomEvent: 24
+  CheckConsistency: 24,
+  CustomEvent: 25
 };
 ```

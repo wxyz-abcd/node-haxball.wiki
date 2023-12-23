@@ -1,6 +1,6 @@
 # API Overview
 
-Currently, our API consists of these components: `OperationType`, `VariableType`, `ConnectionState`, `AllowFlags`, `CollisionFlags`, `Callback`, `Utils`, `Room`, `Replay`, `Query`, `Library`, `RoomConfig`, `Plugin`, `Renderer`, `Errors`, `Language`, `Impl`. 
+Currently, our API consists of these components: `OperationType`, `VariableType`, `ConnectionState`, `AllowFlags`, `CollisionFlags`, `Callback`, `Utils`, `Room`, `Replay`, `EventFactory`, `Query`, `Library`, `RoomConfig`, `Plugin`, `Renderer`, `Errors`, `Language`, `Impl`. 
 
 Here is a classification of these components:
 
@@ -37,6 +37,8 @@ These are mostly big objects, some consisting of many constants, functions or ob
 `Room`: Click [[here|interfaces/room]] for detailed explanation.
 
 `Replay`: Click [[here|interfaces/replay]] for detailed explanation.
+
+`EventFactory`: Click [[here|interfaces/eventFactory]] for detailed explanation.
 
 `Query`: Click [[here|interfaces/query]] for detailed explanation.
 
