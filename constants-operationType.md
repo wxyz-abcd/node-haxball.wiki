@@ -29,6 +29,8 @@ const OperationType = {
   JoinRoom: 22,
   ReorderPlayers: 23,
   CheckConsistency: 24,
-  CustomEvent: 25
+  CustomEvent: 25,
+  BinaryCustomEvent: 26,
+  SetPlayerIdentity: 27
 };
 ```

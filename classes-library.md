@@ -1,4 +1,4 @@
-# RoomConfig
+# Library
 
 This class defines a Library object to be used inside a Haxball room. You may use the Library objects from inside other Addons.
 
@@ -9,7 +9,7 @@ Defines these functions that has to exist in every Library:
 * <details>
   <summary><u>Library.prototype.defineMetadata(metadata: object): void</u></summary>
   
-  This function is called internally inside the constructor of all Library's by default. The function body is empty by default. This means that the `metadata` values are not stored in Library objects by default, because they are not useful in a non-GUI node.js environment. If we want to make use of the `metadata`, we might override this behavior by overriding this method. Remember that this should be done _after_ initializing the API and _before_ initializing any RoomConfigs.
+  This function is called internally inside the constructor of all Library's by default. The function body is empty by default. This means that the `metadata` values are not stored in Library objects by default, because they are not useful in a non-GUI node.js environment. If we want to make use of the `metadata`, we might override this behavior by overriding this method. Remember that this should be done _after_ initializing the API and _before_ initializing any Librarys.
 
   <u>**Parameters:**</u>
 

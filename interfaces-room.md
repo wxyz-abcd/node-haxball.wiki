@@ -93,8 +93,16 @@ These functions are used to create/join a room or room-like object.
 - `blueScore: int | null`: Blue team's current score. `null` if game is not active. read-only.
 - `timeElapsed: int | null`: Elapsed time in current game. `null` if game is not active. read-only.
 - `currentFrameNo: int`: The current frame number of the room. read-only.
-- `banList: ({ id: uint16, name: string, auth: string, conn: string, ips: string[] })[]`: the current list of banned players. read-only. host-only.
-
+- `banList: BanEntry[]`: the current list of banned players. read-only. host-only.
+- `password`: The current password of the room. read-only. host-only.
+- `geo`: The current geolocation of the room. read-only. host-only.
+- `maxPlayerCount`: The current maximum number of players of the room. read-only. host-only.
+- `fakePassword`: The current fake password value of the room. read-only. host-only.
+- `fixedPlayerCount`: The current fixed player count value of the room. read-only. host-only.
+- `showInRoomList`: Whether the room is currently being shown in the room list of the backend server or not. read-only. host-only.
+- `unlimitedPlayerCount`: Whether the room's player count checking is disabled or not. read-only. host-only.
+- `token`: The current recaptcha token of the room. if changed, it will also refresh the room link. host-only.
+- `requireRecaptcha`: Whether the room requires recaptcha to join or not. host-only.
 
 ## 3. Functions
 
@@ -122,6 +130,8 @@ These functions are used to create/join a room or room-like object.
     - `playerCount: int | null`: An integer value to fix the player count of the current room to that number, or `null` to return to normal behaviour. Original Haxball backend has the current restriction about this value: `0` <= `playerCount` <= `30`. If the room does not satisfy this, it is not shown in the room list.
     - `maxPlayerCount: int | null`: The maximum player count value of the current room. Original Haxball backend has the current restriction about this value: `0` <= `maxPlayerCount` <= `30`. If the room does not satisfy this, it is not shown in the room list.
     - `fakePassword: boolean | null`: If set to `true` or `false`, the room will set its password-protected status to your value. Passing `null` disables this behaviour.
+    - `unlimitedPlayerCount: boolean`: If set to `true`, bypasses the player count checks, resulting in unlimited maximum player count. However, the default backend will not show the room in the room list if the player count > `30`.
+    - `showInRoomList: boolean`: Whether to show this room in the room list or not.
 
   <u>**Return value:**</u> void.
 </details>
@@ -130,6 +140,8 @@ These functions are used to create/join a room or room-like object.
   <summary><u>setRecaptcha(on: boolean): void</u></summary>
 
   Enables or disables recaptcha-solving to join this room. host-only.
+  
+  **DEPRECATED**: Use `room.requireRecaptcha = on` instead.
 
   <u>**Parameters:**</u>
   
@@ -174,6 +186,54 @@ These functions are used to create/join a room or room-like object.
   - `extrapolation: int`: The desired extrapolation value in msecs. -`200` <= `extrapolation` <= `200`.
 
   <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>addPlayerBan(playerId: uint16): BanEntryId | null</u></summary>
+
+  Bans a player from joining the room. host-only.
+
+  <u>**Parameters:**</u>
+
+  - `playerId: uint16`:  Id of the player to ban.
+
+  <u>**Return value:**</u> Id of the new ban entry if successful, otherwise null.
+</details>
+
+* <details>
+  <summary><u>addIpBan(...ips: (string | IPv4Range | IPv6Range)[]): (BanEntryId | null)[]</u></summary>
+
+  Bans all given ip(range)(s) from joining the room. host-only.
+
+  <u>**Parameters:**</u>
+
+  - `ips: (string | IPv4Range | IPv6Range)[]`: The ip(range)(s) to ban.
+
+  <u>**Return value:**</u> An array that contains; for each ip (range) parameter in the given order, the id of the new ban entry if successful, otherwise null.
+</details>
+
+* <details>
+  <summary><u>addAuthBan(...auths: string[]): (BanEntryId | null)[]</u></summary>
+
+  Bans all given auth(s) from joining the room. host-only.
+
+  <u>**Parameters:**</u>
+
+  - `auths: string[]`: The auth(s) to ban.
+
+  <u>**Return value:**</u> An array that contains; for each auth parameter in the given order, the id of the new ban entry if successful, otherwise null.
+</details>
+
+* <details>
+  <summary><u>removeBan(id: BanEntryId): boolean</u></summary>
+
+  Removes the ban entry with the given id. host-only.
+
+  <u>**Parameters:**</u>
+
+  - `id: BanEntryId`: Id of the ban entry to remove.
+
+  <u>**Return value:**</u> True if the ban entry was removed, otherwise false.
 </details>
 
 * <details>
@@ -403,14 +463,43 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>sendCustomEvent(type: int, data: object): void</u></summary>
+  <summary><u>sendCustomEvent(type: uint32, data: object, targetId: uint16 | null): void</u></summary>
 
   Creates a `CustomEvent` event message with given `type` and `data` properties and sends it. The values `type` and `data` completely depend on your custom event's order and logic. Note that the message can only be received by the users of this modified client.
 
   <u>**Parameters:**</u>
 
-  - `type: int`: The type of the custom event.
+  - `type: uint32`: The type of the custom event.
   - `data: object`: Any custom data for this specific event. This is converted to a string via `JSON.stringify` while being serialized.
+  - `targetId: uint16 | null`: (host-only) If given, sends this event only to the player with this id if the player is using this modified client.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>sendBinaryCustomEvent(type: uint32, data: Uint8Array, targetId: uint16 | null): void</u></summary>
+
+  Creates a `BinaryCustomEvent` event message with given `type` and `data` properties and sends it. The values `type` and `data` completely depend on your custom event's order and logic. Note that the message can only be received by the users of this modified client.
+
+  <u>**Parameters:**</u>
+
+  - `type: uint32`: The type of the binary custom event.
+  - `data: Uint8Array`: Any custom binary data for this specific event.
+  - `targetId: uint16 | null`: (host-only) If given, sends this event only to the player with this id if the player is using this modified client.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>setPlayerIdentity(id: uint16, data: object, targetId: uint16 | null): void</u></summary>
+
+  Creates an `IdentityEvent` event message with given player `id` and `data` properties and sends it. This event sets `playerObject.identity` value to the given `data` object for all clients. Note that the message can only be received by the users of this modified client.
+
+  <u>**Parameters:**</u>
+
+  - `type: uint32`: The type of the binary custom event.
+  - `data: Uint8Array`: Any custom binary data for this specific event.
+  - `targetId: uint16 | null`: (host-only) If given, sends this event only to the player with this id if the player is using this modified client.
 
   <u>**Return value:**</u> void
 </details>

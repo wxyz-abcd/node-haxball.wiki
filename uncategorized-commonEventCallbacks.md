@@ -42,11 +42,23 @@ These events can only be received by a host room.
 * <details>
   <summary><u>RoomRecaptchaModeChange(on: boolean): void</u></summary>
 
-  Called just after the room's recaptcha mode was changed using `room.setRecaptcha(on)`.
+  Called just after the room's recaptcha mode was changed using `room.requireRecaptcha = on`.
 
   <u>**Parameters:**</u>
 
   - `on: boolean`: The new value; whether to request recaptcha or not while joining the room.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>RoomTokenChange(token: string): void</u></summary>
+
+  Called just a little after the room's token was changed using `room.token = value`.
+
+  <u>**Parameters:**</u>
+
+  - `token: string`: The new token of the room.
 
   <u>**Return value:**</u> void.
 </details>
@@ -434,7 +446,7 @@ These events can only be triggered by the room's host.
 </details>
 
 * <details>
-  <summary><u>AutoTeams(playerId1: int, teamId1: int, playerId2: int | null, teamId2: int | null, byId: int): void</u></summary>
+  <summary><u>AutoTeams(playerId1: int, teamId1: int, playerId2: int | null, teamId2: int | null, byId: uint16): void</u></summary>
 
   Called just after an "auto" event has been triggered to automatically move at least one, at most two players from spectators to teams.
 
@@ -444,39 +456,39 @@ These events can only be triggered by the room's host.
   - `teamId1: int`: Id of the team which the first player was moved into.
   - `playerId2: int | null`: Id of the second player affected by this event, or `null` if there was only one spectator when this event was triggered.
   - `teamId2: int | null`: Id of the team which the second player was moved into, or `null` if there was only one spectator when this event was triggered.
-  - `byId: int`: Id of the player who has triggered the event.
+  - `byId: uint16`: Id of the player who has triggered the event.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>ScoreLimitChange(value: int, byId: int): void</u></summary>
+  <summary><u>ScoreLimitChange(value: int, byId: uint16): void</u></summary>
 
   Called just after the score limit has been changed.
 
   <u>**Parameters:**</u>
 
   - `value: int`: The new score limit value.
-  - `byId: int`: Id of the player who has triggered this event.
+  - `byId: uint16`: Id of the player who has triggered this event.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>TimeLimitChange(value: int, byId: int): void</u></summary>
+  <summary><u>TimeLimitChange(value: int, byId: uint16): void</u></summary>
 
   Called just after the time limit has been changed.
 
   <u>**Parameters:**</u>
 
   - `value: int`: The new time limit value.
-  - `byId: int`: Id of the player who has triggered this event.
+  - `byId: uint16`: Id of the player who has triggered this event.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>PlayerAdminChange(id: int, isAdmin: boolean, byId: int): void</u></summary>
+  <summary><u>PlayerAdminChange(id: int, isAdmin: boolean, byId: uint16): void</u></summary>
 
   Called just after a player's admin rights have been given/taken.
 
@@ -484,7 +496,7 @@ These events can only be triggered by the room's host.
 
   - `id: int`: Id of the player whose admin rights have been given/taken.
   - `isAdmin: boolean`: The new admin rights status of the player whose id is `id`.
-  - `byId: int`: Id of the player who has triggered this event.
+  - `byId: uint16`: Id of the player who has triggered this event.
 
   <u>**Return value:**</u> void.
 </details>
@@ -503,7 +515,7 @@ These events can only be triggered by the room's host.
 </details>
 
 * <details>
-  <summary><u>PlayerTeamChange(id: int, teamId: int, byId: int): void</u></summary>
+  <summary><u>PlayerTeamChange(id: int, teamId: int, byId: uint16): void</u></summary>
 
   Called just after a player has been moved to a different team.
 
@@ -511,33 +523,33 @@ These events can only be triggered by the room's host.
 
   - `id: int`: Id of the player who has been moved to a different team.
   - `teamId: int`: Id of the player's new team.
-  - `byId: int`: Id of the player who has triggered this event.
+  - `byId: uint16`: Id of the player who has triggered this event.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>StadiumChange(stadium: Stadium, byId: int): void</u></summary>
+  <summary><u>StadiumChange(stadium: Stadium, byId: uint16): void</u></summary>
 
   Called just after the room's current stadium has been changed.
 
   <u>**Parameters:**</u>
 
   - `stadium: Stadium`: The room's new Stadium object.
-  - `byId: int`: Id of the player who has triggered this event.
+  - `byId: uint16`: Id of the player who has triggered this event.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>TeamsLockChange(value: boolean, byId: int): void</u></summary>
+  <summary><u>TeamsLockChange(value: boolean, byId: uint16): void</u></summary>
 
   Called just after the room's teams have been locked/unlocked.
 
   <u>**Parameters:**</u>
 
   - `value: boolean`: The room's new teams lock value.
-  - `byId: int`: Id of the player who has triggered this event.
+  - `byId: uint16`: Id of the player who has triggered this event.
 
   <u>**Return value:**</u> void.
 </details>
@@ -591,14 +603,14 @@ These events can only be triggered by the room's host.
 </details>
 
 * <details>
-  <summary><u>GamePauseChange(isPaused: boolean, byId: int): void</u></summary>
+  <summary><u>GamePauseChange(isPaused: boolean, byId: uint16): void</u></summary>
 
   Called just after the game has been paused or resumed.
 
   <u>**Parameters:**</u>
 
   - `isPaused: boolean`: Whether the game has been paused or not.
-  - `byId: int`: Id of the player who has triggered this event.
+  - `byId: uint16`: Id of the player who has triggered this event.
 
   <u>**Return value:**</u> void.
 </details>
@@ -643,7 +655,7 @@ These events can only be triggered by the room's host.
 </details>
 
 * <details>
-  <summary><u>PlayerLeave(playerObj: Player, reason: string | null, isBanned: boolean, byId: int): void</u></summary>
+  <summary><u>PlayerLeave(playerObj: Player, reason: string | null, isBanned: boolean, byId: uint16): void</u></summary>
 
   Called just after a player has left the room.
 
@@ -652,13 +664,13 @@ These events can only be triggered by the room's host.
   - `playerObj: Player`: The player who has left the room.
   - `reason: string | null`: The reason of leaving the room. If `null`, the player has left by himself/herself.
   - `isBanned: boolean`: Whether the player has been banned or not. If `reason` is `null`, this value is ignored.
-  - `byId: int`: Id of the player who has kicked/banned the player. If `reason` is `null`, this value is ignored.
+  - `byId: uint16`: Id of the player who has kicked/banned the player. If `reason` is `null`, this value is ignored.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>TeamColorsChange(teamId: int, value: TeamColors, byId: int): void</u></summary>
+  <summary><u>TeamColorsChange(teamId: int, value: TeamColors, byId: uint16): void</u></summary>
 
   Called just after a team's colors have been changed.
 
@@ -666,13 +678,13 @@ These events can only be triggered by the room's host.
 
   - `teamId: int`: The team whose colors have been changed.
   - `value: TeamColors`: The new team colors value.
-  - `byId: int`: Id of the player who has changed the team colors.
+  - `byId: uint16`: Id of the player who has changed the team colors.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>KickRateLimitChange(min: int, rate: int, burst: int, byId: int): void</u></summary>
+  <summary><u>KickRateLimitChange(min: int, rate: int, burst: int, byId: uint16): void</u></summary>
 
   Called just after the room's kick rate limit has been changed.
 
@@ -681,31 +693,31 @@ These events can only be triggered by the room's host.
   - `min: int`: The new `min` part of kick rate limit.
   - `rate: int`: The new `rate` part of kick rate limit.
   - `burst: int`: The new `burst` part of kick rate limit.
-  - `byId: int`: Id of the player who has changed the kick rate limit.
+  - `byId: uint16`: Id of the player who has changed the kick rate limit.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>GameStart(byId: int): void</u></summary>
+  <summary><u>GameStart(byId: uint16): void</u></summary>
 
   Called just after the game has been started.
 
   <u>**Parameters:**</u>
 
-  - `byId: int`: Id of the player who has started the game.
+  - `byId: uint16`: Id of the player who has started the game.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>GameStop(byId: int): void</u></summary>
+  <summary><u>GameStop(byId: uint16): void</u></summary>
 
   Called just after the game has been stopped.
 
   <u>**Parameters:**</u>
 
-  - `byId: int`: Id of the player who has stopped the game.
+  - `byId: uint16`: Id of the player who has stopped the game.
 
   <u>**Return value:**</u> void.
 </details>
@@ -853,7 +865,7 @@ Beware that these callbacks do not exist in Renderer objects, but they do in all
 These events will only work on host or client rooms that are using this API. The other players will still be able to play the game normally unless these events trigger an important physical change. Synchronization issues might arise in such cases, and the solution to these issues is to create your own Haxball website with this API and invite people there.
 
 * <details>
-  <summary><u>CustomEvent(type: int, data: object, byId: int): void</u></summary>
+  <summary><u>CustomEvent(type: int, data: object, byId: uint16): void</u></summary>
 
   Called just after a custom event has been triggered.
 
@@ -861,7 +873,35 @@ These events will only work on host or client rooms that are using this API. The
 
   - `type: int`: Any integer value to hold the type of the custom event.
   - `data: object`: Any JSON object to store the properties of the custom event. This object is converted to a string and sent/received by Haxball's original event mechanism.
-  - `byId: int`: Id of the player who has triggered this custom event.
+  - `byId: uint16`: Id of the player who has triggered this custom event.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>BinaryCustomEvent(type: int, data: Uint8Array, byId: uint16): void</u></summary>
+
+  Called just after a binary custom event has been triggered.
+
+  <u>**Parameters:**</u>
+
+  - `type: int`: Any integer value to hold the type of the custom event.
+  - `data: Uint8Array`: Any Uint8Array to store the properties of the custom event. This object is directly sent/received by Haxball's original event mechanism.
+  - `byId: uint16`: Id of the player who has triggered this custom event.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>IdentityEvent(id: uint16, data: object, byId: uint16): void</u></summary>
+
+  Called just after an identity event has been triggered.
+
+  <u>**Parameters:**</u>
+
+  - `id: uint16`: Id of the player whose identity data is desired to be changed.
+  - `data: object`: The identity data that should be received from the backend. It can be any JSON object.
+  - `byId: uint16`: Id of the player who has triggered this custom event.
 
   <u>**Return value:**</u> void.
 </details>

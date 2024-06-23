@@ -419,3 +419,31 @@ This object only has static functions to create all kinds of event messages.
 
   <u>**Return value:**</u> An instance of CustomEvent.
 </details>
+
+* <details>
+  <summary><u>binaryCustomEvent(type: uint32, data: Uint8Array): BinaryCustomEvent</u></summary>
+
+  Creates a BinaryCustomEvent object that can be used to trigger a binary custom event.
+  Returning event's byId is also required to be set before it can be used.
+
+  <u>**Parameters:**</u>
+
+  - `type: uint32`: The type of the binary custom event.
+  - `data: Uint8Array`: Any custom binary data for this specific event.
+
+  <u>**Return value:**</u> An instance of BinaryCustomEvent.
+</details>
+
+* <details>
+  <summary><u>setPlayerIdentity(id: uint16, data: object): IdentityEvent</u></summary>
+
+  Creates an IdentityEvent object that can be used to trigger a identity event.
+  Returning event's byId must be set to 0 before it can be used.
+
+  <u>**Parameters:**</u>
+
+  - `id: uint16`: Id of the player whose identity data is desired to be changed.
+  - `data: object`: The identity data that should be received from the backend. It can be any JSON object.
+
+  <u>**Return value:**</u> An instance of IdentityEvent.
+</details>

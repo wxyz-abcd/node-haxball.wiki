@@ -22,6 +22,8 @@ The keys for this object can be grouped in three categories:
 
 - `proxyAgent`: Any http(s)/socks5 proxy agent that may be applied to the websocket connections. Does not work in browsers. Default value is `null`.
 
+- `identityToken`: A token that represents a user data in a database of a custom proxy/backend server. Defaults to `null`.
+
 - `room: Room`: Do not modify this value. This value is `null` until joinRoom or createRoom operation is successful. After that, a pointer to the created/joined room object is auto-assigned to this variable. ([[documentation|interfaces/room]])
 
 ## 2. Callbacks

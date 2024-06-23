@@ -26,6 +26,8 @@ These are some constant values defined mostly to let us understand returning val
 
 `GamePlayState`: Click [[here|constants/gamePlayState]] for detailed explanation.
 
+`BanEntryType`: Click [[here|constants/banEntryType]] for detailed explanation.
+
 ## Interfaces
 
 These are mostly big objects, some consisting of many constants, functions or objects.
@@ -42,8 +44,6 @@ These are mostly big objects, some consisting of many constants, functions or ob
 
 `Query`: Click [[here|interfaces/query]] for detailed explanation.
 
-`Language`: Click [[here|interfaces/language]] for detailed explanation.
-
 `Errors`: Click [[here|interfaces/errors]] for detailed explanation.
 
 `Impl`: Click [[here|interfaces/impl]] for detailed explanation.
@@ -59,3 +59,5 @@ These are some important helper classes.
 `Plugin`: Click [[here|classes/plugin]] for detailed explanation.
 
 `Renderer`: Click [[here|classes/renderer]] for detailed explanation.
+
+`Language`: Click [[here|classes/language]] for detailed explanation.

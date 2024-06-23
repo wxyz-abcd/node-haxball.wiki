@@ -177,6 +177,103 @@ This object consists of several helper utility functions for developers.
 </details>
 
 * <details>
+  <summary><u>ipToNumber(ip: string): NumericIPv4 | NumericIPv6 | null</u></summary>
+
+  Returns the numeric representation of the given ip address. Returns null if the input string is ill-formatted.
+
+  <u>**Parameters:**</u>
+
+  - `ip: string`: The ip address to be converted.
+
+  <u>**Return value:**</u> An integer for ipv4 string, a BigInt for ipv6 string.
+
+  <u>**Example:**</u>
+
+  ```js
+  console.log(Utils.ipToNumber("8.8.8.8"));
+  console.log(Utils.ipToNumber("2001:0000:130f::09c0:876a:130b"));
+  ```
+</details>
+
+* <details>
+  <summary><u>numberToIp(ip: NumericIPv4 | NumericIPv6): string | null</u></summary>
+
+  Returns the ip address string of a given numeric representation. Returns null if the input number is invalid.
+
+  <u>**Parameters:**</u>
+
+  - `ip: NumericIPv4 | NumericIPv6`: The numeric representation of an ip address to be converted.
+
+  <u>**Return value:**</u> A formatted ip string.
+
+  <u>**Example:**</u>
+
+  ```js
+  console.log(Utils.numberToIp(Utils.ipToNumber("8.8.8.8")));
+  console.log(Utils.numberToIp(Utils.ipToNumber("2001:0000:130f::09c0:876a:130b")));
+  ```
+</details>
+
+* <details>
+  <summary><u>authToNumber(auth: string): BigInt</u></summary>
+
+  Returns the numeric representation of the given auth string. Returns null if the length of the auth string is not 43.
+
+  <u>**Parameters:**</u>
+
+  - `auth: string`: The auth value to be converted.
+
+  <u>**Return value:**</u> A BigInt.
+
+  <u>**Example:**</u>
+
+  ```js
+  console.log(Utils.authToNumber("abcabcabcabcabcabcabcabcabcabcabcabcabcabca"));
+  ```
+</details>
+
+* <details>
+  <summary><u>numberToAuth(auth: BigInt): string</u></summary>
+
+  Returns the auth string for the numeric representation of it. Returns null if the input number is invalid.
+
+  <u>**Parameters:**</u>
+
+  - `auth`: The numeric representation of an auth string to be converted.
+
+  <u>**Return value:**</u> An auth string.
+
+  <u>**Example:**</u>
+
+  ```js
+  console.log(Utils.numberToAuth(Utils.authToNumber("abcabcabcabcabcabcabcabcabcabcabcabcabcabca")));
+  ```
+</details>
+
+* <details>
+  <summary><u>compareBits(value1: NumericIPv4 | NumericIPv6, value2: NumericIPv4 | NumericIPv6, bitMask: NumericIPv4 | NumericIPv6): boolean</u></summary>
+
+  Compares the bits of `value1` and `value2` at the exact positions that are `1` in the given `bitMask`.
+
+  The types of value1, value2 and bitMask must be the same.
+
+  <u>**Parameters:**</u>
+
+  - `value1`: The first value to be compared.
+  - `value2`: The second value to be compared.
+  - `bitMask`: The bit mask that represents which bits to compare.
+
+  <u>**Return value:**</u> A boolean whose value is true if all bits that are compared are equal.
+
+  <u>**Example:**</u>
+
+  ```js
+  console.log(Utils.compareBits(10, 6, 2));
+  console.log(Utils.compareBits(10, 5, 2));
+  ```
+</details>
+
+* <details>
   <summary><u>keyState(dirX: int, dirY: int, kick: boolean): int</u></summary>
 
   Returns an integer key state value, only to be used with `Room.setKeyState`. 

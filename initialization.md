@@ -1,7 +1,7 @@
 Our library constructor takes two object parameters:
 
 ```ts
-Library.constructor(object: WindowLike, config: LibConfig)
+libraryConstructor(object: WindowLike, config: LibConfig)
 ```
 
 ## The first parameter: `object: WindowLike` 
@@ -75,3 +75,5 @@ type LibConfig = {
 - `noVariableValueChangeEvent`; if `true`, disables the mechanism that enables variable value change event which in turn improves performance while reaching a variable's value that was defined by any `Addon.defineVariable` function. (Variable will have a directly accessable, actual value; instead of a property that points to the actual variable.)
 
 - `noWebRTC`; if `true`, skips the WebRTC initialization. Needed to be able to use the API functions that are not related to networking in environments without WebRTC support. Defaults to: `false`.
+
+- `identityToken`: A token that represents a user data in a database of a custom proxy/backend server. Defaults to `null`.
