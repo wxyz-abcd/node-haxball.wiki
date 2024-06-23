@@ -16,6 +16,7 @@
       * [[CameraFollow|constants/cameraFollow]]
       * [[BackgroundType|constants/backgroundType]]
       * [[GamePlayState|constants/gamePlayState]]
+      * [[BanEntryType|constants/banEntryType]]
     </details>
     <details open>
       <summary>Interfaces</summary>
@@ -26,7 +27,6 @@
       * [[Replay|interfaces/replay]]
       * [[EventFactory|interfaces/eventFactory]]
       * [[Query|interfaces/query]]
-      * [[Language|interfaces/language]]
       * [[Errors|interfaces/errors]]
       * [[Impl|interfaces/impl]]
     </details>
@@ -37,5 +37,6 @@
       * [[RoomConfig|classes/roomConfig]]
       * [[Plugin|classes/plugin]]
       * [[Renderer|classes/renderer]]
+      * [[Language|classes/language]]
     </details>
   </details>
