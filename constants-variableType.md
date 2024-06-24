@@ -20,6 +20,7 @@ const VariableType = {
   Flag: 13,
   File: 14,
   PlayerId: 15,
-  Keys: 16
+  Keys: 16,
+  Progress: 17
 };
 ```
