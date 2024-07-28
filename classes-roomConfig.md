@@ -36,6 +36,19 @@ Defines these functions that has to exist in every RoomConfig:
 </details>
 
 * <details>
+  <summary><u>RoomConfig.prototype.setVariableGUIProps(varName: string, ...vals: ({name: string, value: any})[]): void</u></summary>
+  
+  This function might be used to modify some GUI properties regarding a specific variable called `varName`. The function body is empty by default, since we do not have a GUI in a non-GUI node.js environment. All other parameters after the first parameter should be structured as `{name: propName, value: propValue}`. Here, each property named `propName` is requested to set its new value to `propValue`. For example; in a GUI environment, `setVariableGUIProps("testVariable", {name: "visible", value: false})` could make the `testVariable` disappear from the GUI.
+
+  <u>**Parameters:**</u>
+
+  - `varName: string`: The name of the variable whose GUI properties are desired to be modified.
+  - `...vals: ({name: string, value: any})[]`: The property name/value pairs.
+
+  <u>**Return value:**</u> None.
+</details>
+
+* <details>
   <summary><u>RoomConfig.prototype.defineVariable(variableObj: Variable): void</u></summary>
   
   This function defines a variable inside the Addon object that can be changed 

@@ -56,7 +56,10 @@ type LibConfig = {
   proxyAgent: ProxyAgentLike = null,
   fixNames: boolean = true,
   version: number = 9,
-  noVariableValueChangeEvent: boolean = false
+  noVariableValueChangeEvent: boolean = false,
+  noWebRTC: boolean = false,
+  stunServer: string = "stun:stun.l.google.com:19302",
+  identityToken: string = null
 }
 ```
 
@@ -75,5 +78,7 @@ type LibConfig = {
 - `noVariableValueChangeEvent`; if `true`, disables the mechanism that enables variable value change event which in turn improves performance while reaching a variable's value that was defined by any `Addon.defineVariable` function. (Variable will have a directly accessable, actual value; instead of a property that points to the actual variable.)
 
 - `noWebRTC`; if `true`, skips the WebRTC initialization. Needed to be able to use the API functions that are not related to networking in environments without WebRTC support. Defaults to: `false`.
+
+- `stunServer`: The url address of an external stun server that is required for the communication via WebRTC to work correctly. Defaults to: `stun:stun.l.google.com:19302`.
 
 - `identityToken`: A token that represents a user data in a database of a custom proxy/backend server. Defaults to `null`.

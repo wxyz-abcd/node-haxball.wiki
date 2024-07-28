@@ -476,3 +476,53 @@ This object consists of several helper utility functions for developers.
 
   <u>**Return value:**</u> A `GeoLocation` object.
 </details>
+
+* <details>
+  <summary><u>promiseWithTimeout(promise: Promise, msec: int32): Promise</u></summary>
+
+  Returns a new promise that executes the given `promise` until `msec` milliseconds have passed. If timeout is reached, the promise is rejected.
+
+  <u>**Parameters:**</u>
+
+  - `promise: Promise`: A Promise that has to be executed with a time limit.
+  - `msec: int32`: The time limit.
+
+  <u>**Return value:**</u> The new promise with time limit.
+</details>
+
+* <details>
+  <summary><u>trimStringIfLonger(str: string, length: int32): string</u></summary>
+
+  Trims a string to ensure that it cannot be longer than a given `length`.
+
+  <u>**Parameters:**</u>
+
+  - `str: string`: The string to be trimmed.
+  - `length: int32`: The maximum length.
+
+  <u>**Return value:**</u> The trimmed string.
+</details>
+
+* <details>
+  <summary><u>hexStrToNumber(str: string): string</u></summary>
+
+  Converts the `playerObject.conn` values to readable ip address string.
+
+  <u>**Parameters:**</u>
+
+  - `str: string`: The string to be converted.
+
+  <u>**Return value:**</u> The converted ip address string.
+</details>
+
+* <details>
+  <summary><u>byteArrayToIp(data: Uint8Array): string</u></summary>
+
+  Converts a Uint8Array that was read from basro's backend into a readable ip address string.
+
+  <u>**Parameters:**</u>
+
+  - `data: Uint8Array`: The data to be converted.
+
+  <u>**Return value:**</u> The recovered ip address string.
+</details>

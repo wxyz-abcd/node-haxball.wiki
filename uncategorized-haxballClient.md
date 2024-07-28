@@ -29,6 +29,18 @@ The keys for this object can be grouped in three categories:
 ## 2. Callbacks
 
 * <details>
+  <summary><u>preInit(room: Room): void</u></summary>
+
+  Called just after the `room` object is created, and before the initialization of the addons. This is where you can initialize/add your custom GUI functions to the room object to be used inside the addons.
+
+  <u>**Parameters:**</u>
+
+  - `room: Room`: The room object that was just created. ([[documentation|interfaces/room]])
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
   <summary><u>onSuccess(room: Room): void</u></summary>
 
   Called when joining or creating a room was successful.

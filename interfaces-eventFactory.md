@@ -17,6 +17,18 @@ This object only has static functions to create all kinds of event messages.
 </details>
 
 * <details>
+  <summary><u>createFromStream(reader: Impl.Stream.F): HaxballEvent</u></summary>
+
+  Reads bytes from a stream to create a HaxballEvent object.
+
+  <u>**Parameters:**</u>
+
+  - `reader: Impl.Stream.F`: The stream reader to be used.
+
+  <u>**Return value:**</u> An instance of HaxballEvent.
+</details>
+
+* <details>
   <summary><u>checkConsistency(data: ArrayBuffer): ConsistencyCheckEvent</u></summary>
 
   Creates a ConsistencyCheckEvent object that can be used to trigger a consistency check. 

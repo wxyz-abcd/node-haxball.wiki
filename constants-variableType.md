@@ -21,6 +21,7 @@ const VariableType = {
   File: 14,
   PlayerId: 15,
   Keys: 16,
-  Progress: 17
+  Progress: 17,
+  PlayerPositionInGame: 18
 };
 ```

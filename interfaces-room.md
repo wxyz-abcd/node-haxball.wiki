@@ -54,7 +54,7 @@ These functions are used to create/join a room or room-like object.
 
   <u>**Parameters:**</u>
   
-  - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `3.1`, `4` and `6` of our event callbacks [[documentation|uncategorized/commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
+  - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `4.1`, `5` and `7` of our event callbacks [[documentation|uncategorized/commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
   - `options: object`: An object that might have the following keys:
     - `controlledPlayerId: int | null`: Id of the player to be controlled.
     - `requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null`: Override function for `requestAnimationFrame`. Omit to use library's default `requestAnimationFrame`.
@@ -62,6 +62,23 @@ These functions are used to create/join a room or room-like object.
     - `fps_limit: int | null`: Any positive number that will be used as the fps limit. (`null` = no limit)
 
   <u>**Return value:**</u> An instance of the SandboxRoom structure [[(documentation)|uncategorized/sandboxRoom]].
+</details>
+
+* <details>
+  <summary><u>streamWatcher(initialStreamData: Uint8Array, callbacks: object, options: object): StreamWatcherRoom</u></summary>
+
+  Creates a stream watcher room object.
+
+  <u>**Parameters:**</u>
+  
+  - `initialStreamData: Uint8Array`: The initial `Uint8Array` data that is received just after connecting to a streaming room.
+  - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `4.1`, `5` and `7` of our event callbacks [[documentation|uncategorized/commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
+  - `options: object`: An object that might have the following keys:
+    - `requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null`: Override function for `requestAnimationFrame`. Omit to use library's default `requestAnimationFrame`.
+    - `cancelAnimationFrame: ((handle: number)=>void) | null`: Override function for `cancelAnimationFrame`. Omit to use library's default `cancelAnimationFrame`.
+    - `fps_limit: int | null`: Any positive number that will be used as the fps limit. (`null` = no limit)
+
+  <u>**Return value:**</u> An instance of the StreamWatcherRoom structure [[(documentation)|uncategorized/streamWatcherRoom]].
 </details>
 
 ## 2. Properties
@@ -132,20 +149,6 @@ These functions are used to create/join a room or room-like object.
     - `fakePassword: boolean | null`: If set to `true` or `false`, the room will set its password-protected status to your value. Passing `null` disables this behaviour.
     - `unlimitedPlayerCount: boolean`: If set to `true`, bypasses the player count checks, resulting in unlimited maximum player count. However, the default backend will not show the room in the room list if the player count > `30`.
     - `showInRoomList: boolean`: Whether to show this room in the room list or not.
-
-  <u>**Return value:**</u> void.
-</details>
-
-* <details>
-  <summary><u>setRecaptcha(on: boolean): void</u></summary>
-
-  Enables or disables recaptcha-solving to join this room. host-only.
-  
-  **DEPRECATED**: Use `room.requireRecaptcha = on` instead.
-
-  <u>**Parameters:**</u>
-  
-  - `on: boolean`: The desired activation status of room's recaptcha mode.
 
   <u>**Return value:**</u> void.
 </details>
@@ -833,6 +836,34 @@ These functions are used to create/join a room or room-like object.
   <u>**Parameters:**</u> None
 
   <u>**Return value:**</u> The recorded `UInt8Array` replay data if succeeded, `null` otherwise.
+</details>
+
+* <details>
+  <summary><u>startStreaming(params: object): StartStreamingReturnValue | null</u></summary>
+
+  Start streaming the game. Streaming and recording should be stopped before calling this. (Currently, recording and streaming cannot be run simultaneously)
+
+  <u>**Parameters:**</u>
+
+  - `params: object`: An object with the following structure:
+    - `immediate: boolean`: Whether immediate streaming is active or not. If immediate mode is not active, streaming will fall back to interval mode. Defaults to `true`.
+    - `onClientCount: (count: int32)=>void`: A callback that is called when a new visitor starts watching the stream.
+    - `emitData: (data: Uint8Array)=>void`: A callback that is called when data is ready to be streamed. All streaming logic should be done inside this callback.
+
+  <u>**Return value:**</u> If failed, returns `null`. Otherwise, an object with the following structure:
+    - `onSuccess: ()=>void`: A callback that is called when the streaming is successfully started.
+    - `onDataReceived: (data: Uint8Array)=>void`: A callback that is called when data is received from the streaming backend.
+    - `interval: ()=>void`: This callback should be called within an interval if the immediate mode is not active.
+</details>
+
+* <details>
+  <summary><u>stopStreaming(): void</u></summary>
+
+  Stop streaming the game. Streaming should be started before calling this.
+
+  <u>**Parameters:**</u> None
+
+  <u>**Return value:**</u> void
 </details>
 
 * <details>

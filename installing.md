@@ -41,8 +41,8 @@ const abcHaxballAPI = require("node-haxball");
   ```js
   const API = abcHaxballAPI(null, {
     proxy: {
-      WebSocketUrl: "wss://surf-emerald-armadillo.glitch.me/",
-      HttpUrl: "https://surf-emerald-armadillo.glitch.me/rs/"
+      WebSocketUrl: "wss://node-haxball.glitch.me/",
+      HttpUrl: "https://node-haxball.glitch.me/rs/"
     }
   });
   ```
@@ -56,8 +56,8 @@ const abcHaxballAPI = require("node-haxball");
     ```js
     const API = abcHaxballAPI(window, {
       proxy: {
-        WebSocketUrl: "wss://surf-emerald-armadillo.glitch.me/",
-        HttpUrl: "https://surf-emerald-armadillo.glitch.me/rs/"
+        WebSocketUrl: "wss://node-haxball.glitch.me/",
+        HttpUrl: "https://node-haxball.glitch.me/rs/"
       }
     });
     ```
@@ -69,8 +69,7 @@ const abcHaxballAPI = require("node-haxball");
     ```
 
 - NOTES: 
-  - Our <a href="https://surf-emerald-armadillo.glitch.me">proxy server</a> goes to sleep mode if no request is made for about 5 minutes.
-  - We also have an always-open <a href="https://abc-haxball-proxy.infinityfreeapp.com/?no_proxy_server=true">alternate url</a> but it does not have a proxy server, so you have to use the extension if you want to work with it.
+  - Our <a href="https://node-haxball.glitch.me">proxy server</a> goes to sleep mode if no request is made for about 5 minutes.
   - The proxy server is in fact intended to be used publicly by everyone mostly for rapid bot development purposes, but it has the following limitations: (Because we are using the IP address of proxy server while we are using it as an actual proxy server.)
     - Once its IP address gets banned from a room, nobody can join to that room again using this proxy server. 
     - If the total number of open rooms created by this proxy server exceeds 2, only 2 of these rooms will be randomly selected and shown to us by Haxball's original backend. (It switches them on each fetch, so that all of them will be shown at different times on different computers.)

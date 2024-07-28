@@ -171,9 +171,27 @@ These events can only be triggered by the room's host.
   <u>**Return value:**</u> void.
 </details>
 
-## 3. Individually-Triggered Events
+## 3. Client-Triggered Events
 
-### 3.1. Game Events
+These events can only be triggered by a room client.
+
+* <details>
+  <summary><u>PingChange(instantPing: number, averagePing: number, maxPing: number): void</u></summary>
+
+  Called just after the ping value of the current player has been calculated.
+
+  <u>**Parameters:**</u>
+
+  - `instantPing: number`: The instant ping value at that moment.
+  - `averagePing: number`: The calculated average ping value in a period of time.
+  - `maxPing: number`: The calculated maximum ping value in a period of time.
+
+  <u>**Return value:**</u> void.
+</details>
+
+## 4. Individually-Triggered Events
+
+### 4.1. Game Events
 
 * <details>
   <summary><u>PlayerBallKick(playerId: int): void</u></summary>
@@ -296,8 +314,7 @@ These events can only be triggered by the room's host.
   <u>**Return value:**</u> void.
 </details>
 
-### 3.2. Local Events
-
+### 4.2. Local Events
 
 * <details>
   <summary><u>ExtrapolationChange(value: int): void</u></summary>
@@ -337,7 +354,7 @@ These events can only be triggered by the room's host.
   <u>**Return value:**</u> void.
 </details>
 
-### 3.3. API Events
+### 4.3. API Events
 
 * <details>
   <summary><u>PluginActiveChange(plugin: Plugin): void</u></summary>
@@ -430,7 +447,7 @@ These events can only be triggered by the room's host.
   <u>**Return value:**</u> void.
 </details>
 
-## 4. Common Events
+## 5. Common Events
 
 * <details>
   <summary><u>PlayerSyncChange(playerId: int, value: boolean): void</u></summary>
@@ -722,7 +739,7 @@ These events can only be triggered by the room's host.
   <u>**Return value:**</u> void.
 </details>
 
-## 5. Modifier Callbacks
+## 6. Modifier Callbacks
 
 Beware that these callbacks do not exist in Renderer objects, but they do in all RoomConfig and Plugin objects.
 
@@ -860,7 +877,7 @@ Beware that these callbacks do not exist in Renderer objects, but they do in all
   ```
 </details>
 
-## 6. Custom Events
+## 7. Custom Events
 
 These events will only work on host or client rooms that are using this API. The other players will still be able to play the game normally unless these events trigger an important physical change. Synchronization issues might arise in such cases, and the solution to these issues is to create your own Haxball website with this API and invite people there.
 

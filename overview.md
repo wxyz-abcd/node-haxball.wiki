@@ -28,6 +28,8 @@ These are some constant values defined mostly to let us understand returning val
 
 `BanEntryType`: Click [[here|constants/banEntryType]] for detailed explanation.
 
+`PlayerPositionInGame`: Click [[here|constants/playerPositionInGame]] for detailed explanation.
+
 ## Interfaces
 
 These are mostly big objects, some consisting of many constants, functions or objects.

@@ -10,7 +10,7 @@ This object consists of functions related to replay files.
   <u>**Parameters:**</u>
 
   - `data`: Must be an Uint8Array containing the binary contents of a .hbr file. (Currently, only version 3 is supported.)
-  - `callbacks`: An object that may have all callbacks defined in sections `2`, `3.1` and `4` of our event callbacks [[documentation|uncategorized/commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
+  - `callbacks`: An object that may have all callbacks defined in sections `2`, `4.1` and `5` of our event callbacks [[documentation|uncategorized/commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
   - `options`: An object that may contain the following keys:
     - `requestAnimationFrame`: Override function for `requestAnimationFrame`. (`null` = use library's default `requestAnimationFrame`.)
     - `cancelAnimationFrame`: Override function for `cancelAnimationFrame`. (`null` = use library's default `cancelAnimationFrame`.)
