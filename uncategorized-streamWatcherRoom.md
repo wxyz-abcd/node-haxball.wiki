@@ -7,6 +7,7 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 - `state: RoomState`: An object containing all information about the current room state. Note that this object also has all of the functions explained below in section: `sandbox mode functions`. (It only has `copy()` instead of `takeSnapshot()`.)
 - `gameState: GameState | null`: The original object that holds the game state information. Returns null if game is not active.
 - `currentPlayerId: int` : This is a read-only property that always returns 0. It is only added for compatibility with renderers. (And it is only used in the initialization code of renderers.)
+- `speed: number` : The current speed of the simulation.
 - `currentFrameNo: int`: The current frame number of the room state that you are currently observing.
 - `maxFrameNo: int`: The original current frame number of the room where the game is actually being played.
 

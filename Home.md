@@ -27,6 +27,7 @@ Welcome to the documentation for node-haxball, the most powerful API to interact
         - Take snapshot / go to snapshot.
       - Insert/update/delete all kinds of stadium objects using mouse while the engine is active.
       - Update all stadium properties while the engine is active.
+    - Streaming support.
     - Collision events.
     - Bugs fixed:
       - Camera bug.

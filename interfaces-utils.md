@@ -448,31 +448,18 @@ This object consists of several helper utility functions for developers.
 </details>
 
 * <details>
-  <summary><u>geoFromJSON(json: object): GeoLocation</u></summary>
+  <summary><u>parseGeo(geoStr?: object|string, fallback?: object, retNull?: boolean): GeoLocation | null</u></summary>
 
-  Creates and returns a `GeoLocation` object from a json object.
-
-  <u>**Parameters:**</u>
-
-  - `json: object`: An object that has the following keys:
-    - `lat`: Latitude value.
-    - `lon`: Longitude value.
-    - `flag`: Country code.
-
-  <u>**Return value:**</u> A `GeoLocation` object.
-</details>
-
-* <details>
-  <summary><u>geoFromString(jsonStr: string): GeoLocation</u></summary>
-
-  Creates and returns a `GeoLocation` object from a stringified json object.
+  Parses the given string or json object as a `GeoLocation` object and returns it.
 
   <u>**Parameters:**</u>
 
-  - `jsonStr: string`: _Stringified version_ of an object that has the following keys:
+  - `geoStr?: object|string`: An (optionally stringified) object that may have the following keys:
     - `lat`: Latitude value.
     - `lon`: Longitude value.
     - `flag`: Country code.
+  - `fallback?: object`: An object whose keys will be used as fallback if the first parameter does not have any of the requested key(s). It should have `lat`, `lon`, `flag` as well.
+  - `retNull?: boolean`: Whether to return null if `geoStr` is `null`. Defaults to `true`.
 
   <u>**Return value:**</u> A `GeoLocation` object.
 </details>
