@@ -204,29 +204,29 @@ This object only has static functions to create all kinds of event messages.
 </details>
 
 * <details>
-  <summary><u>setScoreLimit(value: int): SetLimitEvent</u></summary>
+  <summary><u>setScoreLimit(value: int): SetGamePlayLimitEvent</u></summary>
 
-  Creates a SetLimitEvent object that can be used to trigger a setScoreLimit event.
+  Creates a SetGamePlayLimitEvent object that can be used to trigger a setScoreLimit event.
   Returning event's byId is also required to be set before it can be used.
 
   <u>**Parameters:**</u>
 
   - `value: int`: The desired score limit of the game.
 
-  <u>**Return value:**</u> An instance of SetLimitEvent.
+  <u>**Return value:**</u> An instance of SetGamePlayLimitEvent.
 </details>
 
 * <details>
-  <summary><u>setTimeLimit(value: int): SetLimitEvent</u></summary>
+  <summary><u>setTimeLimit(value: int): SetGamePlayLimitEvent</u></summary>
 
-  Creates a SetLimitEvent object that can be used to trigger a setTimeLimit event.
+  Creates a SetGamePlayLimitEvent object that can be used to trigger a setTimeLimit event.
   Returning event's byId is also required to be set before it can be used.
 
   <u>**Parameters:**</u>
 
   - `value: int`: The desired time limit of the game.
 
-  <u>**Return value:**</u> An instance of SetLimitEvent.
+  <u>**Return value:**</u> An instance of SetGamePlayLimitEvent.
 </details>
 
 * <details>

@@ -59,7 +59,6 @@ These functions are used to create/join a room or room-like object.
     - `controlledPlayerId: int | null`: Id of the player to be controlled.
     - `requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null`: Override function for `requestAnimationFrame`. Omit to use library's default `requestAnimationFrame`.
     - `cancelAnimationFrame: ((handle: number)=>void) | null`: Override function for `cancelAnimationFrame`. Omit to use library's default `cancelAnimationFrame`.
-    - `fps_limit: int | null`: Any positive number that will be used as the fps limit. (`null` = no limit)
 
   <u>**Return value:**</u> An instance of the SandboxRoom structure [[(documentation)|uncategorized/sandboxRoom]].
 </details>
@@ -76,7 +75,6 @@ These functions are used to create/join a room or room-like object.
   - `options: object`: An object that might have the following keys:
     - `requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null`: Override function for `requestAnimationFrame`. Omit to use library's default `requestAnimationFrame`.
     - `cancelAnimationFrame: ((handle: number)=>void) | null`: Override function for `cancelAnimationFrame`. Omit to use library's default `cancelAnimationFrame`.
-    - `fps_limit: int | null`: Any positive number that will be used as the fps limit. (`null` = no limit)
 
   <u>**Return value:**</u> An instance of the StreamWatcherRoom structure [[(documentation)|uncategorized/streamWatcherRoom]].
 </details>

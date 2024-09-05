@@ -14,7 +14,6 @@ This object consists of functions related to replay files.
   - `options`: An object that may contain the following keys:
     - `requestAnimationFrame`: Override function for `requestAnimationFrame`. (`null` = use library's default `requestAnimationFrame`.)
     - `cancelAnimationFrame`: Override function for `cancelAnimationFrame`. (`null` = use library's default `cancelAnimationFrame`.)
-    - `fps_limit`: Any positive number that will be used as the fps limit. (`null` = no limit)
 
   <u>**Caution:**</u> Any internal error will be thrown and should be caught using a try-catch block.
 
