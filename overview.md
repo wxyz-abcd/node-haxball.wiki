@@ -12,6 +12,8 @@ These are some constant values defined mostly to let us understand returning val
 
 `VariableType`: Click [[here|constants/variableType]] for detailed explanation.
 
+`AddonType`: Click [[here|constants/addonType]] for detailed explanation.
+
 `ConnectionState`: Click [[here|constants/connectionState]] for detailed explanation.
 
 `AllowFlags`: Click [[here|constants/allowFlags]] for detailed explanation.

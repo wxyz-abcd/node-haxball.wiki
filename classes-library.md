@@ -2,6 +2,16 @@
 
 This class defines a Library object to be used inside a Haxball room. You may use the Library objects from inside other Addons.
 
+## 0. Static Properties:
+
+- `Library.addonType`: This will always return the value of `AddonType.Library`. This value can be useful for checks while importing addons from files etc. Example workflow of importing addons:
+
+  1- Read the file contents.
+  2- Execute it and expect a function as the result.
+  3- Execute the function with the `new` keyword and get an instance of the addon.
+  4- Check `addonInstance.__proto__.constructor.addonType` value to see whether the type of addon is correct.
+  5- Store the object somewhere and use it when you are creating/joining a room.
+
 ## 1. `Library.prototype`
 
 Defines these functions that has to exist in every Library:
