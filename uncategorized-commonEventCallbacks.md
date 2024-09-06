@@ -317,18 +317,6 @@ These events can only be triggered by a room client.
 ### 4.2. Local Events
 
 * <details>
-  <summary><u>ExtrapolationChange(value: int): void</u></summary>
-
-  Called just after the local extrapolation value has been changed.
-
-  <u>**Parameters:**</u>
-
-  - `value: int`: The new extrapolation value in milliseconds. Range: `-200 <= value <= 200`.
-
-  <u>**Return value:**</u> void.
-</details>
-
-* <details>
   <summary><u>HandicapChange(value: int): void</u></summary>
 
   Called just after the local ping handicap value has been changed.

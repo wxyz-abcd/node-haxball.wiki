@@ -12,6 +12,19 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 ## 2. Functions
 
 * <details>
+  <summary><u>extrapolate(milliseconds: int): void</u></summary>
+
+  Extrapolates the whole room state for `milliseconds` milliseconds, and stores all results in each extrapolated objects' `ext` key.
+  NOTE: This function is currently only symbolic.
+
+  <u>**Parameters:**</u>
+
+  - `milliseconds: int`: The extrapolation time in milliseconds. Default limits: `-200` <= `milliseconds` <= `200`.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
   <summary><u>setSimulationSpeed(coefficient: number): void</u></summary>
   
   Changes the speed of the simulation. 

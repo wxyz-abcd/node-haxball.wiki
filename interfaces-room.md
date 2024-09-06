@@ -172,19 +172,19 @@ These functions are used to create/join a room or room-like object.
 
   <u>**Parameters:**</u>
 
-  - `handicap: int`: The desired handicap value in msecs. `0` <= `handicap` <= `300`.
+  - `handicap: int`: The desired handicap value in msecs. Default limits: `0` <= `handicap` <= `300`.
 
   <u>**Return value:**</u> void
 </details>
 
 * <details>
-  <summary><u>setExtrapolation(extrapolation: int): void</u></summary>
+  <summary><u>extrapolate(milliseconds: int): void</u></summary>
 
-  Sets the current player's `extrapolation` value.
+  Extrapolates the whole room state for `milliseconds` milliseconds, and stores all results in each extrapolated objects' `ext` key.
 
   <u>**Parameters:**</u>
 
-  - `extrapolation: int`: The desired extrapolation value in msecs. -`200` <= `extrapolation` <= `200`.
+  - `milliseconds: int`: The extrapolation time in milliseconds. Default limits: `-200` <= `milliseconds` <= `200`.
 
   <u>**Return value:**</u> void
 </details>
