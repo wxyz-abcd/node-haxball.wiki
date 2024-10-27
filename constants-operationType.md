@@ -14,7 +14,7 @@ const OperationType = {
   StartGame: 7,
   StopGame: 8,
   PauseResumeGame: 9,
-  SetGamePlayLimit: 10, // SetScoreLimit + SetTimeLimit
+  SetGamePlayLimit: 10,
   SetStadium: 11,
   SetPlayerTeam: 12,
   SetTeamsLock: 13,

@@ -632,14 +632,13 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setCurrentStadium(stadium: Stadium, onError: Function): void</u></summary>
+  <summary><u>setCurrentStadium(stadium: Stadium): void</u></summary>
 
   Sets the current stadium to `stadium`. The game must be stopped first. admin-only.
 
   <u>**Parameters:**</u>
 
   - `stadium: Stadium`: The desired stadium to be set as the room's current stadium.
-  - `onError: Function`: The function to be called if an error occurs.
 
   <u>**Return value:**</u> void
 </details>

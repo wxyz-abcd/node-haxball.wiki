@@ -54,7 +54,6 @@ type LibConfig = {
     HttpUrl: string = 'https://www.haxball.com/rs/'
   },
   proxyAgent: ProxyAgentLike = null,
-  fixNames: boolean = true,
   version: number = 9,
   noVariableValueChangeEvent: boolean = false,
   noWebRTC: boolean = false,
@@ -70,8 +69,6 @@ type LibConfig = {
   - `WebSocketUrl` and `HttpUrl` both should always end with a trailing `/`. They are appended `host` or `client` at the end while being used.
 
 - `proxyAgent` is any http(s)/socks5 proxy agent that you can use with this api. Does not work in browsers. Applies to the websocket connections while using `Room.create` and `Room.join` if these functions are not called with their own `proxyAgent` parameters.
-
-- `fixNames` determines whether to add some extra properties that helps us to understand the purposes of certain important variables.
 
 - `version` is Haxball's expected version number. Beware that if you change this, you might not be able to join Haxball rooms due to version mismatch, and other people might not join your rooms with the same reason. This is designed for complete custom Haxball websites to which you can invite lots of people, and nobody else can join the created room from normal clients.
 

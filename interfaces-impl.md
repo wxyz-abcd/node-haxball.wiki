@@ -53,34 +53,10 @@ The class that defines the properties of a team.
 
 These classes are used to read/write data from/to replay files and/or network/WebRTC stream.
 
-### 2.1. `F`
+### 2.1. `Reader`
 
 StreamReader class
 
-### 2.2. `w`
+### 2.2. `Writer`
 
 StreamWriter class
-
-## 3. `Utils`
-
-Some utility classes. (All of them may not be necessarily useful but still, why not export them?)
-
-### 3.1. `D`
-
-String operations 1
-
-### 3.2. `J`
-
-String operations 2
-
-### 3.3. `K`
-
-String operations 3
-
-### 3.4. `M`
-
-Webserver api operations
-
-### 3.5. `q`
-
-Haxball's original global error class

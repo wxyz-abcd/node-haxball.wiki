@@ -178,7 +178,7 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 </details>
 
 * <details>
-  <summary><u>setCurrentStadium(value: Stadium, byId: int, onError: Function): void</u></summary>
+  <summary><u>setCurrentStadium(value: Stadium, byId: int): void</u></summary>
 
   Sets the current stadium using a fake identity.
 
@@ -186,7 +186,6 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 
   - `value: Stadium`: The desired stadium value.
   - `byId: int`: The fake id of the player who changed this stadium.
-  - `onError: Function`: An error callback.
 
   <u>**Return value:**</u> void.
 </details>

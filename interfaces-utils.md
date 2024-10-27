@@ -408,27 +408,28 @@ This object consists of several helper utility functions for developers.
 </details>
 
 * <details>
-  <summary><u>parseStadium(textDataFromHbsFile: string, onError: Function): Stadium | undefined</u></summary>
+  <summary><u>parseStadium(textDataFromHbsFile: string): Stadium</u></summary>
 
-  Parses a string as a Stadium object. 
+  Parses a string as a Stadium object. Exception might be thrown if an error occurs.
   
   <u>**Parameters:**</u>
 
   `textDataFromHbsFile: string`: The string representation of a `Stadium` object.
-  `onError: Function`: A callback that is called if any error occurs.
 
-  <u>**Return value:**</u> The generated `Stadium` object, or `undefined` if an error occurs.
+  <u>**Return value:**</u> The generated `Stadium` object.
 
   <u>**Example:**</u>
 
   ```js
   function changeStadium(room, fileObj){
     var fr = new FileReader();
-    fr.onload = function () {
-      var stadium = Utils.parseStadium(fr.result, console.warn);
-      if (!stadium)
-        return;
-      room.setCurrentStadium(stadium);
+    fr.onload = function(){
+      try{
+        room.setCurrentStadium(Utils.parseStadium(fr.result));
+      }
+      catch(ex){
+        console.log(ex.toString());
+      }
     };
     fr.readAsText(fileObj);
   }
@@ -436,15 +437,27 @@ This object consists of several helper utility functions for developers.
 </details>
 
 * <details>
-  <summary><u>stadiumChecksum(stadium: Stadium): string | null</u></summary>
+  <summary><u>parseHexInt(str: string): int</u></summary>
 
-  Returns the checksum for the given stadium.
+  Parses a string that contains decimal or hexadecimal digits as an integer.
 
   <u>**Parameters:**</u>
 
-  - `stadium: Stadium`: The stadium object whose checksum is to be calculated.
+  - `str: string`: The string to be converted into an integer.
 
-  <u>**Return value:**</u> The checksum string of the given `stadium`, or `null` for default stadiums.
+  <u>**Return value:**</u> The converted integer value or `null` if conversion failed.
+</details>
+
+* <details>
+  <summary><u>numberToHexString(number: int, minLength?: int): string</u></summary>
+
+  Converts an integer into hexadecimal format.
+
+  <u>**Parameters:**</u>
+
+  - `number: int`: The integer to be converted into hexadecimal format.
+
+  <u>**Return value:**</u> The string that contains the hexadecimal format of the given number. If `minLength` is given, its length will be at least `minLength` characters.
 </details>
 
 * <details>
@@ -478,19 +491,6 @@ This object consists of several helper utility functions for developers.
 </details>
 
 * <details>
-  <summary><u>trimStringIfLonger(str: string, length: int32): string</u></summary>
-
-  Trims a string to ensure that it cannot be longer than a given `length`.
-
-  <u>**Parameters:**</u>
-
-  - `str: string`: The string to be trimmed.
-  - `length: int32`: The maximum length.
-
-  <u>**Return value:**</u> The trimmed string.
-</details>
-
-* <details>
   <summary><u>hexStrToNumber(str: string): string</u></summary>
 
   Converts the `playerObject.conn` values to readable ip address string.
@@ -512,4 +512,21 @@ This object consists of several helper utility functions for developers.
   - `data: Uint8Array`: The data to be converted.
 
   <u>**Return value:**</u> The recovered ip address string.
+</details>
+
+* <details>
+  <summary><u>refreshRoomToken(params: object): Promise<{code: int, value: string|Error}></u></summary>
+
+  Generates a new room token from an old room token OR a rcr(recaptcha response) value.
+
+  <u>**Parameters:**</u>
+
+  - `params: object`: An object that may contain the following keys:
+    - `token: string`: The old room token. (Default value is "")
+    - `rcr: string`: The recaptcha response value received from Google Recaptcha v2 API. (Default value is "")
+
+  <u>**Return value:**</u> A Promise that resolves to an object that contains `code` and `value` keys. `code` can be `0`, `1` or `2`. Possible scenarios are as follows:
+    - If `code` = `0`; The token value was accepted and `value` contains the new room token.
+    - If `code` = `1`; The token value was rejected and `value` contains the `sitekey` value that is required by Google Recaptcha v2 API to show recaptcha inside a website.
+    - If `code` = `2`; An error occurred while sending request or receiving response and `value` contains the error.
 </details>
