@@ -7,7 +7,7 @@ The class/object that currently hosts all room operations. Can only be instantia
 These functions are used to create/join a room or room-like object.
 
 * <details>
-  <summary><u>Room.create(createParams: object, commonParams: HaxballClient): HaxballClient</u></summary>
+  <summary><u>Room.create(createParams: object, commonParams: CommonNetworkRoomParams): CommonNetworkRoomReturns</u></summary>
 
   Creates a room with given parameters.
 
@@ -25,13 +25,13 @@ These functions are used to create/join a room or room-like object.
     - `fakePassword: boolean | null`: If set to `true` or `false`, the room will set its password-protected status to your value. Passing `null` disables this behaviour.
     - `showInRoomList: boolean`: Whether to show this room in the room list or not.
     - `onError: Function(error: HBError, playerId: int)`: Called when a exception is thrown by one of the client connections. playerId is the id of the player that caused the exception. The player's connection will be closed just after this callback is executed.
-  - `commonParams: HaxballClient`: A custom `HaxballClient`-like object. [[(documentation)|uncategorized/haxballClient]]
+  - `commonParams: CommonNetworkRoomParams`: A custom `CommonNetworkRoomParams` object. [[(documentation)|uncategorized/commonNetworkRoomParams]]
 
-  <u>**Return value:**</u> A custom `HaxballClient` object. [[(documentation)|uncategorized/haxballClient]]
+  <u>**Return value:**</u> A custom `CommonNetworkRoomReturns` object. [[(documentation)|uncategorized/commonNetworkRoomReturns]]
 </details>
 
 * <details>
-  <summary><u>join(joinParams: object, commonParams: HaxballClient): HaxballClient</u></summary>
+  <summary><u>join(joinParams: object, commonParams: CommonNetworkRoomParams): CommonNetworkRoomReturns</u></summary>
 
   Tries to join a room using the given parameters.
 
@@ -42,9 +42,9 @@ These functions are used to create/join a room or room-like object.
     - `password: string | null`: A password value to join the room if the room is password-protected.
     - `token: string | null`: If the room is recaptcha-protected, you have to use a client token. Currently there is not any other clean way of generating this token for Haxball's original backend except using the NW.js token generator project, so you might want to look at it.
     - `authObj: Auth`: An auth object that has to be initialized by `Utils.generateAuth()` or `Utils.authFromKey()` before being used here.
-  - `commonParams: object`: A custom `HaxballClient`-like object. [[(documentation)|uncategorized/haxballClient]]
+  - `commonParams: object`: A custom `CommonNetworkRoomParams` object. [[(documentation)|uncategorized/commonNetworkRoomParams]]
 
-  <u>**Return value:**</u> A custom `HaxballClient` object. [[(documentation)|uncategorized/haxballClient]]
+  <u>**Return value:**</u> A custom `CommonNetworkRoomReturns` object. [[(documentation)|uncategorized/commonNetworkRoomReturns]]
 </details>
 
 * <details>
@@ -82,7 +82,6 @@ These functions are used to create/join a room or room-like object.
 ## 2. Properties
 
 - `isHost: boolean`: `true` for a host room, `false` for a client room.
-- `client: HaxballClient`: A reference to a HaxballClient[[(documentation)|uncategorized/haxballClient]] object that was created and returned from the call to `Room.join` or `Room.create`. This object is used internally. 
 - `currentPlayerId: int`: Current player's id.
 - `currentPlayer: Player`: The current Player object.
 - `state: RoomState`: The object that holds the whole room state.
@@ -90,7 +89,6 @@ These functions are used to create/join a room or room-like object.
 - `gameState: GameState | null`: The object that holds the game state information. Returns null if game is not active.
 - `gameStateExt: GameState | null`: The object that holds the extrapolated game state information. Returns null if game is not active or no extrapolated data is available yet.
 - `sdp: string`: Session description value of the room's WebRTC connection. (only for client rooms)
-- `kickTimeout: int`: Time between releasing and re-pressing the kick key. `kickTimeout` <= `0` means that this feature is disabled. (in milliseconds, defaults to `-1`)
 - `config: RoomConfig`: The current roomConfig object.
 - `renderer: Renderer | null`: The current renderer object. Might be null.
 - `plugins: Plugin[]`: Array of all available plugins. This is used internally to restore the order of plugins while a plugin is being activated/deactivated.
@@ -178,15 +176,17 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>extrapolate(milliseconds: int): void</u></summary>
+  <summary><u>extrapolate(milliseconds: int = 0, ignoreMultipleCalls: boolean = false): RoomState</u></summary>
 
   Extrapolates the whole room state for `milliseconds` milliseconds, and stores all results in each extrapolated objects' `ext` key.
+  The value `ignoreMultipleCalls` should only be `true` inside renderers, otherwise unexpected behaviors will occur.
 
   <u>**Parameters:**</u>
 
-  - `milliseconds: int`: The extrapolation time in milliseconds. Default limits: `-200` <= `milliseconds` <= `200`.
+  - `milliseconds: int = 0`: The extrapolation time in milliseconds. Default limits: `-200` <= `milliseconds` <= `200`.
+  - `ignoreMultipleCalls: boolean = false`: Whether to block multiple calls of this function in the same game tick. Might only be `true` if the function was called from inside a `window.requestAnimationFrame` callback.
 
-  <u>**Return value:**</u> void
+  <u>**Return value:**</u> The extrapolated room state.
 </details>
 
 * <details>
@@ -329,7 +329,7 @@ These functions are used to create/join a room or room-like object.
 
   - `teamId: int`: Id of the team whose colors are desired to be changed. Can either be `1`(red) or `2`(blue).
   - `angle: int`: The desired angle of stripes. Should be between `-180` and `180`.
-  - `...colors: string`: Minimum 1, maximum 4 parseable(hex-rgb) color parameters. First parameter is the text color, and the others are stripe colors.
+  - `...colors: string`: Minimum 2, maximum 4 numeric (0 <= `integer` <= 16777215) color parameters. First parameter is the text color, and the others are stripe colors.
 
   <u>**Return value:**</u> void
 </details>
@@ -733,13 +733,13 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>getBall(extrapolated: boolean = true): Disc</u></summary>
+  <summary><u>getBall(extrapolated: boolean = false): Disc</u></summary>
 
   Returns the ball disc.
 
   <u>**Parameters:**</u>
 
-  - `extrapolated: boolean = true`:
+  - `extrapolated: boolean = false`:
     - `true`: return the latest extrapolated version.
     - `false`: return the original version.
 
@@ -747,13 +747,13 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>getDiscs(extrapolated: boolean = true): Disc[]</u></summary>
+  <summary><u>getDiscs(extrapolated: boolean = false): Disc[]</u></summary>
 
   Returns the disc array of the current room.
 
   <u>**Parameters:**</u>
 
-  - `extrapolated: boolean = true`:
+  - `extrapolated: boolean = false`:
     - `true`: return the latest extrapolated version.
     - `false`: return the original version.
 
@@ -761,14 +761,14 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>getDisc(discId: int, extrapolated: boolean = true): Disc</u></summary>
+  <summary><u>getDisc(discId: int, extrapolated: boolean = false): Disc</u></summary>
 
   Returns the disc whose id is `discId`.
 
   <u>**Parameters:**</u>
 
   - `discId: int`: Id of the disc to be returned.
-  - `extrapolated: boolean = true`:
+  - `extrapolated: boolean = false`:
     - `true`: return the latest extrapolated version.
     - `false`: return the original version.
 
@@ -776,14 +776,14 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>getPlayerDisc(playerId: int, extrapolated: boolean = true): Disc</u></summary>
+  <summary><u>getPlayerDisc(playerId: int, extrapolated: boolean = false): Disc</u></summary>
 
   Returns the disc that belongs to the player whose id is `playerId`.
 
   <u>**Parameters:**</u>
 
   - `playerId: int`: Id of the player whose disc is to be returned.
-  - `extrapolated: boolean = true`:
+  - `extrapolated: boolean = false`:
     - `true`: return the latest extrapolated version.
     - `false`: return the original version.
 
@@ -848,7 +848,7 @@ These functions are used to create/join a room or room-like object.
     - `emitData: (data: Uint8Array)=>void`: A callback that is called when data is ready to be streamed. All streaming logic should be done inside this callback.
 
   <u>**Return value:**</u> If failed, returns `null`. Otherwise, an object with the following structure:
-    - `onSuccess: ()=>void`: A callback that is called when the streaming is successfully started.
+    - `onOpen: ()=>void`: A callback that is called when the streaming is successfully started.
     - `onDataReceived: (data: Uint8Array)=>void`: A callback that is called when data is received from the streaming backend.
     - `interval: ()=>void`: This callback should be called within an interval if the immediate mode is not active.
 </details>
@@ -1876,7 +1876,7 @@ These functions are intended to be used in host mode to create/control in-memory
 
     - `teamId: int`: Id of the team whose colors are desired to change.
     - `angle: int`: The angle of stripes for the inner colors. Should be between `0` and `180`.
-    - `colors: int[]`: This array can contain minimum 1, maximum 4 integers; where 0 <= each integer <= 16777215. The first element is the text color and the rest are inner stripe colors.
+    - `colors: int[]`: This array can contain minimum 2, maximum 4 numeric (0 <= `integer` <= 16777215) color values. The first element is the text color and the rest are inner stripe colors.
     - `byId: int`: Id of the player who will look like he/she sent this event.
 
   <u>**Return value:**</u> void

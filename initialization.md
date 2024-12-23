@@ -56,7 +56,6 @@ type LibConfig = {
   proxyAgent: ProxyAgentLike = null,
   version: number = 9,
   noVariableValueChangeEvent: boolean = false,
-  noWebRTC: boolean = false,
   stunServer: string = "stun:stun.l.google.com:19302",
   identityToken: string = null
 }
@@ -73,8 +72,6 @@ type LibConfig = {
 - `version` is Haxball's expected version number. Beware that if you change this, you might not be able to join Haxball rooms due to version mismatch, and other people might not join your rooms with the same reason. This is designed for complete custom Haxball websites to which you can invite lots of people, and nobody else can join the created room from normal clients.
 
 - `noVariableValueChangeEvent`; if `true`, disables the mechanism that enables variable value change event which in turn improves performance while reaching a variable's value that was defined by any `Addon.defineVariable` function. (Variable will have a directly accessable, actual value; instead of a property that points to the actual variable.)
-
-- `noWebRTC`; if `true`, skips the WebRTC initialization. Needed to be able to use the API functions that are not related to networking in environments without WebRTC support. Defaults to: `false`.
 
 - `stunServer`: The url address of an external stun server that is required for the communication via WebRTC to work correctly. Defaults to: `stun:stun.l.google.com:19302`.
 

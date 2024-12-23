@@ -65,7 +65,8 @@ const ErrorCodes = {
   BadActorError = 55, // "Bad Actor"
   AuthBannedError = 56, // "Auth banned: $1"
   NoProxyIdentityProblem = 57, // "Basro's backend is not compatible with the login system, so the identity token and identity events are disabled."
-  NoProxyIdentitySolution = 58 // "Solution: Use a proxy server and handle the login data there."
+  NoProxyIdentitySolution = 58, // "Solution: Use a proxy server and handle the login data there."
+  FailedToCreateRoom = 59 // "An error ocurred while attempting to create the room. ($1)"
 }
 ```
 

@@ -530,3 +530,17 @@ This object consists of several helper utility functions for developers.
     - If `code` = `1`; The token value was rejected and `value` contains the `sitekey` value that is required by Google Recaptcha v2 API to show recaptcha inside a website.
     - If `code` = `2`; An error occurred while sending request or receiving response and `value` contains the error.
 </details>
+
+* <details>
+  <summary><u>generateRoomId(params: object): Promise<{roomId: string, newToken: string}></u></summary>
+
+  Generates and returns the room id corresponding to the given room `token`. This function also refreshes the room token and returns the new token.
+
+  <u>**Parameters:**</u>
+
+  - `params: object`: An object that may contain the following keys:
+    - `token: string`: The room token.
+    - `proxyAgent: object`: A custom proxy agent to use for the connection. This method does not work in browsers. (Default value is `null`)
+
+  <u>**Return value:**</u> A Promise that resolves to an object that contains `roomId` and `newToken` keys. The promise is rejected if an error occurs.
+</details>

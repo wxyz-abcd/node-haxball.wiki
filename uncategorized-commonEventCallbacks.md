@@ -732,9 +732,11 @@ These events can only be triggered by a room client.
 Beware that these callbacks do not exist in Renderer objects, but they do in all RoomConfig and Plugin objects.
 
 * <details>
-  <summary><u>modifyPlayerData(playerId: int, name: string, flag: string, avatar: string, conn: string, auth: string): [modifiedName: string, modifiedFlag: string, modifiedAvatar: string] | null</u></summary>
+  <summary><u>modifyPlayerData(playerId: int, name: string, flag: string, avatar: string, conn: string, auth: string): Promise<[modifiedName: string, modifiedFlag: string, modifiedAvatar: string]> | [modifiedName: string, modifiedFlag: string, modifiedAvatar: string] | null</u></summary>
 
-  Called just before the player has joined the room. Using this callback, you may block all players or modify all players' name, flag and avatar properties just before they join the room.
+  Called just before the player has joined the room. Using this callback, you may block all players or modify all players' name, flag and avatar properties just before they join the room. 
+
+  **NOTE:** *This callback has been modified specifically to accept async keyword as well since it is important to make backend calls to determine whether a player can join a room or not.*
 
   <u>**Parameters:**</u>
 
@@ -749,8 +751,9 @@ Beware that these callbacks do not exist in Renderer objects, but they do in all
 
   - `null`: Blocks the player from joining the room.
   - `[modifiedName: string, modifiedFlag: string, modifiedAvatar: string]`: Modifies the name, flag and avatar values.
+  - `Promise<[modifiedName: string, modifiedFlag: string, modifiedAvatar: string]>`: Modifies the name, flag and avatar values after the promise might be resolved.
 
-  <u>**Example:**</u>
+  <u>**Example(Sync):**</u>
 
   ```js
   this.modifyPlayerData = function(playerId, name, flag, avatar, conn, auth){
@@ -760,6 +763,22 @@ Beware that these callbacks do not exist in Renderer objects, but they do in all
       "[" + playerId + "] " + name, // prefix everyone's name with [playerId]
       "tr", // set everyone's flag to tr
       avatar // do not change avatars
+    ];
+  };
+  ```
+
+  <u>**Example(Async):**</u>
+
+  ```js
+  this.modifyPlayerData = async function(playerId, name, flag, avatar, conn, auth){
+    // connect to whatever database you want
+    var dbPlayerSpecs = await db.getPlayerSpecs(conn, auth);
+    if (!dbPlayerSpecs)
+      return null;  // blocked.
+    return [
+      "[" + playerId + "] {" + dbPlayerSpecs.name + "}" + name, // prefix everyone's name with [playerId] and then player's name in the database.
+      dbPlayerSpecs.flag, // always use player's flag in the database.
+      dbPlayerSpecs.avatar // always use player's avatar in the database.
     ];
   };
   ```

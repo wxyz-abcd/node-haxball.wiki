@@ -338,7 +338,7 @@ This is not an instance of a class, but a custom object generated on the fly, wi
     - `1`: red.
     - `2`: blue.
   - `angle: int`: The angle of stripes. (in degrees)
-  - `colors: int[]`: Minimum 2, maximum 4 parseable(hex-rgb) color strings.
+  - `colors: int[]`: Minimum 2, maximum 4 numeric (0 <= `integer` <= 16777215) color values.
   - `byId: int`: Id of the player who set the colors of the team.
 
   <u>**Return value:**</u> void.
