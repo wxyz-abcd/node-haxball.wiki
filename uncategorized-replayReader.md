@@ -7,6 +7,7 @@ This is a special structure that is returned from the function `Replay.read`.
   - `state`: An object containing all information about the current room state.
   - `gameState`: An object containing the game state information. Returns null if game is not active.
   - `currentPlayerId`: This is a read-only property that always returns -1. It is only added for compatibility with renderers. (And it is only used in the initialization code of renderers.)
+  - `maxFrameNo`: Maximum frame number in the replay file.
 
 ## 2. Functions
 

@@ -40,7 +40,10 @@ Welcome to the documentation for node-haxball, the most powerful API to interact
       - controlOtherPlayers.
       - autoPlayDefensive.
       - balanceTeams.
-      - opMode/anti-opMode.
+      - chess.
+      - sokoban.
+      - realSoccer.
+      - flappyKirby.
     - Lots of web examples:
       - complete and open-source Haxball frontend with every feature working.
       - complete and open-source replay viewer.

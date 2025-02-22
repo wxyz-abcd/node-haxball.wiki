@@ -23,7 +23,7 @@ type WindowLike = {
   RTCIceCandidate: RTCIceCandidateLike,
   RTCSessionDescription: RTCSessionDescriptionLike,
   WebSocket: WebSocketLike,
-  XMLHttpRequest: XMLHttpRequestLike,
+  fetch: fetchLike,
   JSON5: JSON5Like,
   pako: pakoLike
 };
@@ -31,11 +31,7 @@ type WindowLike = {
 
 - `JSON5` and `pako` objects are obtained using JSON5 and pako libraries. This is done automatically in our library's npm package, but you can still customize it however you like. They are used internally by Haxball mostly for IO operations. All of the other objects exist in the `window` object of all browser environments.
 
-- For custom environments like NW.js; you might have to bind all functions inside `window` object to `window` before sending them to the library, like this:
-
-  ```js
-  var bindedSetTimeout = window.setTimeout.bind(window);
-  ```
+- All functions inside the `window` object are now binded to the `window` object automatically inside the library while initializing on browser environments, so unfortunately you cannot send an arbitrary object as the first parameter anymore. If needed, you may alter those functions inside the `window` object _before_ initialization.
 
 ## The second parameter: `config: LibConfig`
 

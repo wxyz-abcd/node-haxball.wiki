@@ -830,26 +830,6 @@ Beware that these callbacks do not exist in Renderer objects, but they do in all
 </details>
 
 * <details>
-  <summary><u>modifyFrameNo(frameNo: int): int</u></summary>
-
-  If defined, expects us to return the physics engine's new current `frameNo` value, which tells the physics engine that it is currently on a different frame than expected, which causes your player to look laggy to your opponents, especially on extrapolated clients.
-
-  <u>**Parameters:**</u>
-
-  - `frameNo: int`: Current frameNo value of the physics engine.
-
-  <u>**Return value:**</u> The new frameNo value of the physics engine.
-
-  <u>**Example:**</u> (This is also known as the "opMode" cheat)
-
-  ```js
-  this.modifyFrameNo = function(frameNo){
-    return frameNo - 3; // This tells the physics engine that it is 3 frames behind the actual reference frame.
-  };
-  ```
-</details>
-
-* <details>
   <summary><u>onOperationReceived(type: int, msg: object, globalFrameNo: int, clientFrameNo: int): boolean</u></summary>
 
   If defined, runs for each message received from all clients in a host room, before they are processed and sent to all clients. This is the most important callback inside a host room; all permission logic should reside here. You are also allowed to modify the contents of all messages here.

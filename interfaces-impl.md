@@ -42,12 +42,8 @@ The class that defines the properties of a team.
 
 #### 1.3.2. Properties
 
-- `rival: Team`: The rival of current Team object.
 - `id: int`: The id of current Team object.
 - `color: int`: The numeric color value of current Team object.
-- `name: string`: The name of current Team object.
-- `colors: TeamColors`: Object that stores custom color values to render striped team colors.
-- `className: string`: Name of the class for HTML elements. Can be either "t-spec", "t-red", or "t-blue".
 
 ## 2. `Stream`
 
