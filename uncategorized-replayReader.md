@@ -15,7 +15,6 @@ This is a special structure that is returned from the function `Replay.read`.
   <summary><u>extrapolate(milliseconds: int): void</u></summary>
 
   Extrapolates the whole room state for `milliseconds` milliseconds, and stores all results in each extrapolated objects' `ext` key.
-  NOTE: This function is currently only symbolic.
 
   <u>**Parameters:**</u>
 

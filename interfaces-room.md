@@ -54,9 +54,10 @@ These functions are used to create/join a room or room-like object.
 
   <u>**Parameters:**</u>
   
-  - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `4.1`, `5` and `7` of our event callbacks [[documentation|uncategorized/commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]].
+  - `callbacks: object`: An object that may have all callbacks defined in sections `2`, `4.1`, `5` and `7` of our event callbacks [[documentation|uncategorized/commonEventCallbacks]]. In addition, it is possible to use a render callback that has the same signature as defined in section `3` of our `Renderer` [[documentation|classes/renderer]]. In addition, it is also possible to use the sandbox-specific `filterEvents(event:HaxballEvent):boolean` callback that can block the events completely that will return `false` from it.
   - `options: object`: An object that might have the following keys:
     - `controlledPlayerId: int | null`: Id of the player to be controlled.
+    - `delayedInit: boolean`: Whether to delay the initialization of the sandbox. (You have to manually initialize it later using its `initialize()` function.)
     - `requestAnimationFrame: ((callback: function, ...args: any[])=>number) | null`: Override function for `requestAnimationFrame`. Omit to use library's default `requestAnimationFrame`.
     - `cancelAnimationFrame: ((handle: number)=>void) | null`: Override function for `cancelAnimationFrame`. Omit to use library's default `cancelAnimationFrame`.
 
@@ -372,7 +373,7 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>sendAnnouncement(msg: string, targetId: int | null, color: int, style: int, sound: int): void</u></summary>
+  <summary><u>sendAnnouncement(msg: string, targetId: int | null=null, color: int=-1, style: string="normal", sound: int=1): void</u></summary>
 
   Sends an announcement message. host-only.
 
@@ -383,13 +384,13 @@ These functions are used to create/join a room or room-like object.
   - `color: int`: The desired color of the announcement. Range: `-1` <= `color` < `16777216`.
     - The color value can be converted into a rgba string via API's `Utils.numberToColor` function.
     - The special value `-1` means transparent.
-  - `style: int`: The desired font style of the announcement. Must be one of the following:
-    - `0`: use document's default font style.
-    - `1`: fontWeight = "bold".
-    - `2`: fontStyle = "italic".
-    - `3`: fontSize = "12px".
-    - `4`: fontWeight = "bold", fontSize = "12px".
-    - `5`: fontWeight = "italic", fontSize = "12px".
+  - `style: string`: The desired font style of the announcement. Must be one of the following:
+    - `normal`: use document's default font style.
+    - `bold`: fontWeight = "bold".
+    - `italic`: fontStyle = "italic".
+    - `small`: fontSize = "12px".
+    - `small-bold`: fontWeight = "bold", fontSize = "12px".
+    - `small-italic`: fontWeight = "italic", fontSize = "12px".
   - `sound: int`: The desired sound of the announcement. Must be one of the following:
     - `0`: no sound.
     - `1`: chat sound.
@@ -516,13 +517,14 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
-  <summary><u>setKeyState(state: int): void</u></summary>
+  <summary><u>setKeyState(state: int, instant: boolean = true): void</u></summary>
 
   Sets the current player's key state value.
 
   <u>**Parameters:**</u>
 
   - `state: int`: The desired key state value. `0` <= `state` <= `31`.
+  - `instant: boolean`: If `true`, sends the event immediately. This is introduced later to reduce input lag.
 
   <u>**Return value:**</u> void
 </details>

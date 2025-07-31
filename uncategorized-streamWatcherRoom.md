@@ -1,4 +1,4 @@
-# SandboxRoom
+# StreamWatcherRoom
 
 This is not an instance of a class, but a custom object generated on the fly, with the following keys:
 
@@ -27,25 +27,25 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 </details>
 
 * <details>
-  <summary><u>readStream(reader: Impl.Stream.F): void</u></summary>
+  <summary><u>readStream(reader: Impl.Stream.Reader): void</u></summary>
   
   A callback that reads the data stream for "interval" streaming mode.
 
   <u>**Parameters:**</u> 
 
-  - `reader: Impl.Stream.F`: The stream reader instance.
+  - `reader: Impl.Stream.Reader`: The stream reader instance.
 
   <u>**Return value:**</u> void.
 </details>
 
 * <details>
-  <summary><u>readImmediateStream(reader: Impl.Stream.F): void</u></summary>
+  <summary><u>readImmediateStream(reader: Impl.Stream.Reader): void</u></summary>
   
   A callback that reads the data stream for "immediate" streaming mode.
 
   <u>**Parameters:**</u> 
 
-  - `reader: Impl.Stream.F`: The stream reader instance.
+  - `reader: Impl.Stream.Reader`: The stream reader instance.
 
   <u>**Return value:**</u> void.
 </details>

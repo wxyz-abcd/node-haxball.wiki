@@ -155,7 +155,7 @@ The API can work with the following callback functions inside a `Renderer` objec
 * <details>
   <summary><u>render(): void</u></summary>
 
-  This callback should always be defined, since this function holds the main purpose of the Renderer class. All rendering logic is supposed to reside inside this function. The default renderer code first calls `room.extrapolate(milliseconds)` function and then renders the new extrapolated room state using an outer canvas's Context2D object. The callback is used internally by the game engine inside `window.requestAnimationFrame` callback.
+  This callback should always be defined, since this function holds the main purpose of the Renderer class. All rendering logic is supposed to reside inside this function. The default renderer code first calls `room.extrapolate(milliseconds, true)` function and then renders the new extrapolated room state using an outer canvas's Context2D object. The callback is used internally by the game engine inside `window.requestAnimationFrame` callback.
 
   <u>**Parameters:**</u> None
   

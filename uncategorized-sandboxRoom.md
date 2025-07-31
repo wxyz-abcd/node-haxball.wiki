@@ -12,10 +12,41 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 ## 2. Functions
 
 * <details>
+  <summary><u>initialize(): void</u></summary>
+
+  Initializes the sandbox. (Should only be called if `delayedInit` is `true`.)
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>startRecording(): boolean</u></summary>
+
+  Start recording replay. Recording should be stopped before calling this.
+
+  <u>**Return value:**</u> `true` if succeeded, `false` otherwise.
+</details>
+
+* <details>
+  <summary><u>stopRecording(): Uint8Array | null</u></summary>
+
+  Stop recording replay. Recording should be started before calling this.
+
+  <u>**Return value:**</u> The recorded replay data if succeeded, `null` otherwise.
+</details>
+
+* <details>
+  <summary><u>isRecording(): boolean</u></summary>
+
+  Returns whether the replay recorder is active or not.
+
+  <u>**Return value:**</u> `true` if replay recording is active; `false` otherwise.
+</details>
+
+* <details>
   <summary><u>extrapolate(milliseconds: int): void</u></summary>
 
   Extrapolates the whole room state for `milliseconds` milliseconds, and stores all results in each extrapolated objects' `ext` key.
-  NOTE: This function is currently only symbolic.
 
   <u>**Parameters:**</u>
 
@@ -152,6 +183,20 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 </details>
 
 * <details>
+  <summary><u>reorderPlayers(playerIdList: uint16[], moveToTop: boolean, byId: uint16): void</u></summary>
+
+  Creates and applies a fake event by player(`byId`) to remove all of the players whose ids exist in the array `playerIdList`, and add them back in the given order to the top or bottom of the player list depending on the `moveToTop` value.
+
+  <u>**Parameters:**</u>
+
+  - `playerIdList: uint16[]`: The ids of players that are desired to be removed from the room's players list, reordered to match the order in idList and added back to the room's players list.
+  - `moveToTop: boolean`: Whether to add the players to the top or bottom of the room's players list.
+  - `byId: uint16`: This value must always be 0.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
   <summary><u>setPlayerChatIndicator(value: int, byId: int): void</u></summary>
 
   Sets the chat indicator status of a player.
@@ -191,7 +236,7 @@ This is not an instance of a class, but a custom object generated on the fly, wi
 </details>
 
 * <details>
-  <summary><u>sendAnnouncement(msg: string, color: int=-1, style: int=0, sound: int=1, targetId: int | null, byId: int=0): void</u></summary>
+  <summary><u>sendAnnouncement(msg: string, color: int=-1, style: int=0, sound: int=1, targetId: int | null=null, byId: int=0): void</u></summary>
 
   Sends an announcement message to a player.
 

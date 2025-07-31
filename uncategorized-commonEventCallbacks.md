@@ -206,13 +206,17 @@ These events can only be triggered by a room client.
 </details>
 
 * <details>
-  <summary><u>TeamGoal(teamId: int): void</u></summary>
+  <summary><u>TeamGoal(teamId: int, goalId: int, goal: Goal, ballDiscId: int, ballDisc: Disc): void</u></summary>
 
   Called just after a goal has been scored.
 
   <u>**Parameters:**</u>
 
   - `teamId: int`: Id of the team who scored the goal.
+  - `goalId: int`: Id of the goal object that the ball went in.
+  - `goal: Goal`: The goal object that the ball went in.
+  - `ballDiscId: int`: Id of the ball disc that caused the goal.
+  - `ballDisc: Disc`: The ball disc that caused the goal.
 
   <u>**Return value:**</u> void.
 </details>
