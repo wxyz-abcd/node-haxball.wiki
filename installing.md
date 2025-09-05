@@ -19,8 +19,8 @@ const abcHaxballAPI = require("node-haxball");
 - We have to import these libraries in the given order:
 
   ```html
-  <script src="https://www.haxball.com/PwfmUfRI/__cache_static__/g/vendor/json5.min.js"></script>
-  <script src="https://www.haxball.com/PwfmUfRI/__cache_static__/g/vendor/pako-jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/wxyz-abcd/node-haxball@latest/examples_web/src/vendor/json5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/wxyz-abcd/node-haxball@latest/examples_web/src/vendor/pako-jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/wxyz-abcd/node-haxball@latest/src/api.js"></script>
   ```
 
@@ -41,8 +41,8 @@ const abcHaxballAPI = require("node-haxball");
   ```js
   const API = abcHaxballAPI(null, {
     proxy: {
-      WebSocketUrl: "wss://node-haxball.glitch.me/",
-      HttpUrl: "https://node-haxball.glitch.me/rs/"
+      WebSocketUrl: "wss://node-haxball.onrender.com/",
+      HttpUrl: "https://node-haxball.onrender.com/rs/"
     }
   });
   ```
@@ -56,8 +56,8 @@ const abcHaxballAPI = require("node-haxball");
     ```js
     const API = abcHaxballAPI(window, {
       proxy: {
-        WebSocketUrl: "wss://node-haxball.glitch.me/",
-        HttpUrl: "https://node-haxball.glitch.me/rs/"
+        WebSocketUrl: "wss://node-haxball.onrender.com/",
+        HttpUrl: "https://node-haxball.onrender.com/rs/"
       }
     });
     ```
@@ -69,7 +69,7 @@ const abcHaxballAPI = require("node-haxball");
     ```
 
 - NOTES: 
-  - Our <a href="https://node-haxball.glitch.me">proxy server</a> goes to sleep mode if no request is made for about 5 minutes.
+  - Our <a href="https://node-haxball.onrender.com">proxy server</a> goes to sleep mode if no request is made for about 5 minutes.
   - The proxy server is in fact intended to be used publicly by everyone mostly for rapid bot development purposes, but it has the following limitations: (Because we are using the IP address of proxy server while we are using it as an actual proxy server.)
     - Once its IP address gets banned from a room, nobody can join to that room again using this proxy server. 
     - If the total number of open rooms created by this proxy server exceeds 2, only 2 of these rooms will be randomly selected and shown to us by Haxball's original backend. (It switches them on each fetch, so that all of them will be shown at different times on different computers.)

@@ -66,7 +66,11 @@ const ErrorCodes = {
   AuthBannedError = 56, // "Auth banned: $1"
   NoProxyIdentityProblem = 57, // "Basro's backend is not compatible with the login system, so the identity token and identity events are disabled."
   NoProxyIdentitySolution = 58, // "Solution: Use a proxy server and handle the login data there."
-  FailedToCreateRoom = 59 // "An error ocurred while attempting to create the room. ($1)"
+  FailedToCreateRoom = 59, // "An error ocurred while attempting to create the room. ($1)"
+  PluginAlreadyExistsError = 60, // "Plugin already exists: $1"
+  LibraryAlreadyExistsError = 61, // "Library already exists: $1"
+  RateLimitReached = 62, // "Rate limit reached for client id: $1"
+  UnknownMessageType = 63 // "Unknown message type received from client id: $1"
 }
 ```
 

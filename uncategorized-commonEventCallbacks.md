@@ -387,6 +387,30 @@ These events can only be triggered by a room client.
 </details>
 
 * <details>
+  <summary><u>PluginAdd(pluginObj: Plugin): void</u></summary>
+
+  Called just after a plugin object has been added.
+
+  <u>**Parameters:**</u>
+
+  - `pluginObj: Plugin`: The Plugin object.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>PluginMove(pluginObj: Plugin): void</u></summary>
+
+  Called just after a plugin object has been moved.
+
+  <u>**Parameters:**</u>
+
+  - `pluginObj: Plugin`: The Plugin object.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
   <summary><u>PluginUpdate(oldPluginObj: Plugin, newPluginObj: Plugin): void</u></summary>
 
   Called just after an old plugin object has been replaced by a new one.
@@ -400,6 +424,42 @@ These events can only be triggered by a room client.
 </details>
 
 * <details>
+  <summary><u>PluginRemove(pluginObj: Plugin): void</u></summary>
+
+  Called just after a plugin object has been removed.
+
+  <u>**Parameters:**</u>
+
+  - `pluginObj: Plugin`: The Plugin object.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>LibraryAdd(libraryObj: Library): void</u></summary>
+
+  Called just after a library object has been added.
+
+  <u>**Parameters:**</u>
+
+  - `libraryObj: Library`: The Library object.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>LibraryMove(libraryObj: Library): void</u></summary>
+
+  Called just after a library object has been moved.
+
+  <u>**Parameters:**</u>
+
+  - `libraryObj: Library`: The Library object.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
   <summary><u>LibraryUpdate(oldLibraryObj: Library, newLibraryObj: Library): void</u></summary>
 
   Called just after an old library object has been replaced by a new one.
@@ -408,6 +468,18 @@ These events can only be triggered by a room client.
 
   - `oldLibraryObj: Library`: The old Library object.
   - `newLibraryObj: Library`: The new Library object.
+
+  <u>**Return value:**</u> void.
+</details>
+
+* <details>
+  <summary><u>LibraryRemove(libraryObj: Library): void</u></summary>
+
+  Called just after a library object has been removed.
+
+  <u>**Parameters:**</u>
+
+  - `libraryObj: Library`: The Library object.
 
   <u>**Return value:**</u> void.
 </details>

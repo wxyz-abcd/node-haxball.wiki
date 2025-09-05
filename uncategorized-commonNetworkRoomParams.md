@@ -22,6 +22,8 @@ The keys for this object can be grouped in two categories:
 
 - `identityToken`: A token that represents a user data in a database of a custom proxy/backend server. Defaults to `null`.
 
+- `debugDesync`: For a host room, can be `true`. For a client room, can be a callback function with parameters `hostRoomState` and `clientRoomState`. (Look at https://github.com/wxyz-abcd/node-haxball/tree/main/examples/other/compareStates.js for the default implementation of desync checking.) This callback is called whenever a desync occurs if the host room's `debugDesync` value is also `true`. Defaults to `null`.
+
 ## 2. Callbacks
 
 * <details>

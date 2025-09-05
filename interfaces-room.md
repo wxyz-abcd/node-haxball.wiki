@@ -117,6 +117,7 @@ These functions are used to create/join a room or room-like object.
 - `unlimitedPlayerCount`: Whether the room's player count checking is disabled or not. read-only. host-only.
 - `token`: The current recaptcha token of the room. if changed, it will also refresh the room link. host-only.
 - `requireRecaptcha`: Whether the room requires recaptcha to join or not. host-only.
+- `debugDesync`: For a host room, can be `true`. For a client room, can be a callback function with parameters `hostRoomState` and `clientRoomState`. (Look at https://github.com/wxyz-abcd/node-haxball/tree/main/examples/other/compareStates.js for the default implementation of desync checking.) This callback is called whenever a desync occurs if the host room's `debugDesync` value is also `true`. Defaults to `null`.
 
 ## 3. Functions
 
@@ -269,6 +270,20 @@ These functions are used to create/join a room or room-like object.
 
   - `event: HaxballEvent`: The event to be executed.
   - `byId: int`: Id of the player of whom this event will be executed by.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>executeEventWithTarget(event: HaxballEvent, targetId: int): void</u></summary>
+
+  Sends any event to the target player. If `targetId` is `null`; works the same as `executeEvent`. host-only.
+  CAUTION: It will probably cause "intentional" desync for most events.
+
+  <u>**Parameters:**</u>
+
+  - `event: HaxballEvent`: The event to be sent.
+  - `targetId: int`: Id of the player to whom this event will be sent to.
 
   <u>**Return value:**</u> void
 </details>
@@ -900,6 +915,31 @@ These functions are used to create/join a room or room-like object.
 </details>
 
 * <details>
+  <summary><u>addPlugin(pluginObj: Plugin): void</u></summary>
+
+  Adds the `pluginObj` at the end of the plugins list, initializes and activates it if necessary.
+
+  <u>**Parameters:**</u>
+
+  - `pluginObj: Plugin`: The Plugin object to be added.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>movePlugin(pluginIndex: int, newIndex: int): void</u></summary>
+
+  Moves the `Plugin` at the specified `pluginIndex` to the index `newIndex`.
+
+  <u>**Parameters:**</u>
+
+  - `pluginIndex: int`: The index of the plugin that will be moved to a new index.
+  - `newIndex: int`: The new index that the plugin is desired to be at.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
   <summary><u>updatePlugin(pluginIndex: int, newPluginObj: Plugin): void</u></summary>
 
   Replaces the `Plugin` at the specified `pluginIndex` with the `newPluginObj` plugin. The old plugin is deactivated and finalized and the new plugin is initialized. If the old plugin was active before, the new plugin is also activated. The names of the plugins must be the same.
@@ -908,6 +948,18 @@ These functions are used to create/join a room or room-like object.
 
   - `pluginIndex: int`: The index of the plugin that is about to be replaced with the new Plugin object.
   - `newPluginObj: Plugin`: The new Plugin object that will replace the old one.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>removePlugin(pluginObj: Plugin): void</u></summary>
+
+  Removes the `pluginObj` from the plugins list, deactivates and finalizes it if necessary.
+
+  <u>**Parameters:**</u>
+
+  - `pluginObj: Plugin`: The Plugin object to be removed.
 
   <u>**Return value:**</u> void
 </details>
@@ -924,6 +976,31 @@ These functions are used to create/join a room or room-like object.
   <u>**Return value:**</u> void
 
 * <details>
+  <summary><u>addLibrary(libraryObj: Library): void</u></summary>
+
+  Adds the `libraryObj` at the end of the libraries list and initializes it.
+
+  <u>**Parameters:**</u>
+
+  - `libraryObj: Library`: The Library object to be added.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
+  <summary><u>moveLibrary(libraryIndex: int, newIndex: int): void</u></summary>
+
+  Moves the `Library` at the specified `libraryIndex` to the index `newIndex`.
+
+  <u>**Parameters:**</u>
+
+  - `libraryIndex: int`: The index of the library that will be moved to a new index.
+  - `newIndex: int`: The new index that the library is desired to be at.
+
+  <u>**Return value:**</u> void
+</details>
+
+* <details>
   <summary><u>updateLibrary(libraryIndex: int, newLibraryObj: Library): void</u></summary>
 
   Replaces the `Library` at the specified `libraryIndex` with the `newLibraryObj` library. The old library is finalized and the new library is initialized. The names of the libraries must be the same.
@@ -935,6 +1012,17 @@ These functions are used to create/join a room or room-like object.
 
   <u>**Return value:**</u> void
 </details>
+
+* <details>
+  <summary><u>removeLibrary(libraryObj: Library): void</u></summary>
+
+  Removes the `libraryObj` from the libraries list and finalizes it.
+
+  <u>**Parameters:**</u>
+
+  - `libraryObj: Library`: The Library object to be removed.
+
+  <u>**Return value:**</u> void
 </details>
 
 ## 4. Sandbox Mode Functions
